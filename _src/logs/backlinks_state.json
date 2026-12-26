@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T01:04:11+08:00",
+  "updated_at": "2026-12-27T01:48:57+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -49,6 +49,93 @@
       "detail": "Only the website's primary domain may be submitted.",
       "at": "2026-12-27T01:04:11+08:00",
       "name": "DevElif"
+    },
+    "morefunz": {
+      "status": "submitted",
+      "url": "https://morefunz.com/submit-url",
+      "detail": "MoreFunz 浏览器填表提交成功，页面提示 “Thank You. The submission is sent!”；免费人工审核，待上线",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "MoreFunz"
+    },
+    "gainweb": {
+      "status": "submitted",
+      "url": "https://gainweb.org/submit.php",
+      "detail": "GainWeb 免费 Regular Listing 提交成功，页面提示 “Link submitted and awaiting approval.”",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "GainWeb"
+    },
+    "dir": {
+      "status": "submitted",
+      "url": "https://d-i-r.com/submit.php",
+      "detail": "D-I-R 免费档提交成功，待审核",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "D-I-R"
+    },
+    "247webdirectory": {
+      "status": "submitted",
+      "url": "https://www.247webdirectory.com/submit",
+      "detail": "247WebDirectory 免费档提交成功（页面算术验证），待审核",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "247WebDirectory"
+    },
+    "qkeen": {
+      "status": "submitted",
+      "url": "https://qkeen.com/add-free-classified-ad",
+      "detail": "Qkeen 免费分类广告发布成功（页面提示已发布，待/已入站；公开链接待核）",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "Qkeen"
+    },
+    "linkwith": {
+      "status": "submitted",
+      "url": "https://linkwith.us/submit-website",
+      "detail": "LinkWith 提交成功：“✓ Submitted. An editor will review your website within 3 business days.”；免费 nofollow，人工审核",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "LinkWith"
+    },
+    "suchnase": {
+      "status": "submitted",
+      "url": "https://suchnase.de/cgi-bin/add.cgi",
+      "detail": "suchnase.de 提交成功：“Aufnahme war erfolgreich ... Sie erhalten nach Überprüfung ihres Links eine eMail.”；待审核",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "suchnase.de"
+    },
+    "seolisting": {
+      "status": "submitted",
+      "url": "https://seolisting.io/add-listing",
+      "detail": "SEOLISTING 浏览器填表提交成功：“Thanks, Nenghua. It's in the queue... reviewed within 24 hours”；免费 dofollow",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "SEOLISTING"
+    },
+    "katalog6f": {
+      "status": "submitted",
+      "url": "http://www-katalog.6f.sk/pridat_stranku/",
+      "detail": "www-katalog.6f.sk 提交成功：“Stránka bola odoslaná na schválenie administrátorom”；待管理员审核",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "www-katalog.6f.sk"
+    },
+    "rentry": {
+      "status": "published",
+      "url": "https://rentry.org/hx4yowmp",
+      "http": 200,
+      "detail": "Rentry 匿名 Markdown 文章已上线，正文含官网链接",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "Rentry"
+    },
+    "blogosphere": {
+      "status": "submitted",
+      "url": "https://text.blogosphere.app/submit.html",
+      "http": 201,
+      "detail": "Blogosphere 博客目录收录官网 RSS 提交成功（HTTP 201）：“Publication submitted successfully for review.”；人工审核",
+      "at": "2026-12-27T01:47:26+08:00",
+      "name": "Blogosphere"
+    },
+    "go-findyou": {
+      "status": "awaiting_email",
+      "http": 200,
+      "url": "https://www.go-findyou.de/eintrag-einreichen",
+      "detail": "Go-FindYou.de 自动填表提交成功（erfolg=1，记录 id=14863，mail=sent）；需点击发到 18766446695@163.com 的确认邮件链接后才进入审核",
+      "at": "2026-12-27T01:48:57+08:00",
+      "name": "Go-FindYou.de"
     }
   }
 }

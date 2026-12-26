@@ -1,0 +1,52 @@
+name: night-backlinks-marathon
+
+# 仅用于“今晚发一晚上外链不能停”的服务器侧夜间外链任务：
+#   - 由 GitHub Actions 服务器执行（不依赖本地电脑 / 云电脑 / 豆包）。
+#   - 按 _src/backlinks_marathon.py 的队列，在结束时间前均摊逐个尝试内容平台与目录站。
+#   - 每完成一个渠道立即把状态提交回 main，保证中断也不丢进度。
+on:
+  workflow_dispatch:
+    inputs:
+      end:
+        description: "北京时间结束时间（ISO8601）"
+        required: false
+        default: "2026-12-27T06:45:00+08:00"
+  push:
+    paths:
+      - ".github/workflows/night-backlinks.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: maichongdy-night-backlinks
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  marathon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install requests beautifulsoup4
+
+      - name: Run overnight backlink marathon (auto-commit state)
+        env:
+          END_AT: ${{ github.event.inputs.end || '2026-12-27T06:45:00+08:00' }}
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          python3 _src/backlinks_marathon.py --end "$END_AT" --git-sync
