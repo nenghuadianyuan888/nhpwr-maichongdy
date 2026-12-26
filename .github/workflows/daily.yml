@@ -2,7 +2,7 @@ name: daily-pulse-news
 
 # 每天北京时间约 07:10：
 #   1) 生成 10 篇脉冲电源技术资讯 → 重建站点 → 自检 → IndexNow 推送 → 推送 main 并同步 gh-pages（GitHub Pages 源）
-#   2) 外链队列：每天自动提交 1 个免登录目录站（5 个跑完后安全空跑，不重复提交；状态见 _src/logs/backlinks_state.json；queue=v1-zearch）
+#   2) 外链队列：每天自动提交 1 个免登录目录站（5 个跑完后安全空跑，不重复提交；状态见 _src/logs/backlinks_state.json；queue=v1-develif）
 on:
   schedule:
     - cron: "10 23 * * *"   # UTC 23:10 = 北京时间 07:10

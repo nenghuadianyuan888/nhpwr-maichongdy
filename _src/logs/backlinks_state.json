@@ -6,7 +6,7 @@
       {
         "key": "zearches",
         "status": "awaiting_email",
-        "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 18766446695@163.com 邮件完成验证"
+        "detail": "带 Origin/Referer 提交成功，已进入 booking.php 等待邮箱验证验证码"
       }
     ]
   },
@@ -38,8 +38,8 @@
     "zearches": {
       "status": "awaiting_email",
       "http": 200,
-      "url": "https://zearches.com/submit-website-free.php?status=error&code=invalid_request#submission-feedback",
-      "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 18766446695@163.com 邮件完成验证",
+      "url": "https://zearches.com/booking.php",
+      "detail": "已提交表单并发送邮箱验证码，Zearches 需在 booking.php 验证邮箱并选档期后才会发布；请查收 18766446695@163.com 邮件完成验证",
       "at": "2026-12-27T01:01:59+08:00",
       "name": "Zearches"
     }
