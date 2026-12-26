@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T01:58:33+08:00",
+  "updated_at": "2026-12-27T02:07:16+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -153,6 +153,13 @@
       "url": "https://write.as/contentisblocked",
       "detail": "Write.as API 返回文章 URL，待核验",
       "at": "2026-12-27T01:58:33+08:00"
+    },
+    "informationcrawler": {
+      "name": "InformationCrawler",
+      "target": "https://www.informationcrawler.com/submit.php",
+      "status": "skipped",
+      "detail": "仅见付费/特殊链接类型，未匹配免费档",
+      "at": "2026-12-27T02:07:16+08:00"
     }
   },
   "night_marathon": {
@@ -178,8 +185,16 @@
         "status": "submitted",
         "url": "https://write.as/contentisblocked",
         "detail": "Write.as API 返回文章 URL，待核验"
+      },
+      {
+        "at": "2026-12-27T02:07:16+08:00",
+        "key": "informationcrawler",
+        "name": "InformationCrawler",
+        "target": "https://www.informationcrawler.com/submit.php",
+        "status": "skipped",
+        "detail": "仅见付费/特殊链接类型，未匹配免费档"
       }
     ],
-    "last_attempt_at": "2026-12-27T01:58:33+08:00"
+    "last_attempt_at": "2026-12-27T02:07:16+08:00"
   }
 }
