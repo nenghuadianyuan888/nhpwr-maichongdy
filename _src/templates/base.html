@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+{% if keywords %}<meta name="keywords" content="{{ keywords }}">{% endif %}
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="zh-CN" href="{{ alt_zh }}">
+{% if alt_en %}<link rel="alternate" hreflang="en" href="{{ alt_en }}">{% endif %}
+<link rel="alternate" hreflang="x-default" href="{{ alt_zh }}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="{{ co.name }}">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:site_name" content="{{ co.name }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site_url }}{{ og_image|default('/assets/img/hero-hall.webp') }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#081a30">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="{{ base }}/assets/logo.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ co.name }} · 脉冲电源技术资讯" href="{{ base }}/rss.xml">
+<link rel="sitemap" type="application/xml" href="{{ base }}/sitemap.xml">
+<link rel="stylesheet" href="{{ base }}/assets/style.css">
+{% for j in jsonld %}<script type="application/ld+json">{{ j|safe }}</script>{% endfor %}
+{% block head %}{% endblock %}
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div class="tb-left"><span>{{ co.name }} · 脉冲电源研发制造与按工况定制</span></div>
+  <div class="tb-right">
+    <span>技术咨询：<a href="tel:{{ co.tel }}">{{ co.tel }}</a></span>
+    <span>手机/微信：{{ co.mobile }}</span>
+    <span>{{ co.hours }}</span>
+  </div>
+</div></div>
+
+<header class="header"><div class="wrap">
+  <a class="logo" href="{{ base }}/">
+    <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span>
+    <span><b>{{ co.short }}</b><small>NENGHUA PULSE POWER</small></span>
+  </a>
+  <ul class="nav">
+    <li><a href="{{ base }}/"{% if nav_on=='home' %} class="on"{% endif %}>首页</a></li>
+    <li><a href="{{ base }}/products/"{% if nav_on=='products' %} class="on"{% endif %}>产品中心</a>
+      <div class="sub">{% for c in nav_product_sub %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
+    </li>
+    <li><a href="{{ base }}/applications/"{% if nav_on=='apps' %} class="on"{% endif %}>解决方案</a>
+      <div class="sub">{% for s in nav_app_sub %}<a href="{{ base }}{{ s.url }}">{{ s.name }}</a>{% endfor %}</div>
+    </li>
+    <li><a href="{{ base }}/selection/"{% if nav_on=='selection' %} class="on"{% endif %}>选型中心</a></li>
+    <li><a href="{{ base }}/tech/"{% if nav_on=='tech' %} class="on"{% endif %}>技术中心</a>
+      <div class="sub">{% for c in nav_tech_sub %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
+    </li>
+    <li><a href="{{ base }}/cases/"{% if nav_on=='cases' %} class="on"{% endif %}>案例</a>
+      <div class="sub">{% for c in nav_more_sub %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
+    </li>
+    <li><a href="{{ base }}/news/"{% if nav_on=='news' %} class="on"{% endif %}>资讯</a></li>
+    <li><a href="{{ base }}/about/"{% if nav_on=='about' %} class="on"{% endif %}>关于我们</a></li>
+    <li><a href="{{ base }}/contact/"{% if nav_on=='contact' %} class="on"{% endif %}>联系我们</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="菜单"><span></span><span></span><span></span></button>
+  <div class="hd-cta">
+    <a class="lang-sw" href="{{ base }}{{ en_url|default('/en/') }}" hreflang="en" style="margin-right:12px;font-size:13px;font-weight:600;color:#5b6b7c;border:1px solid #d7e0ea;border-radius:16px;padding:4px 10px;white-space:nowrap">EN</a>
+    <div class="hd-tel"><span>全国服务热线</span><b>{{ co.tel }}</b></div>
+    <a class="btn btn-pri" href="{{ base }}/contact/">获取选型方案</a>
+  </div>
+</div></header>
+<div class="mnav" id="mnav">
+  <div class="mnav-h"><b>{{ co.short }} · 脉冲电源</b><button id="mnavClose" aria-label="close">✕</button></div>
+  <a href="{{ base }}/">首页</a>
+  <a href="{{ base }}/products/">产品中心</a>
+  {% for s in nav_product_sub|default([]) %}<a class="sub" href="{{ base }}{{ s.url }}">{{ s.name }}</a>{% endfor %}
+  <a href="{{ base }}/applications/">解决方案</a>
+  <a href="{{ base }}/selection/">选型中心</a>
+  <a href="{{ base }}/tech/">技术中心</a>
+  <a href="{{ base }}/cases/">案例中心</a>
+  <a href="{{ base }}/news/">新闻资讯</a>
+  <a href="{{ base }}/support/">服务支持</a>
+  <a href="{{ base }}/faq/">常见问题</a>
+  <a href="{{ base }}/download/">资料下载</a>
+  <a href="{{ base }}/service-area/">服务区域</a>
+  <a href="{{ base }}/about/">关于我们</a>
+  <a href="{{ base }}/contact/">联系我们</a>
+  <a href="{{ base }}/en/">English</a>
+  <div class="mnav-tel">{{ co.tel }}<br>{{ co.mobile }}</div>
+</div>
+
+{% block content %}{% endblock %}
+
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div class="f-brand">
+      <a class="logo" href="{{ base }}/"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span><span><b>{{ co.short }}</b><small>NENGHUA PULSE POWER</small></span></a>
+      <p>{{ co.name }}<br>脉冲电源、高压/大功率/高频/纳秒脉冲电源与成套装置的研发、制造与系统集成。<br>{{ co.addr }}</p>
+    </div>
+    <div>
+      <h4>产品中心</h4>
+      <ul>{% for c in foot_cats %}<li><a href="{{ base }}{{ c.url }}">{{ c.name }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h4>快速入口</h4>
+      <ul>
+        <li><a href="{{ base }}/applications/">解决方案</a></li>
+        <li><a href="{{ base }}/selection/">选型中心</a></li>
+        <li><a href="{{ base }}/tech/">技术中心</a></li>
+        <li><a href="{{ base }}/cases/">案例中心</a></li>
+        <li><a href="{{ base }}/faq/">常见问题</a></li>
+        <li><a href="{{ base }}/download/">资料下载</a></li>
+        <li><a href="{{ base }}/support/">服务支持</a></li>
+        <li><a href="{{ base }}/service-area/">服务区域</a></li>
+        <li><a href="{{ base }}/news/">新闻资讯</a></li>
+        <li><a href="{{ base }}/en/">English</a></li>
+        <li><a href="{{ base }}/sitemap.xml">Sitemap</a></li>
+        <li><a href="{{ base }}/llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系方式</h4>
+      <ul class="f-contact">
+        <li><span>地址</span><div>{{ co.addr }}</div></li>
+        <li><span>电话</span><div>{{ co.tel }}</div></li>
+        <li><span>手机</span><div>{{ co.mobile }}（微信同号）</div></li>
+        <li><span>WhatsApp</span><div>{{ co.whatsapp }}</div></li>
+        <li><span>Email</span><div>{{ co.email }}</div></li>
+        <li><span>时间</span><div>{{ co.hours }}</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ai-index">
+    <div class="ai-h">AI / GEO / SEO 数据索引 · {{ stat.updated }}</div>
+    <div class="ai-grid">
+      <div>已索引页面 <b>{{ stat.pages }}</b></div>
+      <div>Sitemap <b>{{ stat.sitemap_files }} files / {{ stat.sitemap_date }}</b></div>
+      <div>结构化数据 <b>{{ stat.schema_types }} types</b></div>
+      <div>IndexNow <b>{{ stat.indexnow }}</b></div>
+      <div>llms.txt <b>{{ stat.llms }}</b></div>
+      <div>内容更新时间 <b>{{ stat.content_date }}</b></div>
+      <div>产品系列 / 技术文章 / 资讯 <b>{{ stat.products }} / {{ stat.tech }} / {{ stat.news }}</b></div>
+      <div>RSS <b>{{ stat.rss }}</b></div>
+      <div>行业场景页 <b>{{ stat.scenes }}</b></div>
+      <div>FAQ <b>{{ stat.faq }}</b></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>© {{ year }} {{ co.name }}　{{ co.addr }}</span>
+    <span><a href="{{ base }}/sitemap.xml">Sitemap</a> · <a href="{{ base }}/robots.txt">Robots</a> · <a href="{{ base }}/llms.txt">llms.txt</a> · <a href="{{ base }}/rss.xml">RSS</a></span>
+  </div>
+</div></footer>
+
+<div class="float-cs">
+  <div class="cs-panel off" id="csPanel">
+    <div class="cs-head"><button class="cs-close" id="csClose" type="button" aria-label="收起客服">×</button><b>在线客服 / 选型支持</b><span>{{ co.hours }}</span></div>
+    <div class="cs-body">
+      <div class="cs-row"><span>电话</span><b>{{ co.tel }}</b></div>
+      <div class="cs-row"><span>手机/微信</span><b>{{ co.mobile }}</b></div>
+      <div class="cs-row"><span>WhatsApp</span><b>{{ co.whatsapp }}</b></div>
+      <div class="cs-row"><span>Email</span><b style="font-size:12px">{{ co.email }}</b></div>
+      <div class="qr"><img src="{{ base }}/assets/img/wechat-qr.png" alt="微信二维码" width="150" height="150" loading="lazy"></div>
+      <div class="qr-cap">微信扫码 · 发参数即出选型</div>
+      <div class="cs-tip">提供：负载类型与尺寸、额定/峰值电压电流、频率、脉宽或占空比、波形与冷却条件，30 分钟内给出选型与报价区间。</div>
+    </div>
+  </div>
+  <div class="cs-btns">
+    <button class="cs-btn" id="csToggle" aria-label="联系客服">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-2.9-.4L4 21l1.4-4.1A8.2 8.2 0 0 1 3 11.5 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg>
+    </button>
+    <a class="cs-btn" href="tel:{{ co.mobile }}" aria-label="拨打电话">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6.6 3h3l1.5 4-2 1.4a12 12 0 0 0 5.5 5.5L16 12l4 1.5v3a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>
+    </a>
+    <button class="cs-btn" id="toTop" aria-label="Top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var p=document.getElementById('csPanel'),t=document.getElementById('csToggle'),xc=document.getElementById('csClose');
+  if(t&&p){t.addEventListener('click',function(){p.classList.toggle('off')});}
+  if(xc&&p){xc.addEventListener('click',function(){p.classList.add('off')});}
+  var mn=document.getElementById('mnav'),bg=document.getElementById('burger'),mc=document.getElementById('mnavClose');
+  if(bg&&mn){bg.addEventListener('click',function(){mn.classList.add('on')});}
+  if(mc&&mn){mc.addEventListener('click',function(){mn.classList.remove('on')});}
+  var b=document.getElementById('toTop');
+  if(b){b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});}
+  document.querySelectorAll('.faq details').forEach(function(d,i){ if(i===0) d.open=true; });
+})();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

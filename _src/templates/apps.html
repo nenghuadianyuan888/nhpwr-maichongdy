@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner{% if b_img %} b-img-r{% endif %}">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if not loop.last %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a><span>/</span>{% else %}<span>{{ c.name }}</span>{% endif %}{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}</div>
+    </div>
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>{% endif %}
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="grid-4">
+      {% for h in hubs %}
+      <a class="feat" href="{{ base }}{{ h.url }}">
+        <div class="n">{{ h.count }} 个场景</div>
+        <h3>{{ h.h1 }}</h3>
+        <p>{{ h.overview }}</p>
+      </a>
+      {% endfor %}
+    </div>
+    {% for g in groups %}
+    <div class="sec-head" id="{{ g.anchor }}" style="margin:34px 0 18px">
+      <div><div class="eyebrow">{{ g.en }}</div><h2 style="font-size:22px"><a href="{{ base }}{{ g.url }}" style="color:inherit;text-decoration:none">{{ g.name }}</a></h2>
+        <p>{{ g.overview }}</p></div>
+      <a class="more" href="{{ base }}{{ g.url }}">进入行业方案 →</a>
+    </div>
+    <div class="grid-4">
+      {% for s in g.scenes %}
+      <a class="cat-card" href="{{ base }}{{ s.url }}">
+        <img src="{{ base }}/assets/img/p/{{ s.img }}.webp" alt="{{ s.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body">
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.desc }}</p>
+          <div class="cc-meta">{{ s.priority }} · 查看方案</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="prose" style="margin-top:36px">
+      <h2>解决方案怎么用</h2>
+      <p>每个场景页给出工艺概述、脉冲电源在工艺中的作用、推荐波形与参数窗口、推荐系列与配置、工艺痛点与对策、常见问题。参数窗口为同类工艺的通用参考区间，
+        具体项目需按负载尺寸、材料/工件、产能与现场供电条件调整；页面内容可直接用于技术协议初稿。</p>
+      <p>如果您的工艺不在列表中，可提供工艺说明与负载参数，我们按“负载—波形—电压电流—冷却与接口”四步给出配置建议。</p>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>按工艺咨询</span></div>
+      <div class="ac-b">
+        <p>提供工艺名称、负载尺寸、电压电流与节拍，30 分钟内出初步方案。</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（微信同号）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">提交工艺参数</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>热门系列</span></div>
+      <div class="ac-b aside-list">{% for c in foot_cats %}<a href="{{ base }}{{ c.url }}"><span>{{ c.name }}</span></a>{% endfor %}</div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

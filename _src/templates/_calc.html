@@ -1,0 +1,46 @@
+<div class="calc" id="pulseCalc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:18px;border:1px solid #dbe4ee;border-radius:10px;background:#f7fafc">
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334">平均电流 Iₐ（A）
+    <input id="cAvg" type="number" value="100" min="0" step="any" style="padding:8px 10px;border:1px solid #c9d6e2;border-radius:6px;font-size:15px"></label>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334">占空比 D（%，可留空）
+    <input id="cDuty" type="number" value="40" min="0" max="100" step="any" style="padding:8px 10px;border:1px solid #c9d6e2;border-radius:6px;font-size:15px"></label>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334">频率 f（Hz，可留空）
+    <input id="cFreq" type="number" value="1000" min="0" step="any" style="padding:8px 10px;border:1px solid #c9d6e2;border-radius:6px;font-size:15px"></label>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334">脉宽 τ（μs，可留空）
+    <input id="cWidth" type="number" value="400" min="0" step="any" style="padding:8px 10px;border:1px solid #c9d6e2;border-radius:6px;font-size:15px"></label>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334">电压（V，可留空）
+    <input id="cVolt" type="number" value="60" min="0" step="any" style="padding:8px 10px;border:1px solid #c9d6e2;border-radius:6px;font-size:15px"></label>
+  <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334">余量系数（默认 1.2）
+    <input id="cMargin" type="number" value="1.2" min="1" max="2" step="0.05" style="padding:8px 10px;border:1px solid #c9d6e2;border-radius:6px;font-size:15px"></label>
+  <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <button type="button" class="btn btn-pri" id="cGo">计算结果</button>
+    <span id="cMsg" style="font-size:12px;color:#6b7c8d">占空比 = 频率 × 脉宽；任填两项即可推出第三项（例如填频率与脉宽自动算占空比）。</span>
+  </div>
+  <div id="cOut" style="grid-column:1/-1;padding:14px 16px;border-radius:8px;background:#0b2746;color:#e8f4ff;font-size:14px;line-height:1.9">
+    结果将显示在这里：峰值电流、占空比、平均功率、估算容量与冷却建议。
+  </div>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function num(id){var v=parseFloat($(id).value);return isFinite(v)?v:null;}
+  function calc(){
+    var i=num('cAvg'),d=num('cDuty'),f=num('cFreq'),t=num('cWidth'),v=num('cVolt'),m=num('cMargin')||1.2;
+    if(f!==null&&t!==null&&f>0&&t>0){ d=f*t/1e6*100; if(d<=100){$('cDuty').value=(Math.round(d*100)/100);} }
+    else if(f!==null&&d!==null&&f>0&&d>0){ t=d/100/f*1e6; $('cWidth').value=(Math.round(t*100)/100); }
+    else if(t!==null&&d!==null&&t>0&&d>0){ f=d/100/(t/1e6); $('cFreq').value=(Math.round(f*100)/100); }
+    d=num('cDuty'); f=num('cFreq'); t=num('cWidth');
+    var out=[],peak=null,pavg=null,cap=null;
+    if(i!==null&&d!==null&&d>0&&d<=100){ peak=i/(d/100); }
+    if(i!==null&&v!==null){ pavg=v*i/1000; cap=pavg*m; }
+    out.push('占空比 D = '+(d!==null?d.toFixed(1)+' %':'—')+'　频率 f = '+(f!==null?f+' Hz':'—')+'　脉宽 τ = '+(t!==null?t+' μs':'—'));
+    out.push('峰值电流 Iₚ = Iₐ ÷ D = '+(peak!==null?peak.toFixed(1)+' A':'—（需平均电流与占空比）'));
+    out.push('平均功率 P ≈ U × Iₐ = '+(pavg!==null?pavg.toFixed(2)+' kW':'—（需电压与平均电流）'));
+    out.push('估算容量（含余量 ×'+m+'）：'+(cap!==null?cap.toFixed(2)+' kW':'—')+'　冷却建议：'+(cap===null?'—':(cap>=10?'水冷（连续运行/高温现场优先）':'风冷（常规）')));
+    out.push('<span style="color:#8fe3ee">提示：以上为初步估算，峰值电流决定器件与线缆、平均值决定发热与容量；最终配置以工程师复核与技术协议为准。</span>');
+    $('cOut').innerHTML=out.join('<br>');
+  }
+  $('cGo').addEventListener('click',calc);
+  ['cAvg','cDuty','cFreq','cWidth','cVolt','cMargin'].forEach(function(id){$(id).addEventListener('input',calc);});
+  calc();
+})();
+</script>

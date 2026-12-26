@@ -1,0 +1,27 @@
+{
+ "report": {
+  "pages": 303,
+  "images": 1401,
+  "missing_alt": 0,
+  "links": 36134,
+  "broken_links": 0,
+  "sitemap_urls": 302,
+  "schema_types": {
+   "Organization": 302,
+   "WebSite": 302,
+   "BreadcrumbList": 295,
+   "FAQPage": 269,
+   "TechArticle": 106,
+   "Product": 78,
+   "Article": 24,
+   "NewsArticle": 10,
+   "ContactPage": 1
+  },
+  "dup_titles": 0,
+  "dup_descs": 0,
+  "errors": 0,
+  "warnings": 0
+ },
+ "errors": [],
+ "warnings": []
+}

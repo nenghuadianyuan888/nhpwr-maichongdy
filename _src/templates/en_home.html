@@ -1,0 +1,92 @@
+{% extends "en_base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">JINAN NENGHUA · PULSE POWER MANUFACTURER</div>
+      <h1>Pulse power supplies, <em>sized to your load &amp; waveform</em></h1>
+      <p class="hero-sub">High voltage, high power, high current, high frequency, nanosecond, microsecond, bipolar, programmable, solid-state and turnkey pulse power systems.
+        We size from the load: load → waveform → voltage &amp; current → cooling &amp; interface.</p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="{{ base }}/en/products/">Browse {{ total }} product lines</a>
+        <a class="btn btn-ghost" href="{{ base }}/en/contact/">Send your load data</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>11</b><span>product lines</span></div>
+        <div><b>kV–MV</b><span>voltage &amp; power range</span></div>
+        <div><b>kHz–MHz</b><span>frequency range</span></div>
+        <div><b>24h</b><span>engineering reply</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"><img src="{{ base }}/assets/img/hero-hall.webp" alt="Pulse power supply production hall at Nenghua, Jinan" width="1600" height="1200" fetchpriority="high"></div>
+      <div class="glass"><b>Typical delivery</b>
+        <ul><li>Waveform: square / rectangular / bipolar</li><li>Frequency, pulse width and duty programmable</li><li>Air or water cooling, cabinet integration</li><li>RS485 / Modbus / Ethernet / analog control</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap">
+  <div class="item"><span class="ico">◈</span><div><b>Sized from the load</b><span>Peak &amp; average first, then rating</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>Verifiable parameters</b><span>Every value tied to a test condition</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>Factory burn-in</b><span>Test records shipped with every unit</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>Spares &amp; response</b><span>Common modules in stock</span></div></div>
+</div></section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">PRODUCTS</div><h2>Product lines</h2>
+        <p>11 English product lines covering high voltage, high power, high current, high frequency, nanosecond, microsecond, millisecond, bipolar, programmable, modular and turnkey pulse power systems.</p></div>
+      <a class="more" href="{{ base }}/en/products/">All products →</a>
+    </div>
+    <div class="grid-3">
+      {% for it in items %}
+      <a class="cat-card" href="{{ base }}{{ it.url }}">
+        <img src="{{ base }}/assets/img/p/{{ it.img }}.webp" alt="{{ it.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body"><h3>{{ it.name }}</h3><p>{{ it.desc }}</p><div class="cc-meta">{{ it.tag }}</div></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">APPLICATIONS</div><h2>Industries we supply</h2>
+        <p>Plating &amp; surface treatment, ECM &amp; EDM, plasma &amp; coating, water &amp; environment, energy &amp; battery, pulse magnetic field, laser &amp; research and electrostatic applications.</p></div>
+      <a class="more" href="{{ base }}/en/applications/">All applications →</a>
+    </div>
+    <div class="grid-3">
+      {% for a in apps %}
+      <a class="feat" href="{{ base }}{{ a.url }}"><div class="n">{{ a.n }}</div><h3>{{ a.name }}</h3><p>{{ a.desc }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">TECH CENTER</div><h2>Pulse power knowledge &amp; guides</h2></div>
+      <a class="more" href="{{ base }}/en/tech/">All articles →</a>
+    </div>
+    <div class="grid-3">
+      {% for a in arts %}
+      <article class="news-card"><span class="nc-cat">Guide</span><a class="nc-title" href="{{ base }}{{ a.url }}">{{ a.title }}</a><p class="nc-exc">{{ a.desc }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip"><div class="wrap">
+  <div><h2>Send the load data, get a configuration in one working day</h2>
+    <p>Load type and size, peak and average voltage/current, frequency, pulse width or duty cycle, waveform, cooling conditions and destination port.</p></div>
+  <div class="acts">
+    <a class="btn btn-pri" href="{{ base }}/en/contact/">Request a quote</a>
+    <a class="btn btn-ghost" href="mailto:{{ eco.email }}">{{ eco.email }}</a>
+  </div>
+</div></section>
+{% endblock %}

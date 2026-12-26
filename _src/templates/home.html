@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="grid-lines"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">{{ co.name }} · NENGHUA PULSE POWER</div>
+      <h1>脉冲电源，<em>按波形与工况定参数</em></h1>
+      <p class="hero-sub">高压、大功率、大电流、高频、纳秒、微秒、双极性、可编程、固态、水冷、模块化、脉冲发生器、成套装置、实验室与防爆 {{ stat.series }} 大系列脉冲电源：
+        按“负载 → 波形 → 电压电流 → 冷却与接口”四步选型，每个系列与场景页给出参数表、波形窗口与常见问题，参数可写进技术协议。</p>
+      <div class="hero-acts">
+        <a class="btn btn-pri" href="{{ base }}/products/">查看 {{ stat.series }} 大脉冲电源系列</a>
+        <a class="btn btn-ghost" href="{{ base }}/selection/">按工况选型</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>{{ stat.series }}</b><span>产品系列</span></div>
+        <div><b>{{ stat.series_max }}<span> 档位</span></b><span>规划型号参考</span></div>
+        <div><b>{{ stat.industries }}</b><span>行业解决方案</span></div>
+        <div><b>{{ stat.scenes }}</b><span>工艺场景方案</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="frame"><img src="{{ base }}/assets/img/hero-hall.webp" alt="济南能华机电脉冲电源生产车间实拍" width="1600" height="1200" fetchpriority="high"></div>
+      <div class="glass"><b>脉冲电源可定制要点</b>
+        <ul><li>波形：方波 / 矩形波 / 梯形波 / 双极性换向</li><li>电压 / 电流 / 频率 / 脉宽 / 占空比按工况可调</li><li>风冷或水冷，机柜可集成控制与联锁</li><li>RS485 / Modbus / 以太网 / 模拟量接口</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="trust"><div class="wrap">
+  <div class="item"><span class="ico">◈</span><div><b>按负载定参数</b><span>先算峰值与平均，再选型</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>参数可核验</b><span>每个系列独立参数表</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>出厂满载老化</b><span>测试记录随货交付</span></div></div>
+  <div class="item"><span class="ico">◈</span><div><b>备件与响应</b><span>常用模块常备库存</span></div></div>
+</div></section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">PRODUCT CENTER</div><h2>产品中心：{{ stat.series }} 大脉冲电源系列</h2>
+        <p>按电压与能量、频率与脉宽、极性与控制、结构与成套、科研与特种分组；每个系列页给出产品概述、技术参数表、系列档位与型号、工作原理与设计要点、典型应用场景、选型要点与常见问题。</p></div>
+      <a class="more" href="{{ base }}/products/">全部产品 →</a>
+    </div>
+    <div class="grid-3">
+      {% for c in products %}
+      <a class="cat-card" href="{{ base }}{{ c.url }}">
+        <img src="{{ base }}/assets/img/p/{{ c.img }}.webp" alt="{{ c.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body"><h3>{{ c.name }}</h3><p>{{ c.desc }}</p>
+          <div class="cc-meta">{{ c.group }} · {{ c.tag }}</div></div>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="kw-tags" style="margin-top:22px">
+      {% for g in groups %}<a href="{{ base }}/products/#{{ g.anchor }}">{{ g.name }}</a>{% endfor %}
+      <a href="{{ base }}/products/high-voltage/">高压脉冲电源</a>
+      <a href="{{ base }}/products/high-power/">大功率脉冲电源</a>
+      <a href="{{ base }}/products/high-current/">大电流脉冲电源</a>
+      <a href="{{ base }}/products/high-frequency/">高频脉冲电源</a>
+      <a href="{{ base }}/products/nanosecond/">纳秒脉冲电源</a>
+      <a href="{{ base }}/products/bipolar/">双极性脉冲电源</a>
+      <a href="{{ base }}/products/programmable/">可编程脉冲电源</a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">APPLICATIONS</div><h2>行业解决方案：按工艺给波形与参数窗口</h2>
+        <p>电镀与表面处理、电化学加工与电火花、等离子体与镀膜、水处理与环境、能源与电池、脉冲磁场与材料、激光与高能科研、静电应用 {{ stat.industries }} 个行业簇、{{ stat.scenes }} 个工艺场景，给出推荐波形、参数窗口、推荐系列与痛点对策。</p></div>
+      <a class="more" href="{{ base }}/applications/">全部解决方案 →</a>
+    </div>
+    <div class="grid-4">
+      {% for s in apps %}
+      <a class="feat" href="{{ base }}{{ s.url }}">
+        <div class="n">{{ s.stat }}</div>
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.desc }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">TECH CENTER</div><h2>技术中心：脉冲电源原理、选型、工艺与运维</h2>
+        <p>按基础原理、参数与选型、工艺应用、故障维护与标准 4 个栏目整理的 {{ stat.tech }} 篇技术文章，每篇给出结论、计算式与参数表。</p></div>
+      <a class="more" href="{{ base }}/tech/">全部技术文章 →</a>
+    </div>
+    <div class="grid-4">
+      {% for c in tech_cats %}
+      <a class="cat-card" href="{{ base }}{{ c.url }}">
+        <img src="{{ base }}/assets/img/p/{{ c.img }}.webp" alt="{{ c.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body"><h3>{{ c.name }}</h3><p>{{ c.desc }}</p><div class="cc-meta">{{ c.count }} 篇 · 查看全部</div></div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">CASES</div><h2>典型配置案例</h2>
+        <p>{{ case_total }} 个按行业与配置组织的典型案例：电镀、微弧氧化、电解抛光、阳极氧化、等离子体、水处理、电池、脉冲磁场、激光与高能等，给出工况难点、方案配置与可复用经验。</p></div>
+      <a class="more" href="{{ base }}/cases/">全部案例 →</a>
+    </div>
+    <div class="grid-3">
+      {% for c in cases[:6] %}
+      <article class="news-card">
+        <span class="nc-cat">{{ c.ind }}</span>
+        <a class="nc-title" href="{{ base }}{{ c.url }}">{{ c.title }}</a>
+        <p class="nc-exc">{{ c.desc }}</p>
+        <div class="nc-meta"><span>{{ c.power }}</span><span>{{ c.pol }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow">NEWS</div><h2>新闻资讯：行业动态与每日技术资讯</h2>
+        <p>行业趋势、技术前沿、选型指南、工艺应用与运维问答，以及每天 {{ stat.daily }} 篇脉冲电源干货更新。</p></div>
+      <a class="more" href="{{ base }}/news/">全部资讯 →</a>
+    </div>
+    <div class="grid-3">
+      {% for n in news %}
+      <article class="news-card">
+        <span class="nc-cat">{{ n.cat_name }}</span>
+        <a class="nc-title" href="{{ base }}{{ n.url }}">{{ n.title }}</a>
+        <p class="nc-exc">{{ n.excerpt }}</p>
+        <div class="nc-meta"><span>{{ n.date }}</span></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip"><div class="wrap">
+  <div>
+    <h2>把负载与工况发给我们，30 分钟内出选型与报价区间</h2>
+    <p>需要：负载类型与尺寸、额定/峰值电压电流、频率、脉宽或占空比、波形、工作制与冷却条件。</p>
+  </div>
+  <div class="acts">
+    <a class="btn btn-pri" href="tel:{{ co.mobile }}">{{ co.mobile }}</a>
+    <a class="btn btn-ghost" href="mailto:{{ co.email }}">{{ co.email }}</a>
+  </div>
+</div></section>
+{% endblock %}

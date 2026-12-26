@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner{% if b_img %} b-img-r{% endif %}">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if not loop.last %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a><span>/</span>{% else %}<span>{{ c.name }}</span>{% endif %}{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}<span>更新 <b>{{ stat.content_date }}</b></span></div>
+    </div>
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }} 实拍" width="900" height="675"></div>{% endif %}
+  </div>
+</section>
+
+<div class="layout">
+  <main>
+    {% for g in groups %}
+    <div class="sec-head" id="{{ g.anchor }}" style="margin:34px 0 18px">
+      <div><div class="eyebrow">{{ g.en|default('SERIES') }}</div><h2 style="font-size:22px">{{ g.name }}</h2>
+        <p>{{ g.desc }}</p></div>
+      <a class="more" href="{{ base }}/products/">{{ g.cats|length }} 个系列 →</a>
+    </div>
+    <div class="grid-3">
+      {% for c in g.cats %}
+      <a class="cat-card" href="{{ base }}{{ c.url }}">
+        <img src="{{ base }}/assets/img/p/{{ c.img }}.webp" alt="{{ c.name }}" loading="lazy" width="900" height="675">
+        <div class="cc-body">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.desc }}</p>
+          <div class="cc-meta">{{ c.tag }} · 查看参数与选型</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="prose" style="margin-top:40px">
+      <h2>产品中心说明</h2>
+      <p>本页按“电压与能量、频率与脉宽、极性与控制、结构与成套、科研与特种”五组组织，共 {{ total }} 个脉冲电源系列。
+        每个系列页给出产品概述、技术参数表、系列档位与型号、工作原理与设计要点、典型应用场景、选型要点与常见问题；进一步的选型计算见“选型中心”，工艺方案见“解决方案”，原理与故障文章见“技术中心”。</p>
+      <p>页面中的参数为规划参考范围，具体指标以订货技术协议与出厂试验记录为准。选型时请提供负载类型与尺寸、额定与峰值电压电流、频率、脉宽或占空比、波形与冷却条件。</p>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>选型与报价</span><span style="font-size:12px;color:#8fe3ee">24H</span></div>
+      <div class="ac-b">
+        <p>提供负载与工况参数，工程师给出电流核算、拓扑推荐与报价区间。</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（微信同号）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">在线提交工况</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>热门系列</span></div>
+      <div class="ac-b aside-list">
+        {% for c in foot_cats %}<a href="{{ base }}{{ c.url }}"><span>{{ c.name }}</span></a>{% endfor %}
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>行业解决方案</span></div>
+      <div class="ac-b aside-list">
+        {% for s in nav_apps[:8] %}<a href="{{ base }}{{ s.url }}"><span>{{ s.name }}</span></a>{% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

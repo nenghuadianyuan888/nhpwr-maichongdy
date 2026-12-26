@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner b-img-r">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb"><a href="{{ base }}/">首页</a><span>/</span><span>常见问题</span></div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta"><span>{{ total }} 组问答</span><span>{{ groups|length }} 个分类</span><span>更新 <b>{{ stat.content_date }}</b></span></div>
+    </div>
+    <div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="脉冲电源常见问题" width="900" height="675"></div>
+  </div>
+</section>
+<div class="layout">
+  <main>
+    <div class="kw-tags" style="margin:0 0 20px">
+      {% for g in groups %}<a href="{{ base }}/faq/#{{ g.anchor }}">{{ g.name }}（{{ g.qas|length }}）</a>{% endfor %}
+    </div>
+    <div class="prose">
+      {% for g in groups %}
+      <h2 id="{{ g.anchor }}">{{ g.name }}</h2>
+      <div class="faq">
+        {% for q,a in g.qas %}
+        <details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <p style="margin-top:26px">问题未覆盖？致电能华机电 {{ co.tel }} / {{ co.mobile }}（微信同号），或到 <a href="{{ base }}/tech/">技术中心</a> 查看 {{ stat.tech }} 篇专题文章。</p>
+    </div>
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>直接问工程师</span></div>
+      <div class="ac-b">
+        <p>报负载类型、电压电流与波形要求，30 分钟内给出选型核算与报价区间。</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（微信同号）<br>{{ co.email }}</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">提交问题</a>
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>快速入口</span></div>
+      <div class="ac-b aside-list">
+        <a href="{{ base }}/selection/"><span>选型中心</span></a>
+        <a href="{{ base }}/products/"><span>产品中心</span></a>
+        <a href="{{ base }}/tech/"><span>技术中心</span></a>
+        <a href="{{ base }}/cases/"><span>案例中心</span></a>
+        <a href="{{ base }}/download/"><span>资料下载</span></a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

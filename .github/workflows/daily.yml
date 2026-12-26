@@ -1,0 +1,56 @@
+name: daily-pulse-news
+
+# 每天北京时间约 07:10 生成 10 篇脉冲电源技术资讯 → 重建站点 → 自检 → IndexNow 推送 → 推送代码触发 GitHub Pages
+on:
+  schedule:
+    - cron: "10 23 * * *"   # UTC 23:10 = 北京时间 07:10
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-pulse-news
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install jinja2
+
+      - name: Generate today's 10 articles
+        run: python3 _src/daily.py --count 10
+
+      - name: Build site
+        run: python3 _src/build.py
+
+      - name: Self-check (SEO/GEO/links/schema)
+        run: python3 _src/check.py
+
+      - name: IndexNow push (new URLs only)
+        run: python3 _src/indexnow.py --root . --only-new --date "$(TZ=Asia/Shanghai date +%F)"
+
+      - name: Commit and push
+        run: |
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "daily: $(TZ=Asia/Shanghai date +%F) 脉冲电源技术资讯 + 站点重建"
+            git pull --rebase origin main || true
+            git push origin HEAD
+          fi

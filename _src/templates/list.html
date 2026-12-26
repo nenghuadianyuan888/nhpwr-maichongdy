@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner{% if b_img %} b-img-r{% endif %}">
+  <div class="pattern"></div>
+  <div class="wrap bp">
+    <div>
+      <div class="crumb">{% for c in crumb %}{% if not loop.last %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a><span>/</span>{% else %}<span>{{ c.name }}</span>{% endif %}{% endfor %}</div>
+      <h1>{{ h1 }}</h1>
+      <p class="b-sub">{{ b_sub }}</p>
+      <div class="b-meta">{% for m in b_meta %}<span>{{ m }}</span>{% endfor %}<span>共 <b>{{ total }}</b> 条</span></div>
+    </div>
+    {% if b_img %}<div class="b-img"><img src="{{ base }}/assets/img/b/{{ b_img }}.webp" alt="{{ h1 }}" width="900" height="675"></div>{% endif %}
+  </div>
+</section>
+{% if intro %}
+<div class="wrap"><div class="prose" style="padding-top:26px"><p class="lead">{{ intro }}</p></div></div>
+{% endif %}
+<div class="layout">
+  <main>
+    {% if tabs %}
+    <div class="kw-tags" style="margin:0 0 18px">
+      {% for t in tabs %}<a href="{{ base }}{{ t.url }}"{% if t.on %} class="on"{% endif %}>{{ t.name }}（{{ t.count }}）</a>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="news-list">
+      {% for n in items %}
+      <article class="news-row">
+        <div class="nc-meta">{% if n.cat_name %}<span class="nc-cat">{{ n.cat_name }}</span>{% endif %}{% if n.date %}<span>{{ n.date }}</span>{% endif %}{% if n.kw %}<span>{{ n.kw }}</span>{% endif %}</div>
+        <a class="nc-title" href="{{ base }}{{ n.url }}">{{ n.title }}</a>
+        {% if n.excerpt %}<p class="nc-exc">{{ n.excerpt }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% if pager %}
+    <div class="pager">
+      {% if pager.prev %}<a href="{{ base }}{{ pager.prev }}">上一页</a>{% endif %}
+      {% for x in pager.pages %}{% if x.cur %}<span class="cur">{{ x.n }}</span>{% else %}<a href="{{ base }}{{ x.url }}">{{ x.n }}</a>{% endif %}{% endfor %}
+      {% if pager.next %}<a href="{{ base }}{{ pager.next }}">下一页</a>{% endif %}
+    </div>
+    {% endif %}
+  </main>
+  <aside class="aside">
+    <div class="aside-card">
+      <div class="ac-h"><span>{{ side_title|default('栏目导航') }}</span></div>
+      <div class="ac-b aside-list">
+        {% for t in side_nav %}<a href="{{ base }}{{ t.url }}"><span>{{ t.name }}</span><span>{{ t.count }}</span></a>{% endfor %}
+      </div>
+    </div>
+    <div class="aside-card">
+      <div class="ac-h"><span>技术咨询</span></div>
+      <div class="ac-b">
+        <p>{{ side_note|default('文章与方案中的参数为规划参考区间，具体项目按负载与工况核定。') }}</p>
+        <div class="aside-tel">{{ co.tel }}</div>
+        <p>{{ co.mobile }}（微信同号）</p>
+        <a class="btn btn-pri" href="{{ base }}/contact/">咨询工程师</a>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
