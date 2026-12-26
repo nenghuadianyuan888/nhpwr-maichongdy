@@ -224,6 +224,7 @@ def submit_terralink(timeout=40):
     url = "https://rjcwild.xyz/add.php"
     s = requests.Session()
     s.headers.update(HEADERS)
+    s.headers.update({"Origin": "https://rjcwild.xyz", "Referer": url})
     r = s.get(url, timeout=timeout)
     if r.status_code != 200:
         return {"status": "failed", "http": r.status_code, "detail": "GET add.php failed"}
@@ -257,6 +258,7 @@ def submit_meweblink(timeout=40):
     url = "https://meweblink.com/submit/"
     s = requests.Session()
     s.headers.update(HEADERS)
+    s.headers.update({"Origin": "https://meweblink.com", "Referer": url})
     r = s.get(url, timeout=timeout)
     if r.status_code != 200:
         return {"status": "failed", "http": r.status_code, "detail": "GET submit page failed"}
@@ -302,6 +304,7 @@ def submit_chipjourney(timeout=40):
     url = "https://chipjourney.com/directory/submit/"
     s = requests.Session()
     s.headers.update(HEADERS)
+    s.headers.update({"Origin": "https://chipjourney.com", "Referer": url})
     r = s.get(url, timeout=timeout)
     if r.status_code != 200:
         return {"status": "failed", "http": r.status_code, "detail": "GET submit page failed"}
@@ -341,6 +344,7 @@ def submit_zearches(timeout=40):
     url = "https://zearches.com/submit-website-free.php"
     s = requests.Session()
     s.headers.update(HEADERS)
+    s.headers.update({"Origin": "https://zearches.com", "Referer": url})
     r = s.get(url, timeout=timeout)
     if r.status_code != 200:
         return {"status": "failed", "http": r.status_code, "detail": "GET submit page failed"}
@@ -368,9 +372,9 @@ def submit_zearches(timeout=40):
     text = visible_text(r2)
     low = text.lower()
     detail = short(text)
-    if "booking.php" in r2.url.lower() or any(k in low for k in ("verify your email", "verification code", "choose an available")):
+    if "booking.php" in r2.url.lower():
         return {"status": "awaiting_email", "http": r2.status_code, "url": r2.url,
-                "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 " + EMAIL + " 邮件完成验证"}
+                "detail": "已提交表单并发送邮箱验证码，Zearches 需在 booking.php 验证邮箱并选档期后才会发布；请查收 " + EMAIL + " 邮件完成验证"}
     err = dom_errors(r2) or find_error(text)
     if err:
         return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": err}
@@ -465,8 +469,6 @@ def main():
 
     if not todo:
         print("backlinks queue exhausted: no pending targets (%d/%d attempted)" % (len(done), len(TARGETS)))
-        state["last_run"] = {"at": now_iso(), "processed": [], "message": "queue exhausted"}
-        save_state(a.state, state)
         return 0
 
     state["last_run"] = {"at": now_iso(), "processed": []}
