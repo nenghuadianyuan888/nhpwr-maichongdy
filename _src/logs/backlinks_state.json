@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T01:48:57+08:00",
+  "updated_at": "2026-12-27T01:49:50+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -136,6 +136,33 @@
       "detail": "Go-FindYou.de 自动填表提交成功（erfolg=1，记录 id=14863，mail=sent）；需点击发到 18766446695@163.com 的确认邮件链接后才进入审核",
       "at": "2026-12-27T01:48:57+08:00",
       "name": "Go-FindYou.de"
+    },
+    "telegraph": {
+      "name": "Telegraph",
+      "target": "https://telegra.ph/",
+      "status": "published",
+      "url": "https://telegra.ph/Pulse-Power-Supply-Selection-Notes-12-26",
+      "http": 200,
+      "detail": "Telegraph 文章已上线，正文含官网链接",
+      "at": "2026-12-27T01:49:50+08:00"
     }
+  },
+  "night_marathon": {
+    "started_at": "2026-12-27T01:49:49+08:00",
+    "ends_at": "2026-12-27T06:45:00+08:00",
+    "queue_total": 36,
+    "attempts": [
+      {
+        "at": "2026-12-27T01:49:50+08:00",
+        "key": "telegraph",
+        "name": "Telegraph",
+        "target": "https://telegra.ph/",
+        "status": "published",
+        "url": "https://telegra.ph/Pulse-Power-Supply-Selection-Notes-12-26",
+        "http": 200,
+        "detail": "Telegraph 文章已上线，正文含官网链接"
+      }
+    ],
+    "last_attempt_at": "2026-12-27T01:49:50+08:00"
   }
 }

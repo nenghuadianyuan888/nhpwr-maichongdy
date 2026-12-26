@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-27T01:49:50+08:00",
+  "ends_at": "2026-12-27T06:45:00+08:00",
+  "attempts": [
+    {
+      "at": "2026-12-27T01:49:50+08:00",
+      "key": "telegraph",
+      "name": "Telegraph",
+      "target": "https://telegra.ph/",
+      "status": "published",
+      "url": "https://telegra.ph/Pulse-Power-Supply-Selection-Notes-12-26",
+      "http": 200,
+      "detail": "Telegraph 文章已上线，正文含官网链接"
+    }
+  ]
+}
