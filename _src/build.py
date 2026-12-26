@@ -567,7 +567,9 @@ class Builder:
             self.render("list.html", ("news/index.html" if i == 0 else "news/page/%d/index.html" % (i + 1)),
                         h1=("脉冲电源新闻资讯：行业动态与每日技术资讯" if i == 0 else "脉冲电源新闻资讯（第 %d 页）" % (i + 1)),
                         title=("脉冲电源新闻资讯_行业动态/选型指南/工艺应用/运维问答_能华机电" if i == 0 else "脉冲电源新闻资讯_第%d页_能华机电" % (i + 1)),
-                        desc="能华机电脉冲电源资讯：行业动态、技术前沿、选型指南、工艺应用与运维问答，每天更新 %d 篇脉冲电源干货，支持 RSS 订阅。" % DAILY_TARGET,
+                        desc=("能华机电脉冲电源资讯：行业动态、技术前沿、选型指南、工艺应用与运维问答，每天更新 %d 篇脉冲电源干货，支持 RSS 订阅。" % DAILY_TARGET
+                              if i == 0 else
+                              "能华机电脉冲电源资讯第 %d 页：行业动态、技术前沿、选型指南、工艺应用与运维问答，每天更新 %d 篇脉冲电源干货。" % (i + 1, DAILY_TARGET)),
                         keywords="脉冲电源资讯,脉冲电源新闻,脉冲电源技术文章",
                         canonical=DOMAIN + url, og_image="/assets/img/b/news.webp", nav_on="news", b_img="news", crumb=crumb,
                         b_sub="行业动态、技术前沿、选型指南、工艺应用与运维问答；每天 %d 篇更新，支持 RSS 订阅。" % DAILY_TARGET,

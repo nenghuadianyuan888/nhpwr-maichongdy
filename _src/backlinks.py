@@ -1,0 +1,472 @@
+# -*- coding: utf-8 -*-
+"""脉冲电源站（https://maichongdy.nhpwr.com）免登录目录站外链发布器。
+
+设计：
+  - 只做已认可的 5 个免登录目录站：TerraLink / MeWebLink / ChipJourney / Zearches / DevElif。
+  - 每个目录站、每个网站只提交一次，状态持久化在 _src/logs/backlinks_state.json。
+  - 默认每次运行（每天定时任务）按队列顺序提交 1 个待办站点；全部跑完后安全空跑，
+    不重复提交，避免被判垃圾外链。
+  - 新增目录站时，在 TARGETS 中追加一项并实现对应 submit 函数即可扩展。
+
+用法：
+  python3 _src/backlinks.py --limit 1             # 每日定时任务：提交 1 个待办目录站
+  python3 _src/backlinks.py --limit 0             # 提交所有待办目录站
+  python3 _src/backlinks.py --site terralink      # 只处理指定目录站
+  python3 _src/backlinks.py --dry-run --limit 0   # 只校验文案与队列，不发请求
+  python3 _src/backlinks.py --retry-failed        # 允许重试此前 failed 的站点
+"""
+import argparse
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+
+import requests
+from bs4 import BeautifulSoup
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+STATE_PATH = os.path.join(HERE, "logs", "backlinks_state.json")
+
+SITE_URL = "https://maichongdy.nhpwr.com/"
+SITE_HOST = "maichongdy.nhpwr.com"
+EMAIL = "18766446695@163.com"
+
+TITLE = "Nenghua Pulse Power Supply"
+DESC = (
+    "Nenghua designs and manufactures high-voltage, high-power, high-frequency, nanosecond, "
+    "bipolar and programmable pulse power supplies, sized from the load for plating, plasma, "
+    "water treatment, battery and laser applications."
+)
+FULL = (
+    "Jinan Nenghua Electromechanical Equipment Co., Ltd. designs and manufactures industrial pulse power supplies in Jinan, China. "
+    "The product range covers high-voltage (1 kV to 150 kV), high-power (1 kW to 1 MW), high-current, "
+    "high-frequency (1 kHz to 1 MHz), nanosecond, microsecond, millisecond, bipolar, unipolar, programmable, "
+    "modular, solid-state, water-cooled, laboratory and explosion-proof pulse power supplies, plus pulse generators "
+    "and turnkey cabinets. The website explains pulse power working principles, provides selection guidance and "
+    "parameter windows, and includes application notes for plating and surface treatment, ECM and EDM, plasma and coating, "
+    "water treatment, battery formation, pulse magnetic fields, laser and high-energy research, and electrostatic applications. "
+    "Engineers can compare product lines, read bilingual technical articles and send load data for a configuration and quotation."
+)
+FEATURES = "\n".join([
+    "11 pulse power supply product lines from 1 kW to 1 MW and 1 kV to 150 kV",
+    "High-voltage, high-power, high-frequency, nanosecond, microsecond and bipolar topologies",
+    "Application guides for plating, plasma, water treatment, battery, laser and research",
+    "Load-based sizing: waveform, voltage, current, frequency, cooling and interface",
+    "Bilingual Chinese and English technical resources with an online inquiry form",
+])
+AUDIENCE = (
+    "Process engineers, equipment integrators and factory maintenance teams specifying pulse power "
+    "for plating, plasma, water treatment, battery, laser or research equipment."
+)
+USE_CASE = (
+    "An engineer enters the load type, peak and average voltage and current, frequency, pulse width, "
+    "waveform and cooling conditions, compares product lines, reads application notes and sends an "
+    "inquiry for a configuration and quote."
+)
+DIFFERENTIATOR = (
+    "The site is dedicated to pulse power supplies, with load-based sizing guidance, published parameter "
+    "windows, application notes and bilingual technical articles from the manufacturer's engineering team."
+)
+LANGUAGES = ["English", "Chinese (Simplified)"]
+
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+)
+HEADERS = {
+    "User-Agent": UA,
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+}
+
+TARGETS = [
+    {"key": "terralink", "name": "TerraLink", "home": "https://rjcwild.xyz/"},
+    {"key": "meweblink", "name": "MeWebLink", "home": "https://meweblink.com/"},
+    {"key": "chipjourney", "name": "ChipJourney", "home": "https://chipjourney.com/directory/"},
+    {"key": "zearches", "name": "Zearches", "home": "https://zearches.com/"},
+    {"key": "develif", "name": "DevElif", "home": "https://develif.com/"},
+]
+
+
+def now_iso():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def load_state(path):
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                state = json.load(f)
+            if isinstance(state, dict) and isinstance(state.get("targets"), dict):
+                return state
+        except Exception:
+            pass
+    return {"updated_at": None, "last_run": None, "targets": {}}
+
+
+def save_state(path, state):
+    state["updated_at"] = now_iso()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def visible_text(resp):
+    soup = BeautifulSoup(resp.text, "html.parser")
+    for tag in soup(["script", "style", "noscript"]):
+        tag.decompose()
+    return re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+
+
+def short(s, n=280):
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    return s[:n]
+
+
+def find_error(text):
+    low = text.lower()
+    patterns = [
+        "already listed", "already exists", "already submitted", "duplicate",
+        "invalid url", "invalid website", "please enter a valid", "not a valid",
+        "error:", "failed to", "submission failed", "submission rejected",
+        "not allowed", "spam", "too many requests", "rate limit",
+    ]
+    for p in patterns:
+        if p in low:
+            return p
+    return ""
+
+
+def find_success(text):
+    low = text.lower()
+    for p in ["thank you", "thank you for", "submission received", "submitted successfully",
+              "successfully submitted", "added successfully", "listed successfully",
+              "published", "pending review", "awaiting review", "under review", "received"]:
+        if p in low:
+            return p
+    return ""
+
+
+def collect_languages(soup):
+    vals = set()
+    for inp in soup.find_all("input", {"name": "language_choices[]"}):
+        if inp.get("value"):
+            vals.add(inp.get("value"))
+    return [x for x in LANGUAGES if x in vals]
+
+
+def common_payload(url):
+    return {
+        "url": url,
+        "title": TITLE,
+        "description": DESC,
+        "full_description": FULL,
+        "features": FEATURES,
+        "audience": AUDIENCE,
+        "use_case": USE_CASE,
+        "differentiator": DIFFERENTIATOR,
+        "pricing": "contact",
+        "access": "none",
+        "contact_email": EMAIL,
+    }
+
+
+def validate_copy():
+    checks = [
+        ("TITLE", TITLE, 2, 30),
+        ("DESC", DESC, 50, 250),
+        ("FULL", FULL, 300, 1000),
+        ("FEATURES", FEATURES, 100, 640),
+        ("AUDIENCE", AUDIENCE, 30, 200),
+        ("USE_CASE", USE_CASE, 60, 260),
+        ("DIFFERENTIATOR", DIFFERENTIATOR, 25, 280),
+    ]
+    for name, val, lo, hi in checks:
+        if not (lo <= len(val) <= hi):
+            raise ValueError("%s length %d outside %d-%d" % (name, len(val), lo, hi))
+    lines = FEATURES.splitlines()
+    if not (3 <= len(lines) <= 5):
+        raise ValueError("FEATURES must have 3-5 lines")
+    for line in lines:
+        if not (10 <= len(line) <= 120):
+            raise ValueError("feature line length %d outside 10-120: %s" % (len(line), line))
+
+
+# ---------------------------------------------------------------------------
+# Each submit_* returns a dict with status:
+#   published | submitted | awaiting_email | failed
+# ---------------------------------------------------------------------------
+
+def submit_terralink(timeout=40):
+    url = "https://rjcwild.xyz/add.php"
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    r = s.get(url, timeout=timeout)
+    if r.status_code != 200:
+        return {"status": "failed", "http": r.status_code, "detail": "GET add.php failed"}
+    data = {
+        "url": SITE_URL,
+        "category_id": "12",  # Machinery & Plant
+        "title": TITLE,
+        "description": DESC,
+        "email": EMAIL,
+    }
+    r2 = s.post(url, data=data, timeout=timeout, allow_redirects=True)
+    text = visible_text(r2)
+    detail = short(text)
+    # Check the public listing as the authoritative verification.
+    verify_url = "https://rjcwild.xyz/sites/%s" % SITE_HOST
+    try:
+        rv = s.get(verify_url, timeout=timeout)
+        if rv.status_code == 200 and SITE_HOST in rv.text:
+            return {"status": "published", "url": verify_url, "http": r2.status_code, "detail": "listing verified"}
+    except Exception:
+        pass
+    if find_error(text):
+        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+    if find_success(text) or r2.status_code in (200, 201, 302):
+        return {"status": "submitted", "http": r2.status_code, "url": r2.url, "detail": detail}
+    return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+
+
+def submit_meweblink(timeout=40):
+    url = "https://meweblink.com/submit/"
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    r = s.get(url, timeout=timeout)
+    if r.status_code != 200:
+        return {"status": "failed", "http": r.status_code, "detail": "GET submit page failed"}
+    soup = BeautifulSoup(r.text, "html.parser")
+    csrf_el = soup.find("input", {"name": "csrf"})
+    if not csrf_el:
+        return {"status": "failed", "detail": "csrf input not found"}
+    data = common_payload(SITE_URL)
+    data.update({
+        "csrf": csrf_el.get("value", ""),
+        "title": TITLE,
+        "category_id": "2",  # Technology
+        "website_type": "business",
+        "region": "Worldwide",
+        "language_choices[]": collect_languages(soup) or LANGUAGES,
+        "social_links": "",
+        "company_website": "",
+    })
+    time.sleep(3)
+    r2 = s.post(url, data=data, timeout=timeout, allow_redirects=True)
+    text = visible_text(r2)
+    final = r2.url
+    detail = short(text)
+    m = re.search(r'href="(/site/[^"]*%s[^"]*)"' % re.escape(SITE_HOST.replace(".", "-")), r2.text, re.I)
+    if not m:
+        m = re.search(r'href="(/site/[^"]+)"', r2.text, re.I)
+    if "/site/" in final:
+        return {"status": "published", "url": final, "http": r2.status_code, "detail": detail}
+    if m:
+        return {"status": "published", "url": urllib.parse.urljoin("https://meweblink.com", html.unescape(m.group(1))),
+                "http": r2.status_code, "detail": detail}
+    if find_error(text):
+        return {"status": "failed", "http": r2.status_code, "url": final, "detail": detail}
+    if find_success(text):
+        return {"status": "submitted", "http": r2.status_code, "url": final, "detail": detail}
+    return {"status": "failed", "http": r2.status_code, "url": final, "detail": detail}
+
+
+def submit_chipjourney(timeout=40):
+    url = "https://chipjourney.com/directory/submit/"
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    r = s.get(url, timeout=timeout)
+    if r.status_code != 200:
+        return {"status": "failed", "http": r.status_code, "detail": "GET submit page failed"}
+    soup = BeautifulSoup(r.text, "html.parser")
+    csrf_el = soup.find("input", {"name": "csrf"})
+    if not csrf_el:
+        return {"status": "failed", "detail": "csrf input not found"}
+    data = common_payload(SITE_URL)
+    data.update({
+        "csrf": csrf_el.get("value", ""),
+        "website_company": "",  # honeypot, must stay empty
+        "title": TITLE,
+        "category": "technology",
+        "website_type": "business",
+        "region": "Worldwide",
+        "language_choices[]": collect_languages(soup) or LANGUAGES,
+        "social_links": "",
+        "agree": "yes",
+    })
+    time.sleep(4)
+    r2 = s.post(url, data=data, timeout=timeout, allow_redirects=True)
+    text = visible_text(r2)
+    detail = short(text)
+    if find_error(text):
+        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+    m = re.search(r'href="(/directory/[^"]+)"', r2.text, re.I)
+    if m and "submit" not in m.group(1):
+        return {"status": "published", "url": urllib.parse.urljoin("https://chipjourney.com", html.unescape(m.group(1))),
+                "http": r2.status_code, "detail": detail}
+    if find_success(text) or r2.status_code in (200, 201, 302):
+        return {"status": "submitted", "http": r2.status_code, "url": r2.url, "detail": detail}
+    return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+
+
+def submit_zearches(timeout=40):
+    url = "https://zearches.com/submit-website-free.php"
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    r = s.get(url, timeout=timeout)
+    if r.status_code != 200:
+        return {"status": "failed", "http": r.status_code, "detail": "GET submit page failed"}
+    soup = BeautifulSoup(r.text, "html.parser")
+    csrf_el = soup.find("input", {"name": "csrf_token"})
+    started_el = soup.find("input", {"name": "form_started_at"})
+    origin_el = soup.find("input", {"name": "form_origin"})
+    if not csrf_el or not started_el:
+        return {"status": "failed", "detail": "csrf_token/form_started_at not found"}
+    data = common_payload(SITE_URL)
+    data.update({
+        "csrf_token": csrf_el.get("value", ""),
+        "form_started_at": started_el.get("value", ""),
+        "form_origin": origin_el.get("value", "submit-page") if origin_el else "submit-page",
+        "title": TITLE,
+        "directory": "business-company",
+        "website_type": "business",
+        "service_area": "Worldwide",
+        "language_choices[]": collect_languages(soup) or LANGUAGES,
+        "social_links": "",
+        "website": "",  # honeypot, must stay empty
+    })
+    time.sleep(6)
+    r2 = s.post("https://zearches.com/submit.php", data=data, timeout=timeout, allow_redirects=True)
+    text = visible_text(r2)
+    low = text.lower()
+    detail = short(text)
+    if find_error(text) and not any(k in low for k in ("verify your email", "booking", "verification")):
+        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+    if "booking.php" in r2.url.lower() or any(k in low for k in ("verify your email", "verification code", "choose an available")):
+        return {"status": "awaiting_email", "http": r2.status_code, "url": r2.url,
+                "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 " + EMAIL + " 邮件完成验证"}
+    if find_success(text) or r2.status_code in (200, 201, 302):
+        return {"status": "submitted", "http": r2.status_code, "url": r2.url, "detail": detail}
+    return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+
+
+def submit_develif(timeout=40):
+    url = "https://develif.com/api/submit"
+    payload = {
+        "url": SITE_URL,
+        "email": EMAIL,
+        "name": TITLE,
+        "description": DESC,
+        "category": "Technology & Software",
+        "locale": "en",
+    }
+    s = requests.Session()
+    s.headers.update(HEADERS)
+    s.headers.update({
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Origin": "https://develif.com",
+        "Referer": "https://develif.com/add",
+    })
+    try:
+        r = s.post(url, data=json.dumps(payload), timeout=timeout)
+    except Exception as e:
+        return {"status": "failed", "detail": "request error: %s" % short(e, 160)}
+    try:
+        j = r.json()
+    except Exception:
+        j = {}
+    if r.status_code == 200 and j.get("slug"):
+        return {"status": "published", "url": "https://develif.com/s/%s" % j.get("slug"), "http": r.status_code,
+                "detail": short(j.get("message") or "published")}
+    msg = j.get("error") or j.get("message") or visible_text(r)
+    return {"status": "failed", "http": r.status_code, "detail": short(msg)}
+
+
+SUBMITTERS = {
+    "terralink": submit_terralink,
+    "meweblink": submit_meweblink,
+    "chipjourney": submit_chipjourney,
+    "zearches": submit_zearches,
+    "develif": submit_develif,
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--limit", type=int, default=1, help="本次最多处理几个待办目录站；0 表示全部")
+    ap.add_argument("--site", default="", help="只处理指定目录站 key")
+    ap.add_argument("--state", default=STATE_PATH)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--retry-failed", action="store_true")
+    a = ap.parse_args()
+
+    validate_copy()
+    state = load_state(a.state)
+    done = state["targets"]
+
+    if a.site:
+        wanted = [t for t in TARGETS if t["key"] == a.site]
+        if not wanted:
+            print("unknown site key:", a.site)
+            return 2
+        todo = wanted
+    else:
+        todo = []
+        for t in TARGETS:
+            st = done.get(t["key"], {}).get("status")
+            if st is None or (a.retry_failed and st == "failed"):
+                todo.append(t)
+        if a.limit and a.limit > 0:
+            todo = todo[:a.limit]
+
+    if a.dry_run:
+        print(json.dumps({
+            "dry_run": True,
+            "site": SITE_URL,
+            "copy_lengths": {
+                "title": len(TITLE), "description": len(DESC), "full_description": len(FULL),
+                "features": len(FEATURES), "audience": len(AUDIENCE), "use_case": len(USE_CASE),
+                "differentiator": len(DIFFERENTIATOR),
+            },
+            "todo": [{"key": t["key"], "name": t["name"]} for t in todo],
+            "state": {k: v.get("status") for k, v in done.items()},
+        }, ensure_ascii=False, indent=2))
+        return 0
+
+    if not todo:
+        print("backlinks queue exhausted: no pending targets (%d/%d attempted)" % (len(done), len(TARGETS)))
+        state["last_run"] = {"at": now_iso(), "processed": [], "message": "queue exhausted"}
+        save_state(a.state, state)
+        return 0
+
+    state["last_run"] = {"at": now_iso(), "processed": []}
+    for t in todo:
+        key = t["key"]
+        print("[backlinks] submitting", key, t["name"], flush=True)
+        try:
+            res = SUBMITTERS[key]()
+        except Exception as e:
+            res = {"status": "failed", "detail": "exception: %s" % short(e, 200)}
+        res["at"] = now_iso()
+        res["name"] = t["name"]
+        done[key] = res
+        state["targets"] = done
+        state["last_run"]["processed"].append({"key": key, "status": res.get("status"), "detail": short(res.get("detail"), 160)})
+        print("[backlinks]", key, json.dumps(res, ensure_ascii=False)[:500], flush=True)
+        save_state(a.state, state)
+        if key != todo[-1]["key"]:
+            time.sleep(2)
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

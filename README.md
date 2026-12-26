@@ -28,15 +28,16 @@ maichongdy-site/
 ├── sitemap.xml + sitemap-*.xml (6 个子 sitemap)  robots.txt  rss.xml
 ├── llms.txt  llms-en.txt  <indexnow-key>.txt  indexnow-key.txt
 ├── CNAME  .nojekyll  README.md
-├── .github/workflows/daily.yml      每日 10 篇自动发布 + 重建 + 推送
+├── .github/workflows/daily.yml      每日 10 篇自动发布 + 重建 + IndexNow + 外链队列（GitHub Actions）
 └── _src/                            生成器（不参与发布，但随仓库跟踪）
     ├── build.py                     静态生成器（303 页）
     ├── gen.py                       内容合成器（系列/型号/行业/场景/文章/案例）
     ├── know.py                      17 系列 + 8 行业簇知识库（en/tag/spec/ov/feat/pts/faqs/scenes）
     ├── plan/data_pages.py           规划表：17 系列、8 行业簇、47 场景、英文口径
     ├── plan/data_tech.py            规划表：101 技术文章、24 案例、12 资料、40 FAQ、22 英文页、50 型号
-    ├── daily.py                     每日 10 篇资讯生成器（幂等，写入 data/daily.json）
+    ├── daily.py                     每日 10 篇资讯生成器（幂等，写入 data/daily.json，全站 title/desc 去重）
     ├── indexnow.py                  IndexNow 推送（api.indexnow.org）
+    ├── backlinks.py                 免登录目录站外链队列发布器（每日 1 站，状态落盘防重）
     ├── check.py                     自检：死链/图片/alt/title/description/canonical/H1/schema/sitemap
     ├── publish.py                   本地 git 提交推送
     ├── templates/                   Jinja2 模板（base/home/doc/products/apps/list/faq/404/en_*/_calc/_contact）
@@ -78,6 +79,14 @@ python3 _src/publish.py -m "说明"      # git add / commit / push
 - **Bing Webmaster**：已验证 `nhpwr.com`，提交同一 sitemap；IndexNow 已覆盖新 URL。
 - **国内**：百度搜索资源平台（已验证域）、头条/360/神马等按需提交 sitemap。
 - **AI 平台**：`robots.txt` 明确允许 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot、Googlebot、Bingbot、Baiduspider、Bytespider、YisouSpider；`llms.txt` / `llms-en.txt` 提供结构化站点摘要。
+
+## 外链自动发布（`_src/backlinks.py`）
+
+只做已认可的 5 个免登录目录站，按队列每天提交 1 个：TerraLink → MeWebLink → ChipJourney → Zearches → DevElif。每个目录站只提交一次，状态记录在 `_src/logs/backlinks_state.json`，全部跑完后空跑不重复提交。
+
+- 手动试跑：`python3 _src/backlinks.py --dry-run --limit 0`（仅校验文案/队列）
+- 手动提交指定站：`python3 _src/backlinks.py --site terralink`
+- 说明：Zearches 提交后需邮箱验证码并选档期才会发布（脚本记为 `awaiting_email`）；DevElif 可能拒收二级域名。
 
 ## 口径声明
 

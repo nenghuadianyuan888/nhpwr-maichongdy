@@ -2,7 +2,7 @@
 """每日技术资讯生成器：每天 10 篇脉冲电源相关文章，写入 data/daily.json（幂等：同一日期不重复生成）。
 用法：python3 daily.py [--today YYYY-MM-DD] [--count 10] [--start YYYY-MM-DD]
 """
-import os, sys, json, random, argparse, datetime
+import os, sys, json, random, argparse, datetime, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -13,6 +13,36 @@ from know import SERIES_KNOW, CLUSTER_KNOW
 DATA = os.path.join(HERE, "data", "daily.json")
 LOGS = os.path.join(HERE, "logs")
 START = "2026-12-26"
+ROOT = os.path.dirname(HERE)
+TITLE_SFX = "_济南能华机电"
+RE_TITLE = re.compile(r"<title>(.*?)</title>", re.S)
+RE_DESC = re.compile(r'<meta name="description" content="(.*?)"', re.S)
+
+
+def collect_existing_seo(db=None, root=ROOT):
+    """收集全站已有 title / description，避免日更文章与既有页面重复。"""
+    titles, descs = set(), set()
+    for dp, dn, fn in os.walk(root):
+        norm = dp.replace(os.sep, "/")
+        if any(x in norm for x in ("/_src", "/.git", "/assets", "/_build")):
+            continue
+        for f in fn:
+            if not f.endswith(".html"):
+                continue
+            try:
+                h = open(os.path.join(dp, f), encoding="utf-8").read()
+            except Exception:
+                continue
+            mt = RE_TITLE.search(h)
+            md = RE_DESC.search(h)
+            if mt:
+                titles.add(mt.group(1).strip())
+            if md:
+                descs.add(md.group(1).strip())
+    for x in db or []:
+        titles.add(x.get("title", "") + TITLE_SFX)
+        descs.add((x.get("excerpt", "") or "")[:140].strip())
+    return titles, descs
 
 
 def pick(r, seq):
@@ -257,7 +287,7 @@ BASIC = [
       ["和直流电源的边界", ["直流电源输出连续平滑电流；脉冲电源多了一个时间维度。按工艺需求选择，不是替代关系。"]],],
      ["脉冲电源和直流电源有什么区别？", "直流连续输出；脉冲电源按频率/脉宽/占空比输出脉冲，峰值电流高于平均值，可改善镀层致密性、膜厚均匀性、放电稳定性等。"],
      ["脉冲电源有哪几种波形？", "常见有方波/矩形波、梯形波、双极性换向波，以及按工艺组合的脉冲群/多段程序波形。"], "tech"),
-    ("脉冲电源的三种常见主电路：IGBT、SiC 与晶闸管", "主电路决定电源的功率等级、频率能力与效率，选型时要与工艺参数匹配。",
+    ("脉冲电源主电路怎么选：IGBT、SiC 与晶闸管的区别", "主电路决定电源的功率等级、频率能力与效率，选型时要与工艺参数匹配。",
      [["IGBT", ["成熟、性价比高，适合 kHz 级高频与中大功率。", "驱动与保护成熟，维护方便。"]],
       ["SiC MOSFET", ["开关速度更快、损耗更低，适合更高频率与高温工况。", "成本较高，需匹配驱动与吸收设计。"]],
       ["晶闸管（SCR）", ["适合超大功率、工频/中频场合，抗冲击能力强。", "频率能力有限，体积较大。"]],
@@ -286,13 +316,14 @@ BASIC = [
 ]
 
 
-def make_day(date, count=10):
-    """为某一天生成 count 篇文章（确定性：同日期同结果）。"""
+def make_day(date, count=10, used_titles=None, used_descs=None):
+    """为某一天生成 count 篇文章（确定性：同日期同结果；自动避开全站已有 title/description）。"""
     d = datetime.date.fromisoformat(date)
     dnum = (d - datetime.date(2026, 1, 1)).days
     r = random.Random(dnum * 7919 + 13)
     out = []
-    seen_titles = set()
+    used_titles = used_titles if used_titles is not None else set()
+    used_descs = used_descs if used_descs is not None else set()
 
     def add(it):
         sl = "%s-%02d" % (date.replace("-", ""), len(out) + 1)
@@ -300,40 +331,52 @@ def make_day(date, count=10):
         it["id"] = sl
         out.append(it)
 
+    def is_new(it):
+        full = it["title"] + TITLE_SFX
+        desc = (it.get("excerpt") or "")[:140].strip()
+        return full not in used_titles and desc not in used_descs
+
+    def mark(it):
+        used_titles.add(it["title"] + TITLE_SFX)
+        used_descs.add((it.get("excerpt") or "")[:140].strip())
+
     for i in range(count):
-        for attempt in range(12):
+        for attempt in range(80):
             m = (i + dnum) % 10
             if m in (0, 1, 8):
                 s = pick(r, SERIES)
-                sc = pick(r, [x for x in SCENES if s["name"].replace("脉冲电源", "") in x["series"] or x["series"] in s["name"] or True])
+                sc = pick(r, SCENES)
                 it = g_select(r, i, dnum, s, sc)
             elif m in (2, 3, 9):
                 sc = pick(r, SCENES)
                 it = g_process(r, i, dnum, sc)
             elif m == 4:
-                t = MAINT[(dnum * 3 + i) % len(MAINT)]
+                t = MAINT[(dnum * 3 + i + attempt) % len(MAINT)]
                 it = base(None, date, "运维问答", t[0].split("：")[0].split("怎么")[0], t[0], "maintenance",
                           t[1], [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
             elif m == 5:
-                t = PARAM[(dnum * 2 + i) % len(PARAM)]
+                t = PARAM[(dnum * 2 + i + attempt) % len(PARAM)]
                 it = base(None, date, "参数解读", t[0].replace("怎么算", "").split("：")[0][:16], t[0], "tech",
                           t[1], [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
             elif m == 6:
-                t = BASIC[(dnum + i) % len(BASIC)]
+                t = BASIC[(dnum + i + attempt) % len(BASIC)]
                 it = base(None, date, "基础原理", t[0].split("：")[0].split("？")[0][:16], t[0], "tech",
                           t[1], [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
             else:
                 it = g_industry(r, i, dnum, pick(r, INDUSTRIES))
             it["date"] = date
-            if it["title"] not in seen_titles:
-                seen_titles.add(it["title"])
+            if is_new(it):
+                mark(it)
                 add(it)
                 break
         else:
-            # 兜底：仍保证当天 10 篇
+            # 兜底：仍保证当天 10 篇且 title/description 不重复
             t = MAINT[(dnum + i) % len(MAINT)]
-            it = base(None, date, "运维问答", t[0][:12], "%s（%s）" % (t[0], date), "maintenance", t[1],
+            title = "%s（%s·%02d）" % (t[0], date, i + 1)
+            lead = "%s（%s 更新，第 %d 篇）" % (t[1], date, i + 1)
+            it = base(None, date, "运维问答", t[0][:12], title, "maintenance", lead,
                       [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+            mark(it)
             add(it)
     return out
 
@@ -342,6 +385,7 @@ def ensure(today=None, count=10, start=START):
     today = today or datetime.date.today().isoformat()
     db = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else []
     have = set(x["date"] for x in db)
+    used_titles, used_descs = collect_existing_seo(db)
     s = datetime.date.fromisoformat(start)
     t = datetime.date.fromisoformat(today)
     new = []
@@ -349,7 +393,7 @@ def ensure(today=None, count=10, start=START):
     while cur <= t:
         ds = cur.isoformat()
         if ds not in have:
-            for it in make_day(ds, count):
+            for it in make_day(ds, count, used_titles, used_descs):
                 if not any(x["slug"] == it["slug"] for x in db):
                     db.append(it)
                     new.append(it)
