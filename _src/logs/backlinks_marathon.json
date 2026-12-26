@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:16:31+08:00",
+  "updated_at": "2026-12-27T02:16:34+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
   "attempts": [
     {
@@ -268,6 +268,22 @@
       "key": "probe_acedir",
       "name": "Ace Dir",
       "target": "https://www.acedir.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T02:16:34+08:00",
+      "key": "probe_primeLinks",
+      "name": "Prime Links Directory",
+      "target": "https://www.primelinksdirectory.com/submit-a-link.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过"
+    },
+    {
+      "at": "2026-12-27T02:16:34+08:00",
+      "key": "probe_apexdir",
+      "name": "Apex Dir",
+      "target": "https://www.apexdir.com/submit.html",
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过"
     }
