@@ -20,10 +20,10 @@
       "name": "TerraLink"
     },
     "meweblink": {
-      "status": "failed",
-      "http": 422,
-      "url": "https://meweblink.com/submit/",
-      "detail": "Please check your submission Please take a moment to review the form, then try again.",
+      "status": "published",
+      "http": 200,
+      "url": "https://meweblink.com/site/15880-maichongdy-nhpwr-com/",
+      "detail": "MeWebLink 提交成功（Origin/Referer 修复后），自动审核通过并已上线",
       "at": "2026-12-27T00:58:24+08:00",
       "name": "MeWebLink"
     },
