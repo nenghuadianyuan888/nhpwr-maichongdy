@@ -131,12 +131,13 @@ def short(s, n=280):
 
 
 def find_error(text):
+    """只匹配强错误短语，避免目录站页脚里的 anti-spam / already listed? 等通用文案误判。"""
     low = text.lower()
     patterns = [
-        "already listed", "already exists", "already submitted", "duplicate",
-        "invalid url", "invalid website", "please enter a valid", "not a valid",
-        "error:", "failed to", "submission failed", "submission rejected",
-        "not allowed", "spam", "too many requests", "rate limit",
+        "invalid url", "invalid website", "please enter a valid", "not a valid url",
+        "submission failed", "submission rejected", "security check failed",
+        "are you a bot", "too many requests", "rate limit exceeded",
+        "already listed:", "this site is already listed", "already submitted:",
     ]
     for p in patterns:
         if p in low:
@@ -144,11 +145,26 @@ def find_error(text):
     return ""
 
 
+def dom_errors(resp):
+    """提取服务端校验错误提示（空字段错误占位不算）。"""
+    try:
+        soup = BeautifulSoup(resp.text, "html.parser")
+    except Exception:
+        return ""
+    msgs = []
+    for el in soup.select("[role=alert], .field-error, .cj-field-error, .form-error, .alert-danger, .error-message, .flash-error"):
+        t = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
+        if t and len(t) >= 3:
+            msgs.append(t)
+    return short(" | ".join(msgs), 240)
+
+
 def find_success(text):
     low = text.lower()
-    for p in ["thank you", "thank you for", "submission received", "submitted successfully",
-              "successfully submitted", "added successfully", "listed successfully",
-              "published", "pending review", "awaiting review", "under review", "received"]:
+    for p in ["thank you for submitting", "thank you for your submission", "submission received",
+              "submitted successfully", "successfully submitted", "added successfully",
+              "listed successfully", "is now listed", "pending review", "awaiting review",
+              "under review", "has been received"]:
         if p in low:
             return p
     return ""
@@ -229,9 +245,10 @@ def submit_terralink(timeout=40):
             return {"status": "published", "url": verify_url, "http": r2.status_code, "detail": "listing verified"}
     except Exception:
         pass
-    if find_error(text):
-        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
-    if find_success(text) or r2.status_code in (200, 201, 302):
+    err = dom_errors(r2) or find_error(text)
+    if err:
+        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": err}
+    if find_success(text):
         return {"status": "submitted", "http": r2.status_code, "url": r2.url, "detail": detail}
     return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
 
@@ -271,9 +288,12 @@ def submit_meweblink(timeout=40):
     if m:
         return {"status": "published", "url": urllib.parse.urljoin("https://meweblink.com", html.unescape(m.group(1))),
                 "http": r2.status_code, "detail": detail}
-    if find_error(text):
-        return {"status": "failed", "http": r2.status_code, "url": final, "detail": detail}
+    err = dom_errors(r2) or find_error(text)
+    if err:
+        return {"status": "failed", "http": r2.status_code, "url": final, "detail": err}
     if find_success(text):
+        return {"status": "submitted", "http": r2.status_code, "url": final, "detail": detail}
+    if r2.status_code < 400 and "submit" not in final.rstrip("/").split("/")[-1]:
         return {"status": "submitted", "http": r2.status_code, "url": final, "detail": detail}
     return {"status": "failed", "http": r2.status_code, "url": final, "detail": detail}
 
@@ -305,13 +325,14 @@ def submit_chipjourney(timeout=40):
     r2 = s.post(url, data=data, timeout=timeout, allow_redirects=True)
     text = visible_text(r2)
     detail = short(text)
-    if find_error(text):
-        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
+    err = dom_errors(r2) or find_error(text)
+    if err:
+        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": err}
     m = re.search(r'href="(/directory/[^"]+)"', r2.text, re.I)
     if m and "submit" not in m.group(1):
         return {"status": "published", "url": urllib.parse.urljoin("https://chipjourney.com", html.unescape(m.group(1))),
                 "http": r2.status_code, "detail": detail}
-    if find_success(text) or r2.status_code in (200, 201, 302):
+    if find_success(text):
         return {"status": "submitted", "http": r2.status_code, "url": r2.url, "detail": detail}
     return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
 
@@ -347,12 +368,13 @@ def submit_zearches(timeout=40):
     text = visible_text(r2)
     low = text.lower()
     detail = short(text)
-    if find_error(text) and not any(k in low for k in ("verify your email", "booking", "verification")):
-        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
     if "booking.php" in r2.url.lower() or any(k in low for k in ("verify your email", "verification code", "choose an available")):
         return {"status": "awaiting_email", "http": r2.status_code, "url": r2.url,
                 "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 " + EMAIL + " 邮件完成验证"}
-    if find_success(text) or r2.status_code in (200, 201, 302):
+    err = dom_errors(r2) or find_error(text)
+    if err:
+        return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": err}
+    if find_success(text):
         return {"status": "submitted", "http": r2.status_code, "url": r2.url, "detail": detail}
     return {"status": "failed", "http": r2.status_code, "url": r2.url, "detail": detail}
 
