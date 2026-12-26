@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T01:00:44+08:00",
+  "updated_at": "2026-12-27T01:01:59+08:00",
   "last_run": {
-    "at": "2026-12-27T01:00:39+08:00",
+    "at": "2026-12-27T01:01:52+08:00",
     "processed": [
       {
-        "key": "chipjourney",
-        "status": "submitted",
-        "detail": "Submit Your Website for Free | ChipJourney Directory Skip to content Chip Journey Menu ☰ Directory Explore Our story Submit website ↗ ← Back to the directory SH"
+        "key": "zearches",
+        "status": "awaiting_email",
+        "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 18766446695@163.com 邮件完成验证"
       }
     ]
   },
@@ -34,6 +34,14 @@
       "detail": "Submit Your Website for Free | ChipJourney Directory Skip to content Chip Journey Menu ☰ Directory Explore Our story Submit website ↗ ← Back to the directory SHARE A USEFUL WEBSITE Submit your website. For free. No membership, payment or mandatory badge placement. Every submissio",
       "at": "2026-12-27T01:00:44+08:00",
       "name": "ChipJourney"
+    },
+    "zearches": {
+      "status": "awaiting_email",
+      "http": 200,
+      "url": "https://zearches.com/submit-website-free.php?status=error&code=invalid_request#submission-feedback",
+      "detail": "已提交表单，Zearches 需邮箱验证码并选档期后才会发布；请查收 18766446695@163.com 邮件完成验证",
+      "at": "2026-12-27T01:01:59+08:00",
+      "name": "Zearches"
     }
   }
 }
