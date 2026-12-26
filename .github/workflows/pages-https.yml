@@ -4,6 +4,8 @@ name: pages-https-probe
 # gh-pages 分支的 pages-status.json，便于外部无登录查看证书签发进度。
 on:
   workflow_dispatch: {}
+  schedule:
+    - cron: "*/10 * * * *"
   push:
     paths:
       - ".github/workflows/pages-https.yml"
