@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:16:25+08:00",
+  "updated_at": "2026-12-27T02:16:31+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -336,6 +336,41 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T02:16:25+08:00"
+    },
+    "probe_ilink": {
+      "name": "iLink Directory",
+      "target": "https://www.ilinkdirectory.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:26+08:00"
+    },
+    "probe_qualitylinks": {
+      "name": "Quality Links Dir",
+      "target": "https://www.qualitylinksdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:27+08:00"
+    },
+    "probe_elitedir": {
+      "name": "Elite Dir",
+      "target": "https://www.elitedir.com/submit-a-listing.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:29+08:00"
+    },
+    "probe_ayroo": {
+      "name": "Ayroo",
+      "target": "https://www.ayroo.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:30+08:00"
+    },
+    "probe_acedir": {
+      "name": "Ace Dir",
+      "target": "https://www.acedir.com/submit-a-listing/",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:31+08:00"
     }
   },
   "night_marathon": {
@@ -571,8 +606,48 @@
         "target": "https://www.activewebdir.com/submit.html",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:26+08:00",
+        "key": "probe_ilink",
+        "name": "iLink Directory",
+        "target": "https://www.ilinkdirectory.com/submit.html",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:27+08:00",
+        "key": "probe_qualitylinks",
+        "name": "Quality Links Dir",
+        "target": "https://www.qualitylinksdir.com/submit.html",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:29+08:00",
+        "key": "probe_elitedir",
+        "name": "Elite Dir",
+        "target": "https://www.elitedir.com/submit-a-listing.html",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:30+08:00",
+        "key": "probe_ayroo",
+        "name": "Ayroo",
+        "target": "https://www.ayroo.com/submit-a-listing/",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:31+08:00",
+        "key": "probe_acedir",
+        "name": "Ace Dir",
+        "target": "https://www.acedir.com/submit-a-listing/",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ],
-    "last_attempt_at": "2026-12-27T02:16:25+08:00"
+    "last_attempt_at": "2026-12-27T02:16:31+08:00"
   }
 }
