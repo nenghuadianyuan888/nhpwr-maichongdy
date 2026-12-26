@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:16:19+08:00",
+  "updated_at": "2026-12-27T02:16:25+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -301,6 +301,41 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T02:16:19+08:00"
+    },
+    "probe_trafficdirectory": {
+      "name": "Traffic Directory",
+      "target": "https://www.trafficdirectory.org/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:20+08:00"
+    },
+    "probe_familydir": {
+      "name": "Family Dir",
+      "target": "https://www.familydir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:21+08:00"
+    },
+    "probe_yellowlinker": {
+      "name": "Yellow Linker",
+      "target": "http://www.yellowlinker.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:23+08:00"
+    },
+    "probe_redditdirectory": {
+      "name": "Reddit Directory",
+      "target": "https://www.reddit-directory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:24+08:00"
+    },
+    "probe_activewebdir": {
+      "name": "Active Web Dir",
+      "target": "https://www.activewebdir.com/submit.html",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:25+08:00"
     }
   },
   "night_marathon": {
@@ -496,8 +531,48 @@
         "target": "https://www.prolinkdirectory.com/submit.php",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:20+08:00",
+        "key": "probe_trafficdirectory",
+        "name": "Traffic Directory",
+        "target": "https://www.trafficdirectory.org/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:21+08:00",
+        "key": "probe_familydir",
+        "name": "Family Dir",
+        "target": "https://www.familydir.com/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:23+08:00",
+        "key": "probe_yellowlinker",
+        "name": "Yellow Linker",
+        "target": "http://www.yellowlinker.com/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:24+08:00",
+        "key": "probe_redditdirectory",
+        "name": "Reddit Directory",
+        "target": "https://www.reddit-directory.com/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:25+08:00",
+        "key": "probe_activewebdir",
+        "name": "Active Web Dir",
+        "target": "https://www.activewebdir.com/submit.html",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ],
-    "last_attempt_at": "2026-12-27T02:16:19+08:00"
+    "last_attempt_at": "2026-12-27T02:16:25+08:00"
   }
 }
