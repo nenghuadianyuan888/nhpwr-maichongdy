@@ -1,0 +1,52 @@
+name: pages-https-probe
+
+# 临时运维工作流：读取 GitHub Pages 配置、尝试开启 Enforce HTTPS，并把状态写入
+# gh-pages 分支的 pages-status.json，便于外部无登录查看证书签发进度。
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/pages-https.yml"
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe and request HTTPS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
+          AUTH="Authorization: Bearer ${GH_TOKEN}"
+          ACC="Accept: application/vnd.github+json"
+          code=$(curl -sS -o pages_before.json -w "%{http_code}" -H "$AUTH" -H "$ACC" "$API")
+          echo "GET pages -> $code"
+          code2=$(curl -sS -o pages_put.json -w "%{http_code}" -X PUT -H "$AUTH" -H "$ACC" "$API" -d '{"https_enforced":true}')
+          echo "PUT https_enforced -> $code2"
+          code3=$(curl -sS -o pages_after.json -w "%{http_code}" -H "$AUTH" -H "$ACC" "$API")
+          echo "GET after -> $code3"
+          python3 - <<'PY'
+          import json, datetime
+          snap = {}
+          for k, f in [('before','pages_before.json'),('put','pages_put.json'),('after','pages_after.json')]:
+              try:
+                  snap[k] = json.load(open(f))
+              except Exception:
+                  snap[k] = open(f).read()[:2000]
+          snap['checked_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          json.dump(snap, open('/tmp/pages-status.json','w'), ensure_ascii=False, indent=2)
+          print(json.dumps(snap, ensure_ascii=False)[:1500])
+          PY
+          rm -rf /tmp/ghp-status
+          git clone -q --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/ghp-status
+          cp /tmp/pages-status.json /tmp/ghp-status/pages-status.json
+          cd /tmp/ghp-status
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          git add pages-status.json
+          git commit -q -m "chore: pages https probe $(date -u +%FT%TZ)" || true
+          git push -q origin gh-pages
