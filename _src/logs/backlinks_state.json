@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:16:14+08:00",
+  "updated_at": "2026-12-27T02:16:19+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -266,6 +266,41 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T02:16:14+08:00"
+    },
+    "probe_uniquelisting": {
+      "name": "Unique Listing",
+      "target": "https://www.uniquelisting.com/submit.php",
+      "status": "skipped",
+      "detail": "未发现含 URL 字段的免登录表单",
+      "at": "2026-12-27T02:16:15+08:00"
+    },
+    "probe_blackgreen": {
+      "name": "Black Green Directory",
+      "target": "https://www.blackgreendirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:16+08:00"
+    },
+    "probe_directory9": {
+      "name": "Directory 9",
+      "target": "https://www.directory9.biz/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:17+08:00"
+    },
+    "probe_ultimatedir": {
+      "name": "Ultimate Dir",
+      "target": "https://www.ultimatedir.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:18+08:00"
+    },
+    "probe_prolink": {
+      "name": "Pro Link Directory",
+      "target": "https://www.prolinkdirectory.com/submit.php",
+      "status": "skipped",
+      "detail": "页面含验证码/Cloudflare 防护，跳过",
+      "at": "2026-12-27T02:16:19+08:00"
     }
   },
   "night_marathon": {
@@ -421,8 +456,48 @@
         "target": "http://www.targetlink.biz/submit.php",
         "status": "skipped",
         "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:15+08:00",
+        "key": "probe_uniquelisting",
+        "name": "Unique Listing",
+        "target": "https://www.uniquelisting.com/submit.php",
+        "status": "skipped",
+        "detail": "未发现含 URL 字段的免登录表单"
+      },
+      {
+        "at": "2026-12-27T02:16:16+08:00",
+        "key": "probe_blackgreen",
+        "name": "Black Green Directory",
+        "target": "https://www.blackgreendirectory.com/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:17+08:00",
+        "key": "probe_directory9",
+        "name": "Directory 9",
+        "target": "https://www.directory9.biz/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:18+08:00",
+        "key": "probe_ultimatedir",
+        "name": "Ultimate Dir",
+        "target": "https://www.ultimatedir.com/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
+      },
+      {
+        "at": "2026-12-27T02:16:19+08:00",
+        "key": "probe_prolink",
+        "name": "Pro Link Directory",
+        "target": "https://www.prolinkdirectory.com/submit.php",
+        "status": "skipped",
+        "detail": "页面含验证码/Cloudflare 防护，跳过"
       }
     ],
-    "last_attempt_at": "2026-12-27T02:16:14+08:00"
+    "last_attempt_at": "2026-12-27T02:16:19+08:00"
   }
 }
