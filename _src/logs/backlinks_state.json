@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T02:07:16+08:00",
+  "updated_at": "2026-12-27T02:13:30+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -148,11 +148,10 @@
     },
     "writeas": {
       "name": "Write.as",
-      "target": "https://write.as/",
-      "status": "submitted",
+      "status": "failed",
       "url": "https://write.as/contentisblocked",
-      "detail": "Write.as API 返回文章 URL，待核验",
-      "at": "2026-12-27T01:58:33+08:00"
+      "detail": "Write.as API 返回 contentisblocked（内容被平台拦截），未真正上线",
+      "at": "2026-12-27T02:13:30+08:00"
     },
     "informationcrawler": {
       "name": "InformationCrawler",

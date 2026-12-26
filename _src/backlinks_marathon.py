@@ -451,6 +451,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--end", default="2026-12-27T06:45:00+08:00", help="北京时间结束时间（ISO8601）")
     ap.add_argument("--only", default="", help="只尝试指定 key，不等待")
+    ap.add_argument("--batch", action="store_true", help="一次性跑完当前待办队列（不按夜间时段等待）")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--git-sync", action="store_true")
     ap.add_argument("--state", default=STATE_PATH)
@@ -502,19 +503,16 @@ def main():
         print(json.dumps(rec, ensure_ascii=False)[:600])
         return 0
 
-    if now >= end:
+    if not a.batch and now >= end:
         print("[marathon] window already ended at", a.end, "now", now_iso())
         return 0
 
-    print("[marathon] start %s end %s todo=%d" % (now_iso(), a.end, len(todo)), flush=True)
+    print("[marathon] start %s end %s todo=%d batch=%s" % (now_iso(), a.end, len(todo), a.batch), flush=True)
     idx = 0
     while idx < len(todo):
         now = datetime.datetime.now(TZ)
-        if now >= end:
+        if not a.batch and now >= end:
             break
-        remaining = len(todo) - idx
-        interval = (end - now).total_seconds() / max(1, remaining)
-        interval = max(30, min(900, interval))
         q = todo[idx]
         idx += 1
         print("[marathon] (%d/%d) try %s %s" % (idx, len(todo), q["key"], q["name"]), flush=True)
@@ -539,6 +537,10 @@ def main():
         except Exception as e:
             print("[marathon] log write error", short(e, 120), flush=True)
         print("[marathon] result", json.dumps(rec, ensure_ascii=False)[:500], flush=True)
+        if a.batch:
+            if a.git_sync and (idx % 5 == 0 or idx >= len(todo)):
+                git_sync("night-backlinks: batch progress %d/%d" % (idx, len(todo)))
+            continue
         if a.git_sync:
             git_sync("night-backlinks: %s %s" % (q["key"], rec.get("status")))
         now2 = datetime.datetime.now(TZ)

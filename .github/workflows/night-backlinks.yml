@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: maichongdy-night-backlinks
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   TZ: Asia/Shanghai
@@ -49,4 +49,4 @@ jobs:
         run: |
           git config user.name "nhpwr-bot"
           git config user.email "18766446695@163.com"
-          python3 _src/backlinks_marathon.py --end "$END_AT" --git-sync
+          python3 _src/backlinks_marathon.py --end "$END_AT" --batch --git-sync
