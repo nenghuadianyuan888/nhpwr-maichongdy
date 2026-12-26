@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T00:58:24+08:00",
+  "updated_at": "2026-12-27T01:00:44+08:00",
   "last_run": {
-    "at": "2026-12-27T00:58:21+08:00",
+    "at": "2026-12-27T01:00:39+08:00",
     "processed": [
       {
-        "key": "meweblink",
-        "status": "failed",
-        "detail": "Please check your submission Please take a moment to review the form, then try again."
+        "key": "chipjourney",
+        "status": "submitted",
+        "detail": "Submit Your Website for Free | ChipJourney Directory Skip to content Chip Journey Menu ☰ Directory Explore Our story Submit website ↗ ← Back to the directory SH"
       }
     ]
   },
@@ -26,6 +26,14 @@
       "detail": "Please check your submission Please take a moment to review the form, then try again.",
       "at": "2026-12-27T00:58:24+08:00",
       "name": "MeWebLink"
+    },
+    "chipjourney": {
+      "status": "submitted",
+      "http": 200,
+      "url": "https://chipjourney.com/directory/submit/?received=1",
+      "detail": "Submit Your Website for Free | ChipJourney Directory Skip to content Chip Journey Menu ☰ Directory Explore Our story Submit website ↗ ← Back to the directory SHARE A USEFUL WEBSITE Submit your website. For free. No membership, payment or mandatory badge placement. Every submissio",
+      "at": "2026-12-27T01:00:44+08:00",
+      "name": "ChipJourney"
     }
   }
 }
