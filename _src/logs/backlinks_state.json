@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T01:01:59+08:00",
+  "updated_at": "2026-12-27T01:04:11+08:00",
   "last_run": {
-    "at": "2026-12-27T01:01:52+08:00",
+    "at": "2026-12-27T01:04:10+08:00",
     "processed": [
       {
-        "key": "zearches",
-        "status": "awaiting_email",
-        "detail": "带 Origin/Referer 提交成功，已进入 booking.php 等待邮箱验证验证码"
+        "key": "develif",
+        "status": "failed",
+        "detail": "Only the website's primary domain may be submitted."
       }
     ]
   },
@@ -42,6 +42,13 @@
       "detail": "已提交表单并发送邮箱验证码，Zearches 需在 booking.php 验证邮箱并选档期后才会发布；请查收 18766446695@163.com 邮件完成验证",
       "at": "2026-12-27T01:01:59+08:00",
       "name": "Zearches"
+    },
+    "develif": {
+      "status": "failed",
+      "http": 422,
+      "detail": "Only the website's primary domain may be submitted.",
+      "at": "2026-12-27T01:04:11+08:00",
+      "name": "DevElif"
     }
   }
 }
