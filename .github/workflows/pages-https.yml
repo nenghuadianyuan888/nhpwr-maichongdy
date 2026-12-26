@@ -104,3 +104,4 @@ jobs:
           git add pages-status.json indexnow_result.json 2>/dev/null || git add pages-status.json
           git commit -q -m "chore: pages https probe $(date -u +%FT%TZ)" || true
           git push -q origin gh-pages# probe-trigger: 2026-12-26T15:38:51Z
+# probe-trigger: 2026-12-26T15:41:50Z retry
