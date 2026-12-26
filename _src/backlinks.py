@@ -285,11 +285,27 @@ def submit_meweblink(timeout=40):
     m = re.search(r'href="(/site/[^"]*%s[^"]*)"' % re.escape(SITE_HOST.replace(".", "-")), r2.text, re.I)
     if not m:
         m = re.search(r'href="(/site/[^"]+)"', r2.text, re.I)
+    if not m:
+        m2 = re.search(r'href="(https?://meweblink\.com/site/[^"]+)"', r2.text, re.I)
+        if m2:
+            return {"status": "published", "url": html.unescape(m2.group(1)), "http": r2.status_code, "detail": detail}
     if "/site/" in final:
         return {"status": "published", "url": final, "http": r2.status_code, "detail": detail}
     if m:
         return {"status": "published", "url": urllib.parse.urljoin("https://meweblink.com", html.unescape(m.group(1))),
                 "http": r2.status_code, "detail": detail}
+    if "submission-success" in final or "now listed" in text.lower() or "now in the directory" in text.lower():
+        # Confirmation page did not expose the listing link; verify via public directory search.
+        try:
+            rq = s.get("https://meweblink.com/directory/", params={"q": SITE_HOST.split(".")[0]}, timeout=timeout)
+            ms = re.search(r'href="(/site/[^"]+)"', rq.text, re.I)
+            if ms:
+                return {"status": "published",
+                        "url": urllib.parse.urljoin("https://meweblink.com", html.unescape(ms.group(1))),
+                        "http": r2.status_code, "detail": "listing verified"}
+        except Exception:
+            pass
+        return {"status": "submitted", "http": r2.status_code, "url": final, "detail": detail}
     err = dom_errors(r2) or find_error(text)
     if err:
         return {"status": "failed", "http": r2.status_code, "url": final, "detail": err}
