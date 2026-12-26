@@ -1,7 +1,10 @@
 name: pages-https-probe
 
-# 临时运维工作流：读取 GitHub Pages 配置、尝试开启 Enforce HTTPS，并把状态写入
-# gh-pages 分支的 pages-status.json，便于外部无登录查看证书签发进度。
+# 临时运维工作流：
+# 1) 每 10 分钟读取 GitHub Pages 配置并尝试请求 Enforce HTTPS；
+# 2) 探测 https://maichongdy.nhpwr.com/ 是否已返回 200（证书生效）；
+# 3) 证书一生效，立即执行首次全量 IndexNow 推送，并把状态/结果写入 gh-pages 的
+#    pages-status.json、indexnow_result.json，便于外部无登录核对。
 on:
   workflow_dispatch: {}
   schedule:
@@ -14,41 +17,90 @@ permissions:
   contents: write
   pages: write
 
+concurrency:
+  group: pages-https-probe
+  cancel-in-progress: false
+
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe and request HTTPS
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Probe Pages settings and request HTTPS
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           API="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
           AUTH="Authorization: Bearer ${GH_TOKEN}"
           ACC="Accept: application/vnd.github+json"
-          code=$(curl -sS -o pages_before.json -w "%{http_code}" -H "$AUTH" -H "$ACC" "$API")
+          code=$(curl -sS -o /tmp/pages_before.json -w "%{http_code}" -H "$AUTH" -H "$ACC" "$API")
           echo "GET pages -> $code"
-          code2=$(curl -sS -o pages_put.json -w "%{http_code}" -X PUT -H "$AUTH" -H "$ACC" "$API" -d '{"https_enforced":true}')
+          code2=$(curl -sS -o /tmp/pages_put.json -w "%{http_code}" -X PUT -H "$AUTH" -H "$ACC" "$API" -d '{"https_enforced":true}')
           echo "PUT https_enforced -> $code2"
-          code3=$(curl -sS -o pages_after.json -w "%{http_code}" -H "$AUTH" -H "$ACC" "$API")
+          code3=$(curl -sS -o /tmp/pages_after.json -w "%{http_code}" -H "$AUTH" -H "$ACC" "$API")
           echo "GET after -> $code3"
+
+      - name: Probe HTTPS and push IndexNow when live
+        run: |
+          set +e
+          hcode=$(curl -sS -m 30 -o /tmp/home.html -w "%{http_code}" https://maichongdy.nhpwr.com/ 2>/tmp/curl_err.txt)
+          echo "HTTPS probe status: $hcode"
+          echo "$hcode" > /tmp/https_code.txt
+          head -c 200 /tmp/curl_err.txt > /tmp/https_err.txt
+          echo "" >> /tmp/https_err.txt
+          if [ "$hcode" = "200" ]; then
+            echo "HTTPS is live -> run IndexNow"
+            python3 _src/indexnow.py --root . --date "$(TZ=Asia/Shanghai date +%F)"
+            rc=$?
+            echo "indexnow exit code: $rc"
+            cp _src/logs/indexnow.json /tmp/indexnow_result.json 2>/dev/null || true
+            if [ "$rc" = "0" ]; then
+              git config user.name "nhpwr-bot"
+              git config user.email "18766446695@163.com"
+              git add _src/logs/indexnow.json _src/logs/indexnow_state.json
+              if ! git diff --cached --quiet; then
+                git commit -q -m "chore: HTTPS 生效后 IndexNow 首次全量推送 $(date -u +%FT%TZ)"
+                git pull --rebase -q origin main || true
+                git push -q origin HEAD:main || true
+              fi
+            fi
+          fi
+
+      - name: Publish probe snapshot to gh-pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
           python3 - <<'PY'
-          import json, datetime
-          snap = {}
-          for k, f in [('before','pages_before.json'),('put','pages_put.json'),('after','pages_after.json')]:
+          import json, os, datetime
+          snap = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          for k, f in [('before', '/tmp/pages_before.json'), ('put', '/tmp/pages_put.json'), ('after', '/tmp/pages_after.json')]:
               try:
                   snap[k] = json.load(open(f))
               except Exception:
-                  snap[k] = open(f).read()[:2000]
-          snap['checked_at'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-          json.dump(snap, open('/tmp/pages-status.json','w'), ensure_ascii=False, indent=2)
-          print(json.dumps(snap, ensure_ascii=False)[:1500])
+                  snap[k] = open(f).read()[:2000] if os.path.exists(f) else None
+          try:
+              snap['https_probe'] = int(open('/tmp/https_code.txt').read().strip())
+          except Exception:
+              snap['https_probe'] = None
+          if os.path.exists('/tmp/https_err.txt'):
+              snap['https_error'] = open('/tmp/https_err.txt').read()[:300]
+          if os.path.exists('/tmp/indexnow_result.json'):
+              try:
+                  snap['indexnow'] = json.load(open('/tmp/indexnow_result.json'))
+              except Exception:
+                  snap['indexnow'] = open('/tmp/indexnow_result.json').read()[:1000]
+          json.dump(snap, open('/tmp/pages-status.json', 'w'), ensure_ascii=False, indent=2)
+          print(json.dumps(snap, ensure_ascii=False)[:1200])
           PY
           rm -rf /tmp/ghp-status
           git clone -q --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/ghp-status
           cp /tmp/pages-status.json /tmp/ghp-status/pages-status.json
+          [ -f /tmp/indexnow_result.json ] && cp /tmp/indexnow_result.json /tmp/ghp-status/indexnow_result.json
           cd /tmp/ghp-status
           git config user.name "nhpwr-bot"
           git config user.email "18766446695@163.com"
-          git add pages-status.json
+          git add pages-status.json indexnow_result.json 2>/dev/null || git add pages-status.json
           git commit -q -m "chore: pages https probe $(date -u +%FT%TZ)" || true
           git push -q origin gh-pages
