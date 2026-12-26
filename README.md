@@ -16,7 +16,7 @@
 | 选型中心 | `/selection/` | 1 | 峰值/平均电流换算、功率估算在线计算器 + 按工况选系列对照表 |
 | 服务 | `/support/` `/service-area/` `/faq/` `/download/` | 4 | 服务支持、93 个服务区域、40 组 FAQ、12 项资料 |
 | 关于 / 联系 | `/about/` `/contact/` | 2 | 公司介绍、询价表单（mailto）+ 微信二维码 |
-| 英文站 | `/en/` | 29 | 首页、产品中心 + 11 英文系列页、应用总览 + 6 英文行业页、技术中心 + 5 篇指南、About、Contact |
+| 英文站 | `/en/` | 28 | 首页、产品中心 + 11 英文系列页、应用总览 + 6 英文行业页、技术中心 + 5 篇指南、About、Contact |
 
 每个页面都包含：banner（深蓝工业风 + 实拍产品抠图，机柜带「能华机电」铭牌）、JSON-LD 结构化数据（Organization / WebSite / BreadcrumbList / Product / FAQPage / TechArticle / NewsArticle / Article / ContactPage）、AI 摘要 keybox、右侧选型报价 aside、右下角客服飘窗（电话 / 手机·微信 / WhatsApp / 邮箱 + 微信二维码）、页脚 **AI / GEO / SEO 数据索引**（已索引页面、Sitemap、结构化数据类型、IndexNow、llms.txt、内容更新时间、产品/技术/资讯数、RSS、FAQ）。
 
