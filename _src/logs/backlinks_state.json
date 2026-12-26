@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-27T00:54:08+08:00",
+  "updated_at": "2026-12-27T00:58:24+08:00",
   "last_run": {
-    "at": "2026-12-27T00:54:06+08:00",
+    "at": "2026-12-27T00:58:21+08:00",
     "processed": [
       {
-        "key": "terralink",
-        "status": "published",
-        "detail": "listing verified"
+        "key": "meweblink",
+        "status": "failed",
+        "detail": "Please check your submission Please take a moment to review the form, then try again."
       }
     ]
   },
@@ -18,6 +18,14 @@
       "detail": "listing verified",
       "at": "2026-12-27T00:54:08+08:00",
       "name": "TerraLink"
+    },
+    "meweblink": {
+      "status": "failed",
+      "http": 422,
+      "url": "https://meweblink.com/submit/",
+      "detail": "Please check your submission Please take a moment to review the form, then try again.",
+      "at": "2026-12-27T00:58:24+08:00",
+      "name": "MeWebLink"
     }
   }
 }
