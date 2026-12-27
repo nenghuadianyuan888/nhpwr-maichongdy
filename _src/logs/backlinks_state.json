@@ -429,6 +429,15 @@
       "http": 200,
       "detail": "Telegraph 文章已上线，正文含官网链接",
       "at": "2026-12-27T08:35:49+08:00"
+    },
+    "txtvv": {
+      "name": "TeXte Vite Vu (txtvv.top)",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-choisir-selon-la-charge-d80861",
+      "http": 200,
+      "detail": "txtvv.top 法语匿名文章已上线，正文含官网链接（免登录、无验证码）",
+      "at": "2026-12-27T08:39:14+08:00"
     }
   },
   "night_marathon": {
