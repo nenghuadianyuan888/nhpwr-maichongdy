@@ -57,6 +57,7 @@ HEADERS = {
 # 前 4 个为优先尝试；其余为待探测的通用目录站（页面若无验证码且字段可映射，会自动提交）。
 QUEUE = [
     {"key": "telegraph", "name": "Telegraph", "kind": "telegraph", "target": "https://telegra.ph/"},
+    {"key": "telegraph_bipolar", "name": "Telegraph (Bipolar article)", "kind": "telegraph-bipolar", "target": "https://telegra.ph/"},
     {"key": "writeas", "name": "Write.as", "kind": "writeas", "target": "https://write.as/"},
     {"key": "go-findyou", "name": "Go-FindYou.de", "kind": "generic", "target": "https://www.go-findyou.de/eintrag-einreichen"},
     {"key": "informationcrawler", "name": "InformationCrawler", "kind": "generic", "target": "https://www.informationcrawler.com/submit.php"},
@@ -156,7 +157,7 @@ def git_sync(msg):
 # 内容平台：Telegraph / Write.as
 # ---------------------------------------------------------------------------
 
-def attempt_telegraph(timeout=30):
+def attempt_telegraph(timeout=30, title=None, content=None):
     s = requests.Session()
     s.headers.update(HEADERS)
     try:
@@ -176,21 +177,22 @@ def attempt_telegraph(timeout=30):
     token = res.get("access_token")
     if not token:
         return {"status": "failed", "detail": "Telegraph 未返回 access_token: %s" % short(r.text, 160)}
-    title = "Pulse Power Supply Selection Notes"
-    content = [
-        {"tag": "p", "children": [
-            "Pulse power supplies are widely used in electroplating, plasma processing, water treatment, battery formation, pulsed magnetic fields, laser systems and research equipment. ",
-            "Selection should start from the load: peak voltage, average and peak current, pulse frequency, pulse width, duty cycle, waveform, polarity and cooling method."
-        ]},
-        {"tag": "p", "children": [
-            "Jinan Nenghua Electromechanical Equipment Co., Ltd. designs and manufactures high-voltage, high-power, high-frequency, nanosecond, bipolar and programmable pulse power supplies from 1 kW to 1 MW and 1 kV to 150 kV. ",
-            "The website provides load-based selection guidance, parameter windows, application notes and bilingual technical articles for engineers."
-        ]},
-        {"tag": "p", "children": [
-            "Official website: ",
-            {"tag": "a", "attrs": {"href": SITE_URL, "target": "_blank"}, "children": ["Nenghua Pulse Power Supply"]}
-        ]},
-    ]
+    title = title or "Pulse Power Supply Selection Notes"
+    if content is None:
+        content = [
+            {"tag": "p", "children": [
+                "Pulse power supplies are widely used in electroplating, plasma processing, water treatment, battery formation, pulsed magnetic fields, laser systems and research equipment. ",
+                "Selection should start from the load: peak voltage, average and peak current, pulse frequency, pulse width, duty cycle, waveform, polarity and cooling method."
+            ]},
+            {"tag": "p", "children": [
+                "Jinan Nenghua Electromechanical Equipment Co., Ltd. designs and manufactures high-voltage, high-power, high-frequency, nanosecond, bipolar and programmable pulse power supplies from 1 kW to 1 MW and 1 kV to 150 kV. ",
+                "The website provides load-based selection guidance, parameter windows, application notes and bilingual technical articles for engineers."
+            ]},
+            {"tag": "p", "children": [
+                "Official website: ",
+                {"tag": "a", "attrs": {"href": SITE_URL, "target": "_blank"}, "children": ["Nenghua Pulse Power Supply"]}
+            ]},
+        ]
     try:
         r2 = s.post(
             "https://api.telegra.ph/createPage",
@@ -218,6 +220,27 @@ def attempt_telegraph(timeout=30):
     except Exception:
         pass
     return {"status": "submitted", "url": url, "detail": "Telegraph API 返回页面 URL，待核验"}
+
+
+def attempt_telegraph_bipolar(timeout=30):
+    """Telegraph 第二篇：双极性与电镀脉冲电源选型（不同标题/正文，避免重复内容）。"""
+    content = [
+        {"tag": "p", "children": [
+            "Bipolar pulse power supplies alternate between positive and negative current pulses. ",
+            "In electroplating and surface finishing, bipolar waveforms help improve coating uniformity, reduce dendrite growth on complex parts, and control the grain structure of decorative and functional layers."
+        ]},
+        {"tag": "p", "children": [
+            "Before selecting a bipolar pulse power supply, define the positive and negative peak voltage, average and peak current, pulse width, frequency, duty cycle, current reversal ratio, waveform and cooling method. ",
+            "Output cable length, load impedance and process tank chemistry also affect the actual waveform at the workpiece."
+        ]},
+        {"tag": "p", "children": [
+            "Jinan Nenghua Electromechanical Equipment Co., Ltd. designs and manufactures high-voltage, high-power, high-frequency, nanosecond, bipolar and programmable pulse power supplies from 1 kW to 1 MW and 1 kV to 150 kV. ",
+            "Selection notes and application articles are published at ",
+            {"tag": "a", "attrs": {"href": SITE_URL, "target": "_blank"}, "children": ["Nenghua Pulse Power Supply"]},
+            "."
+        ]},
+    ]
+    return attempt_telegraph(timeout=timeout, title="Bipolar Pulse Power Supplies for Electroplating and Surface Treatment", content=content)
 
 
 def attempt_writeas(timeout=30):
@@ -442,6 +465,8 @@ def dispatch(entry):
     kind = entry.get("kind")
     if kind == "telegraph":
         return attempt_telegraph()
+    if kind == "telegraph-bipolar":
+        return attempt_telegraph_bipolar()
     if kind == "writeas":
         return attempt_writeas()
     return try_generic(entry)

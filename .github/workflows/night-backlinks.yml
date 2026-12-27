@@ -1,4 +1,5 @@
 name: night-backlinks-marathon
+# 2026-12-27: 新增 Telegraph 第二篇（双极性电镀脉冲电源）待办，push 触发本次服务器侧补发
 
 # 仅用于“今晚发一晚上外链不能停”的服务器侧夜间外链任务：
 #   - 由 GitHub Actions 服务器执行（不依赖本地电脑 / 云电脑 / 豆包）。

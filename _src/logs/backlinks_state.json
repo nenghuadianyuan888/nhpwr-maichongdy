@@ -385,6 +385,41 @@
       "status": "skipped",
       "detail": "页面含验证码/Cloudflare 防护，跳过",
       "at": "2026-12-27T02:16:34+08:00"
+    },
+    "txtsbs": {
+      "name": "txt.sbs",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/GF2s5",
+      "http": 200,
+      "detail": "txt.sbs 匿名文章已上线，标题 Pulse Power Supply Selection Notes，正文含官网链接",
+      "at": "2026-12-27T08:35:26+08:00"
+    },
+    "txtsbs2": {
+      "name": "txt.sbs (Bipolar article)",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/bPGSo",
+      "http": 200,
+      "detail": "txt.sbs 第二篇双极性脉冲电源文章已上线，正文含官网链接",
+      "at": "2026-12-27T08:35:26+08:00"
+    },
+    "rentry2": {
+      "name": "Rentry (High-Voltage article)",
+      "target": "https://rentry.org/",
+      "status": "published",
+      "url": "https://rentry.org/xcfdz82y",
+      "http": 200,
+      "detail": "Rentry 第二篇高压脉冲电源文章已上线，正文含官网链接",
+      "at": "2026-12-27T08:35:26+08:00"
+    },
+    "mwmbl": {
+      "name": "Mwmbl",
+      "target": "https://mwmbl.org/domain-submissions",
+      "status": "submitted",
+      "url": "https://mwmbl.org/domain-submissions",
+      "detail": "已向 Mwmbl 开源搜索引擎提交域名 maichongdy.nhpwr.com，接口返回 success/204，等待收录",
+      "at": "2026-12-27T08:35:26+08:00"
     }
   },
   "night_marathon": {
