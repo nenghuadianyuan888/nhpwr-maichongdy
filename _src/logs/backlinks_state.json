@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T08:35:50+08:00",
+  "updated_at": "2026-12-27T08:39:51+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -438,6 +438,15 @@
       "http": 200,
       "detail": "txtvv.top 法语匿名文章已上线，正文含官网链接（免登录、无验证码）",
       "at": "2026-12-27T08:39:14+08:00"
+    },
+    "graph": {
+      "name": "Graph.org (Programmable article)",
+      "target": "https://graph.org/",
+      "status": "published",
+      "url": "https://graph.org/Programmable-Pulse-Power-Supplies-for-Battery-Formation-and-Water-Treatment-12-27",
+      "http": 200,
+      "detail": "graph.org 文章已上线，正文含官网链接",
+      "at": "2026-12-27T08:39:51+08:00"
     }
   },
   "night_marathon": {
@@ -739,9 +748,19 @@
         "url": "https://telegra.ph/Bipolar-Pulse-Power-Supplies-for-Electroplating-and-Surface-Treatment-12-27",
         "http": 200,
         "detail": "Telegraph 文章已上线，正文含官网链接"
+      },
+      {
+        "at": "2026-12-27T08:39:51+08:00",
+        "key": "graph",
+        "name": "Graph.org (Programmable article)",
+        "target": "https://graph.org/",
+        "status": "published",
+        "url": "https://graph.org/Programmable-Pulse-Power-Supplies-for-Battery-Formation-and-Water-Treatment-12-27",
+        "http": 200,
+        "detail": "graph.org 文章已上线，正文含官网链接"
       }
     ],
-    "last_attempt_at": "2026-12-27T08:35:49+08:00",
+    "last_attempt_at": "2026-12-27T08:39:51+08:00",
     "finished_at": "2026-12-27T08:35:50+08:00",
     "summary": {
       "attempted": 36,
