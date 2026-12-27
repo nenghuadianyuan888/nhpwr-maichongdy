@@ -373,6 +373,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", type=int, default=1000)
     ap.add_argument("--max-new", type=int, default=5000)
+    ap.add_argument("--daily-quota", type=int, default=0, help="每日限额模式：以当前 published 数为基线再发 N 个后停止")
+    ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--delay", type=float, default=0.05)
     ap.add_argument("--platforms", default="txtsbs,textis,rentry,txtvv")
     a = ap.parse_args()
@@ -382,9 +384,18 @@ def main():
     bulk = state.setdefault("bulk1000", {})
     seq = bulk.setdefault("seq", {})
     bulk.setdefault("started_at", now_iso())
-    bulk["target"] = a.target
     platforms = [x.strip() for x in a.platforms.split(",") if x.strip()]
     start_pub = published_count(state)
+    if a.daily_quota > 0:
+        a.target = start_pub + a.daily_quota
+        a.max_new = a.daily_quota
+    bulk["target"] = a.target
+    if a.dry_run:
+        print(json.dumps({
+            "dry_run": True, "published": start_pub, "target": a.target,
+            "platforms": platforms, "seq": {p: seq.get(p, 0) for p in platforms},
+        }, ensure_ascii=False, indent=2))
+        return 0
     lock = threading.Lock()
     stop = threading.Event()
     shared = {"in_flight": 0, "disabled": set()}
