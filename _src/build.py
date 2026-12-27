@@ -226,7 +226,7 @@ class Builder:
 
     def ld_homepage(self):
         return jd({"@context": "https://schema.org", "@type": "WebPage", "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/",
-                   "name": "能华机电 | 脉冲电源，按波形与工况定参数", "description": HOME_DESC, "inLanguage": "zh-CN",
+                   "name": "脉冲电源，按波形与工况定参数", "description": HOME_DESC, "inLanguage": "zh-CN",
                    "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#org"},
                    "dateModified": self.today.isoformat(),
                    "author": {"@type": "Organization", "@id": DOMAIN + "/#author", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
