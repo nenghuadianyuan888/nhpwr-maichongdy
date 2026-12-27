@@ -109,9 +109,13 @@ class Builder:
             FAQ_GROUPS.setdefault(grp, []).append((q, G.faq_expand((grp, q, a, place, pri))[0]))
         self.regions = json.load(open(os.path.join(DATA, "regions.json"), encoding="utf-8"))
         self.daily = []
-        dj = os.path.join(DATA, "daily.json")
-        if os.path.exists(dj):
-            self.daily = json.load(open(dj, encoding="utf-8"))
+        for fn in ("daily.json", "bulk.json"):
+            dj = os.path.join(DATA, fn)
+            if os.path.exists(dj):
+                try:
+                    self.daily.extend(json.load(open(dj, encoding="utf-8")))
+                except Exception as e:
+                    sys.stderr.write("warn: skip %s: %s\n" % (fn, e))
         for d in self.daily:
             d["url"] = "/news/%s/" % d["slug"]
             d["cat_name"] = d.get("cat", "每日技术资讯")
@@ -574,7 +578,7 @@ class Builder:
                         canonical=DOMAIN + url, og_image="/assets/img/b/news.webp", nav_on="news", b_img="news", crumb=crumb,
                         b_sub="行业动态、技术前沿、选型指南、工艺应用与运维问答；每天 %d 篇更新，支持 RSS 订阅。" % DAILY_TARGET,
                         b_meta=["每日更新 %d 篇" % DAILY_TARGET, "%d 篇资讯" % len(items)], tabs=[], total=len(items), items=chunk, pager=pager,
-                        side_nav=[dict(name="GEO / AI 摘要", url="/llms.txt", count=""), dict(name="RSS 订阅", url="/rss.xml", count=""), dict(name="Sitemap", url="/sitemap.xml", count="")],
+                        side_nav=[dict(name="GEO / AI 摘要", url="/llms.txt", count=""), dict(name="全量资讯索引", url="/llms-full.txt", count=""), dict(name="RSS 订阅", url="/rss.xml", count=""), dict(name="Sitemap", url="/sitemap.xml", count="")],
                         side_title="订阅与索引", side_note="栏目里的参数为规划参考区间，具体项目按负载与工况核定。",
                         jsonld=[self.ld_org(), self.ld_web(), self.ld_crumb([("首页", "/"), ("新闻资讯", "/news/")])])
             self.add(url, 0.8 if i == 0 else 0.3, "daily")
@@ -1056,8 +1060,17 @@ class Builder:
         L += ["", "## 其他栏目", "- 选型中心 %s/selection/" % base, "- 常见问题 %s/faq/" % base, "- 资料下载 %s/download/" % base,
               "- 案例中心 %s/cases/" % base, "- 服务支持 %s/support/" % base, "- 服务区域 %s/service-area/" % base,
               "- 关于我们 %s/about/" % base, "- 联系我们 %s/contact/" % base, "- 英文站 %s/en/" % base,
+              "- 全量资讯索引（%d 篇）：%s/llms-full.txt" % (len(self.news), base),
               "- Sitemap %s/sitemap.xml" % base, "- llms-en.txt %s/llms-en.txt" % base]
         open(os.path.join(self.out, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
+
+        F = ["# %s · 脉冲电源全量资讯索引" % CO["name"], "",
+             "> 本站共 %d 篇脉冲电源资讯/技术文章（按发布时间倒序），每条包含标题、URL、栏目、日期、关键词与摘要。结构化站点摘要见 %s/llms.txt，站点地图见 %s/sitemap.xml。" % (len(self.news), base, base), ""]
+        for a in self.news:
+            F.append("- [%s](%s%s) — %s | %s | %s | %s" % (
+                a["title"], base, a["url"], a.get("cat_name", ""), a["date"], a.get("kw", "脉冲电源"),
+                (a.get("excerpt") or "")[:90].replace("\n", " ")))
+        open(os.path.join(self.out, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(F))
 
         E = ["# Nenghua Pulse Power (Jinan Nenghua Electromechanical Equipment Co., Ltd.)", "",
              "> Pulse power supply manufacturer in Jinan, China: high voltage, high power, high current, high frequency, nanosecond, microsecond, bipolar, unipolar, programmable, solid-state, water-cooled, modular and turnkey pulse power supplies. Sizing method: load → waveform → voltage & current → cooling & interface.", "",

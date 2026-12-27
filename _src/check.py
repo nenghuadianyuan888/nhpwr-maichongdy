@@ -125,7 +125,7 @@ def main():
     if sm_not_page:
         errs.append("sitemap 中 URL 无对应页面: %d，例：%s" % (len(sm_not_page), sm_not_page[:5]))
     # 首页/核心页抽检
-    must = ["/", "/products/", "/applications/", "/tech/", "/selection/", "/cases/", "/news/", "/faq/", "/download/", "/about/", "/contact/", "/support/", "/service-area/", "/en/", "/en/products/", "/en/applications/", "/en/tech/", "/en/about/", "/en/contact/", "/robots.txt", "/llms.txt", "/llms-en.txt", "/rss.xml"]
+    must = ["/", "/products/", "/applications/", "/tech/", "/selection/", "/cases/", "/news/", "/faq/", "/download/", "/about/", "/contact/", "/support/", "/service-area/", "/en/", "/en/products/", "/en/applications/", "/en/tech/", "/en/about/", "/en/contact/", "/robots.txt", "/llms.txt", "/llms-full.txt", "/llms-en.txt", "/rss.xml"]
     for m in must:
         if not os.path.exists(os.path.join(root, m.lstrip("/"), "index.html") if not m.endswith((".txt", ".xml")) else os.path.join(root, m.lstrip("/"))):
             errs.append("缺少必需文件: " + m)

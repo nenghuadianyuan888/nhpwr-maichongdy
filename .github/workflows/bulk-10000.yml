@@ -1,0 +1,88 @@
+name: bulk-publish-10000-articles
+
+# 一次性批量发布：读取 _src/data/titles_10000.txt，生成 10000 篇文章 → 重建站点 → 自检
+# → IndexNow 全量提交 → 提交 main → 发布 gh-pages（GitHub Pages 源）→ 同步更新 SEO/GEO/AI 数据。
+# 手动入口：GitHub Actions → bulk-publish-10000-articles → Run workflow
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/bulk-10000.yml"
+      - "_src/data/titles_10000.txt"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: maichongdy-site-daily
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+
+jobs:
+  bulk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install jinja2
+
+      - name: Generate 10000 articles from titles
+        run: python3 _src/bulk_articles.py --titles _src/data/titles_10000.txt --out _src/data/bulk.json --date "$(date +%F)"
+
+      - name: Build site (10k articles + sitemaps + RSS + llms/llms-full + GEO/AI JSON-LD)
+        run: python3 _src/build.py --today "$(date +%F)"
+
+      - name: Self-check (SEO/GEO/AI/schema/links)
+        run: python3 _src/check.py
+
+      - name: IndexNow push all URLs (batched)
+        continue-on-error: true
+        run: python3 _src/indexnow.py --root . --all --date "$(date +%F)" --batch 500
+
+      - name: Commit and push main
+        run: |
+          set -e
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          git config http.postBuffer 524288000
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "bulk: publish 10000 pulse power articles + full SEO/GEO/AI index"
+            git pull --rebase origin main || true
+            git push origin HEAD:main
+          fi
+
+      - name: Publish built site to gh-pages (GitHub Pages source)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          rm -rf /tmp/ghp && mkdir -p /tmp/ghp
+          for f in * .nojekyll; do
+            case "$f" in
+              _src|_site|.github) ;;
+              *) cp -a "$f" /tmp/ghp/ ;;
+            esac
+          done
+          cd /tmp/ghp
+          git init -q -b gh-pages
+          git config user.name "nhpwr-bot"
+          git config user.email "18766446695@163.com"
+          git config http.postBuffer 524288000
+          git add -A
+          git commit -q -m "bulk: $(date +%F) 10000 篇脉冲电源文章站点发布"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages:gh-pages
