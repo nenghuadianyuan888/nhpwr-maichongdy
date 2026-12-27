@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T08:59:32+08:00",
+  "updated_at": "2026-12-27T08:59:33+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -826,10 +826,10 @@
       }
     ],
     "last_attempt_at": "2026-12-27T08:59:32+08:00",
-    "finished_at": "2026-12-27T08:39:53+08:00",
+    "finished_at": "2026-12-27T08:59:33+08:00",
     "summary": {
-      "attempted": 37,
-      "published": 3,
+      "attempted": 39,
+      "published": 5,
       "submitted": 1,
       "skipped": 29,
       "failed": 4
