@@ -226,10 +226,10 @@ class Builder:
 
     def ld_homepage(self):
         return jd({"@context": "https://schema.org", "@type": "WebPage", "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/",
-                   "name": HOME_TITLE, "description": HOME_DESC, "inLanguage": "zh-CN",
+                   "name": "能华机电 | 脉冲电源，按波形与工况定参数", "description": HOME_DESC, "inLanguage": "zh-CN",
                    "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#org"},
                    "dateModified": self.today.isoformat(),
-                   "author": {"@type": "Organization", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
+                   "author": {"@type": "Organization", "@id": DOMAIN + "/#author", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
                    "publisher": {"@id": DOMAIN + "/#org"}})
 
     def ld_home_article(self):
@@ -238,10 +238,10 @@ class Builder:
         a = self.news[0]
         return jd({"@context": "https://schema.org", "@type": "NewsArticle",
                    "headline": a["title"], "description": (a.get("excerpt") or a.get("lead") or "")[:200],
-                   "url": DOMAIN + a["url"], "mainEntityOfPage": DOMAIN + a["url"],
+                   "url": DOMAIN + a["url"], "image": DOMAIN + "/assets/img/hero-hall.webp",
                    "datePublished": a["date"], "dateModified": a["date"],
-                   "author": {"@type": "Organization", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
-                   "publisher": {"@type": "Organization", "name": "能华机电", "url": DOMAIN + "/"},
+                   "author": {"@type": "Organization", "@id": DOMAIN + "/#author", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
+                   "publisher": {"@id": DOMAIN + "/#org"},
                    "isPartOf": {"@id": DOMAIN + "/#site"}})
 
     def ld_crumb(self, items):
@@ -262,8 +262,8 @@ class Builder:
         author = "Nenghua Technical Team" if en else "能华机电技术部"
         return jd({"@context": "https://schema.org", "@type": typ, "headline": title, "description": desc, "url": DOMAIN + url,
                    "datePublished": date, "dateModified": date, "inLanguage": "en" if en else "zh-CN",
-                   "author": {"@type": "Organization", "name": author, "url": DOMAIN + ("/en/about/" if en else "/about/")},
-                   "publisher": {"@id": DOMAIN + "/#org"}, "articleSection": cat})
+                   "author": {"@type": "Organization", "@id": DOMAIN + "/#author", "name": author, "url": DOMAIN + ("/en/about/" if en else "/about/")},
+                   "publisher": {"@id": DOMAIN + "/#org"}, "image": DOMAIN + "/assets/img/hero-hall.webp", "articleSection": cat})
 
     # -------------------------------------------------------------- helpers
     def ser_card(self, s):
