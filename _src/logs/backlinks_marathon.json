@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-27T08:35:49+08:00",
+  "updated_at": "2026-12-27T08:35:50+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
+  "summary": {
+    "attempted": 36,
+    "published": 2,
+    "submitted": 1,
+    "skipped": 29,
+    "failed": 4
+  },
   "attempts": [
     {
       "at": "2026-12-27T01:49:50+08:00",
