@@ -108,5 +108,11 @@
 - 联系我们 https://maichongdy.nhpwr.com/contact/
 - 英文站 https://maichongdy.nhpwr.com/en/
 - 全量资讯索引（10020 篇）：https://maichongdy.nhpwr.com/llms-full.txt
+- AI 站点说明 https://maichongdy.nhpwr.com/.well-known/ai.txt
+- AI 摘要 https://maichongdy.nhpwr.com/ai/summary.json
+- AI FAQ https://maichongdy.nhpwr.com/ai/faq.json
+- AI 服务能力 https://maichongdy.nhpwr.com/ai/service.json
+- 面向 AI Agent 的站点说明 https://maichongdy.nhpwr.com/AGENTS.md
+- 首页 Markdown https://maichongdy.nhpwr.com/index.md
 - Sitemap https://maichongdy.nhpwr.com/sitemap.xml
 - llms-en.txt https://maichongdy.nhpwr.com/llms-en.txt

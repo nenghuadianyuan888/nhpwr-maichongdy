@@ -1,0 +1,60 @@
+{
+ "name": "能华机电 · 脉冲电源",
+ "description": "济南能华机电（能华机电）脉冲电源厂家：高压、大功率、大电流、高频、纳秒、微秒、双极性、可编程、固态、水冷、模块化、防爆与实验室脉冲电源，17 大系列、50 个规划档位、8 个行业方案、47 个工艺场景；按负载与波形定制，参数可写入技术协议。",
+ "url": "https://maichongdy.nhpwr.com/",
+ "inLanguage": "zh-CN",
+ "updated": "2026-12-27",
+ "organization": {
+  "name": "济南能华机电设备有限公司",
+  "brand": "能华机电",
+  "url": "https://maichongdy.nhpwr.com/",
+  "telephone": "0531-68684888",
+  "email": "18766446695@163.com",
+  "address": "济南市高新区联合财富广场1号楼1506"
+ },
+ "services": [
+  "高压脉冲电源定制",
+  "大功率/大电流脉冲电源",
+  "高频/纳秒/微秒脉冲电源",
+  "双极性/可编程脉冲电源",
+  "脉冲电源选型与工况方案",
+  "技术协议与验收支持"
+ ],
+ "scenarios": [
+  "电镀脉冲电源",
+  "硬质阳极氧化脉冲电源",
+  "微弧氧化脉冲电源",
+  "电解抛光脉冲电源",
+  "电化学加工脉冲电源",
+  "电火花加工脉冲电源",
+  "等离子体脉冲电源",
+  "等离子清洗脉冲电源",
+  "等离子刻蚀脉冲电源",
+  "等离子喷涂脉冲电源",
+  "磁控溅射脉冲电源",
+  "离子镀脉冲电源",
+  "真空镀膜脉冲电源",
+  "工业废水处理脉冲电源",
+  "电絮凝脉冲电源",
+  "污泥处理脉冲电源",
+  "脱硫脱硝脉冲电源",
+  "臭氧发生脉冲电源",
+  "空气净化脉冲电源",
+  "油烟净化脉冲电源"
+ ],
+ "keyFacts": [
+  "17 大脉冲电源系列",
+  "50 个规划档位",
+  "8 大行业簇 / 47 个工艺场景",
+  "参数可按负载与工况定制并写入技术协议",
+  "已发布 10020 篇资讯/技术文章"
+ ],
+ "links": {
+  "llms": "https://maichongdy.nhpwr.com/llms.txt",
+  "llmsFull": "https://maichongdy.nhpwr.com/llms-full.txt",
+  "faq": "https://maichongdy.nhpwr.com/ai/faq.json",
+  "service": "https://maichongdy.nhpwr.com/ai/service.json",
+  "sitemap": "https://maichongdy.nhpwr.com/sitemap.xml",
+  "aiTxt": "https://maichongdy.nhpwr.com/.well-known/ai.txt"
+ }
+}
