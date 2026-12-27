@@ -1,13 +1,6 @@
 {
-  "updated_at": "2026-12-27T08:39:53+08:00",
+  "updated_at": "2026-12-27T08:59:32+08:00",
   "ends_at": "2026-12-27T06:45:00+08:00",
-  "summary": {
-    "attempted": 37,
-    "published": 3,
-    "submitted": 1,
-    "skipped": 29,
-    "failed": 4
-  },
   "attempts": [
     {
       "at": "2026-12-27T01:49:50+08:00",
@@ -311,6 +304,26 @@
       "target": "https://graph.org/",
       "status": "published",
       "url": "https://graph.org/Programmable-Pulse-Power-Supplies-for-Battery-Formation-and-Water-Treatment-12-27",
+      "http": 200,
+      "detail": "graph.org 文章已上线，正文含官网链接"
+    },
+    {
+      "at": "2026-12-27T08:59:31+08:00",
+      "key": "telegraph_plasma",
+      "name": "Telegraph (Plasma article)",
+      "target": "https://telegra.ph/",
+      "status": "published",
+      "url": "https://telegra.ph/High-Frequency-Pulse-Power-Supplies-for-Plasma-and-Surface-Treatment-12-27",
+      "http": 200,
+      "detail": "telegra.ph 文章已上线，正文含官网链接"
+    },
+    {
+      "at": "2026-12-27T08:59:32+08:00",
+      "key": "graph_water",
+      "name": "Graph.org (Water treatment article)",
+      "target": "https://graph.org/",
+      "status": "published",
+      "url": "https://graph.org/Water-Treatment-Pulse-Power-Supply-Selection-Notes-12-27",
       "http": 200,
       "detail": "graph.org 文章已上线，正文含官网链接"
     }
