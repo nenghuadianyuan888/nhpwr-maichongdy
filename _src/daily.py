@@ -82,12 +82,33 @@ def g_select(r, n, d, s, sc):
         "{sc}脉冲电源怎么选？从{s}看峰值电流、频率与冷却",
         "{s}选型指南：如何匹配{sc}工艺的电压、电流与占空比",
         "{sc}工艺配{s}：一份可直接对照的选型清单",
+        "{sc}脉冲电源配置：{s}在工艺中的参数窗口",
+        "{s}用于{sc}：波形、频率与占空比怎么定",
+        "{sc}用{s}合适吗？工艺匹配与验收要点",
+        "{s}如何选型：面向{sc}的负载与冷却核算",
+        "{sc}工艺的{s}怎么配：从参数表到技术协议",
+        "{s}在{sc}中的选型要点与常见误区",
+        "{sc}脉冲电源选{s}：参数、波形与验收清单",
+        "{s}与{sc}工艺匹配：脉冲电源配置与调试要点",
     ]
-    title = titles[(n + d) % len(titles)].format(sc=sc["scene"], s=s["name"])
+    title = titles[r.randrange(len(titles))].format(sc=sc["scene"], s=s["name"])
     lead = r.choice([
         "%s是%s场景的主要供电选择之一：%s。本文把%s的选型要点与%s的工艺参数窗口放在一起对照，便于工艺与设备人员一次聊清需求。" % (s["name"], sc["scene"], k["tag"], s["name"], sc["scene"]),
         "做%s项目时，%s的选型通常围绕三件事展开：波形、电流容量与冷却。下面按工艺要求给出可对照的参数表。" % (sc["scene"], s["name"]),
         "很多%s项目的选型分歧，出在“波形”和“峰值电流”没对齐。本文用%s的规划参数说明：%s工艺到底需要什么样的脉冲输出。" % (sc["scene"], s["name"], sc["scene"]),
+        "面向%s工艺，%s的配置可从负载特性切入：先看等价阻容感，再定频率、脉宽与占空比，最后校核冷却与接口。" % (sc["scene"], s["name"]),
+        "%s在%s中怎么发挥作用？本文围绕波形窗口、峰值/平均电流与冷却方式给出选型参考。" % (s["name"], sc["scene"]),
+        "如果把%s工艺需求翻译成电源参数，%s需要明确电压范围、峰值电流、频率、脉宽与工作制这五项。" % (sc["scene"], s["name"]),
+        "%s做%s项目，先把参数窗口对齐：推荐波形%s，通用参数参考%s。" % (s["name"], sc["scene"], sc["wave"], sc["params"]),
+        "针对%s场景的现场条件，%s选型不能只看铭牌功率，要同时校核峰值电流、占空比与冷却余量。" % (sc["scene"], s["name"]),
+        "做%s工艺选型，先把%s的负载特性拆开看：阻性、容性或感性占比不同，波形与保护策略也不同。" % (sc["scene"], s["name"]),
+        "从工艺窗口倒推%s：%s场景需要先定频率、脉宽与占空比，再回到电压电流与冷却结构。" % (s["name"], sc["scene"]),
+        "在%s场景里，%s的“够用”与“好用”差在参数余量和波形质量，本文给出逐项核对清单。" % (sc["scene"], s["name"]),
+        "%s的选型不止看功率数字：面向%s，还要把峰值电流、平均电流、工作制与冷却方式一起核算。" % (s["name"], sc["scene"]),
+        "围绕%s的工艺痛点，%s的匹配重点是波形可调、能量可控与保护可靠，下面分项拆解。" % (sc["scene"], s["name"]),
+        "把%s的电源需求写清楚，%s可以从负载尺寸、节拍与膜层/镀层目标三个方面反推参数窗口。" % (sc["scene"], s["name"]),
+        "%s与%s是否匹配，建议先做小试或样机验证；本文先把关键参数、推荐波形与验收口径列全。" % (sc["scene"], s["name"]),
+        "面向产线改造与新建项目，%s用于%s时要同步确认接口、通讯与冷却条件，避免只按单机思维选型。" % (s["name"], sc["scene"]),
     ])
     rows = [["项目", "规划参考", "说明"],
             ["推荐波形", sc["wave"], "决定镀层/膜层/放电等工艺效果"],
@@ -122,27 +143,49 @@ def g_select(r, n, d, s, sc):
 
 
 # ---------------------------------------------------------------- 2. 工艺应用（场景）
-def g_process(r, n, d, sc):
+def g_process(r, n, d, sc, s=None):
     cl = CLUSTER_KNOW[sc["cluster"]]
+    if s is None:
+        s = pick(r, SERIES)
+    k = SERIES_KNOW[s["code"]]
     titles = [
-        "{sc}脉冲电源工艺方案：波形、参数窗口与配置",
-        "脉冲电源在{sc}中的应用：从工艺痛点到电源参数",
-        "{sc}怎么选脉冲波形？{cluster}场景实战解读",
-        "{sc}脉冲电源配置思路：波形、频率、占空比一次讲清",
+        "{sc}脉冲电源工艺方案：{s}的波形、参数窗口与配置",
+        "脉冲电源在{sc}中的应用：从工艺痛点到{s}",
+        "{sc}怎么选脉冲波形？{s}在{cluster}场景的实战解读",
+        "{sc}脉冲电源配置思路：{s}的波形、频率、占空比一次讲清",
+        "{sc}工艺用{s}：参数窗口与现场配置要点",
+        "{s}在{sc}工艺中的角色：波形、能量与冷却",
+        "{sc}项目选{s}：工艺痛点、参数与验收清单",
+        "{sc}脉冲电源怎么配？{s}的选型与调试要点",
     ]
-    title = titles[(n + d) % len(titles)].format(sc=sc["scene"], cluster=sc["cluster"])
+    title = titles[r.randrange(len(titles))].format(sc=sc["scene"], s=s["name"], cluster=sc["cluster"])
     lead = r.choice([
-        "%s是%s行业簇中的高频需求。本文按“工艺要求 → 波形参数 → 推荐配置”梳理%s脉冲电源的配置思路。" % (sc["scene"], sc["cluster"], sc["scene"]),
-        "做%s工艺改造时，电源要回答三个问题：什么波形、多大峰值电流、如何冷却。本文给出%s的规划参数窗口与推荐系列。" % (sc["scene"], sc["scene"]),
-        "%s看似只是“加个电源”，实际要解决的是能量在时间上的分配。下面从工艺痛点出发说明脉冲电源怎么配。" % sc["scene"],
+        "%s是%s行业簇中的高频需求。本文按“工艺要求 → 波形参数 → 推荐配置”梳理%s在%s中的脉冲电源配置思路。" % (sc["scene"], sc["cluster"], s["name"], sc["scene"]),
+        "做%s工艺改造时，电源要回答三个问题：什么波形、多大峰值电流、如何冷却。本文结合%s（%s）给出规划参数窗口与推荐系列。" % (sc["scene"], s["name"], k["tag"]),
+        "%s看似只是“加个电源”，实际要解决的是能量在时间上的分配。下面从工艺痛点出发，说明%s在该场景中怎么配。" % (sc["scene"], s["name"]),
+        "围绕%s工艺，本文把%s的波形窗口、参数表与配置清单放在一起，方便工艺与电气人员逐项对照。" % (sc["scene"], s["name"]),
+        "在%s项目中配置%s，重点看波形质量、峰值电流、单脉冲能量与冷却方式；参数为规划参考，以技术协议为准。" % (sc["scene"], s["name"]),
+        "%s场景用什么脉冲波形？本文结合%s的定位，从工艺痛点、参数窗口到验收要点逐条说明。" % (sc["scene"], s["name"]),
+        "推进%s产线或实验平台改造时，%s可作为一个候选方向：下面给出推荐配置、配套措施与参数区间。" % (sc["scene"], s["name"]),
+        "把%s的工艺诉求落到%s上：需要确定电压、电流、频率、脉宽与占空比的范围，并约定冷却与保护联锁。" % (sc["scene"], s["name"]),
+        "在%s工艺中，%s的价值在于把峰值能量与平均功率分开调节，让工艺窗口有更大的可控空间。" % (sc["scene"], s["name"]),
+        "%s的电源配置要先回答“单脉冲能量多大、重复频率多高”，%s的参数窗口可据此逐项确定。" % (sc["scene"], s["name"]),
+        "从负载等效参数出发看%s：%s工艺对波形边沿、平顶度与过冲的要求，决定了%s的选型方向。" % (s["name"], sc["scene"], s["name"]),
+        "新建或改造%s产线时，%s可作为候选配置之一：下面按工艺诉求、参数区间与配套措施依次说明。" % (sc["scene"], s["name"]),
+        "把%s工艺拆成三步看电源需求：前处理/主工艺/后处理各有节拍，%s的参数与波形要分段匹配。" % (sc["scene"], s["name"]),
+        "针对%s的现场工况，%s选型要同时校核峰值电流、占空比、冷却余量与保护阈值。" % (sc["scene"], s["name"]),
+        "%s工艺遇到良率或一致性波动时，不妨回到电源侧核对波形与占空比；%s的配置清单如下。" % (sc["scene"], s["name"]),
+        "面向%s的工艺验证，%s需要把波形、频率、脉宽、占空比与冷却条件写进技术协议，便于逐项验收。" % (sc["scene"], s["name"]),
     ])
     rows = [["项目", "规划参考"],
             ["推荐波形", sc["wave"]], ["参数窗口", sc["params"]],
-            ["推荐系列", sc["series"]], ["工艺痛点", sc["pain"]], ["所属行业簇", sc["cluster"]]]
+            ["推荐系列", sc["series"]], ["工艺痛点", sc["pain"]],
+            ["所属行业簇", sc["cluster"]], ["本文关注系列", s["name"] + "：" + k["tag"]]]
     secs = [
         ["%s对电源的诉求" % sc["scene"], [
             cl["role"],
             "%s工艺最关心的是：%s。换成电源语言就是：波形要可调、能量要可控、保护要可靠、可接入产线。" % (sc["scene"], sc["pain"]),
+            "结合本文关注的%s：%s" % (s["name"], k["ov"][0]),
         ]],
         ["推荐波形与参数窗口", [
             "规划参考如下（发布前由技术部按实际工艺复核）：",
@@ -150,7 +193,8 @@ def g_process(r, n, d, sc):
             "参数窗口是通用区间，具体数值取决于负载尺寸、材料/工件、槽液或气体介质与产能要求。",
         ]],
         ["推荐配置", [
-            "优先系列：%s。可按功率等级选择风冷或水冷；需要多段配方与产线通讯时选可编程系列；需要正反向整平/清洁时选双极性。" % sc["series"],
+            "场景推荐系列组合：%s。本文重点展开%s（%s）：%s" % (sc["series"], s["name"], k["tag"], "；".join(k["pts"][:3])),
+            "可按功率等级选择风冷或水冷；需要多段配方与产线通讯时选可编程系列；需要正反向整平/清洁时选双极性。",
             "配套建议：%s" % "；".join(cl["measures"][:4]),
         ]],
         ["验收与落地", [
@@ -160,8 +204,7 @@ def g_process(r, n, d, sc):
     ]
     faq = [["%s用脉冲电源比直流好在哪里？" % sc["scene"], "%s 具体效果取决于工艺与参数窗口，建议用样机或小试对比验证。" % cl["role"][:90]],
            ["%s脉冲电源怎么选功率？" % sc["scene"], "按平均电压×平均电流得到平均功率，再按峰值电流校核器件与线缆，常规预留 10%–20% 余量，具体以负载工况核定。"]]
-    return base(None, d, "工艺应用", "%s脉冲电源" % sc["scene"], title, sc["cluster"] if False else "process", lead, secs, faq)
-
+    return base(None, d, "工艺应用", "%s脉冲电源" % sc["scene"], title, "process", lead, secs, faq)
 
 # ---------------------------------------------------------------- 3. 运维问答
 MAINT = [
@@ -250,34 +293,53 @@ PARAM = [
 ]
 
 # ---------------------------------------------------------------- 5. 行业资讯（行业簇）
-def g_industry(r, n, d, ind):
+def g_industry(r, n, d, ind, s=None, hyp=None):
     cl = ind["cluster"]
     k = CLUSTER_KNOW[cl]
     scs = [sc for sc in SCENES if sc["cluster"] == cl]
+    if s is None:
+        s = pick(r, SERIES)
+    sk = SERIES_KNOW[s["code"]]
+    if not hyp:
+        hyp = pick(r, ["脉冲", "高频脉冲", "双极性脉冲"])
+    sc0 = scs[(n + d) % len(scs)]["scene"] if scs else "典型工艺"
     titles = [
-        "{cl}：脉冲电源的工艺价值与配置趋势",
-        "脉冲电源在{cl}行业的应用观察：需求、痛点与配置路径",
-        "{cluster}行业脉冲电源怎么配？{n1}个工艺场景要点汇总",
-        "{cluster}行业：{hyp}供电为什么越来越受关注",
+        "{cl}：{s}在{sc0}场景的工艺价值与配置趋势",
+        "脉冲电源在{cl}行业的应用观察：{s}如何服务{sc0}",
+        "{cl}行业脉冲电源怎么配？{s}与{sc0}等场景要点汇总",
+        "{cl}行业：{sc0}为什么关注{hyp}供电（{s}视角）",
+        "{s}如何服务{cl}行业：{sc0}的波形、参数与配置",
+        "{cl}行业选{s}：{sc0}工艺匹配与验收要点",
+        "{s}在{cl}的应用边界：{sc0}的痛点与参数窗口",
+        "{cl}行业脉冲电源配置：{s}在{sc0}的选型路径",
+        "{s}赋能{cl}：{sc0}从工艺需求到电源配置",
+        "{cl}行业：{s}在{sc0}的典型配置与误区",
+        "{sc0}选型观察：{s}在{cl}行业的供电趋势与验收口径",
+        "{cl}行业脉冲电源方案：{s}在{sc0}的波形、能量与冷却核算",
     ]
-    title = titles[(n + d) % len(titles)].format(cl=cl, cluster=cl, n1="%d " % len(scs), hyp=pick(r, ["脉冲", "高频脉冲", "双极性脉冲"]))
+    title = titles[r.randrange(len(titles))].format(cl=cl, cluster=cl, n1="%d " % len(scs), hyp=hyp, s=s["name"], sc0=sc0)
     lead = r.choice([
-        "%s涵盖%s等 %d 个工艺场景，共性痛点是：%s。本文从行业视角汇总脉冲电源的配置要点。" % (cl, "、".join(x["scene"] for x in scs[:4]), len(scs), ind["pain"]),
-        "围绕%s行业，脉冲电源的需求正从“能用”转向“工艺可调、参数可追溯”。%s" % (cl, k["intro"][0]),
-        "%s是脉冲电源的重要应用领域：%s下面按场景梳理推荐波形与系列组合。" % (cl, ind["overview"]),
+        "%s行业配置%s（如%s场景）：%s 共性痛点：%s。" % (cl, s["name"], sc0, ind["overview"], ind["pain"]),
+        "围绕%s行业的%s应用（以%s为例）：脉冲电源需求正从“能用”转向“工艺可调、参数可追溯”。%s" % (cl, s["name"], sc0, k["intro"][0]),
+        "%s是%s的重要应用领域（如%s）：%s 下面按场景梳理推荐波形与系列组合。" % (s["name"], cl, sc0, ind["overview"]),
+        "%s场景选用%s时，先看%s行业的工况边界：%s 共性痛点是%s。" % (sc0, s["name"], cl, k["role"], ind["pain"]),
+        "在%s行业，%s如何匹配%s工艺？%s 配置重点：%s。" % (cl, s["name"], sc0, k["intro"][0], ind["series_combo"]),
+        "%s行业%s场景的供电思路：%s 以%s为例，%s" % (cl, sc0, k["role"], s["name"], sk["ov"][0]),
+        "从%s工况出发看%s：%s行业的共性难题是%s，下面结合%s场景拆解。" % (cl, s["name"], cl, ind["pain"], sc0),
+        "%s行业做%s，为什么要把%s场景单独拿出来核算？%s 参考系列组合：%s。" % (cl, s["name"], sc0, k["intro"][0], ind["series_combo"]),
+        "面向%s行业的%s工艺，%s的选型要看哪些边界？%s 本文按%s场景梳理。" % (cl, sc0, s["name"], ind["overview"], sc0),
     ])
     rows = [["工艺场景", "推荐波形", "参数窗口", "推荐系列"]]
     for sc in scs[:8]:
         rows.append([sc["scene"], sc["wave"], sc["params"], sc["series"]])
     secs = [
-        ["%s行业工况特点" % cl, [ind["overview"] + "。", k["role"], "共性痛点：%s。" % ind["pain"]]],
+        ["%s行业工况特点" % cl, [ind["overview"] + "。", k["role"], "共性痛点：%s。" % ind["pain"], "本文关注系列：%s（%s）。%s" % (s["name"], sk["tag"], sk["ov"][0])]],
         ["常用脉冲波形与参数窗口", ["下表按场景汇总规划参考窗口，具体参数按负载与工件核定：", "TABLE:" + json.dumps(rows, ensure_ascii=False)]],
-        ["推荐系列组合与配置思路", ["推荐系列组合：%s，可根据功率与环境选择风冷/水冷、单机或成套。" % ind["series_combo"], "配置对策：%s" % "；".join(k["measures"][:4]), "交付方式可按“单机/成套/产线接入”三类考虑；需要多段配方与通讯的优先可编程与双极性机型。"]],
+        ["推荐系列组合与配置思路", ["推荐系列组合：%s，可根据功率与环境选择风冷/水冷、单机或成套；其中%s（%s）可作为%s类负载的候选，按工况收敛。" % (ind["series_combo"], s["name"], sk["tag"], cl), "配置对策：%s" % "；".join(k["measures"][:4]), "交付方式可按“单机/成套/产线接入”三类考虑；需要多段配方与通讯的优先可编程与双极性机型。"]],
     ]
     faq = [[k["faqs"][0][0], k["faqs"][0][1]],
            ["%s行业脉冲电源一般怎么选系列？" % cl, "推荐组合：%s。先按工况定波形与参数窗口，再按功率选冷却与结构，最后确认接口与验收。" % ind["series_combo"]]]
     return base(None, d, "行业资讯", "%s脉冲电源" % cl, title, "industry", lead, secs, faq)
-
 
 # ---------------------------------------------------------------- 6. 基础原理/科普
 BASIC = [
@@ -316,6 +378,55 @@ BASIC = [
 ]
 
 
+def g_maint(r, n, d, t, s, sc, date):
+    short = t[0].replace("脉冲电源", "", 1)
+    titles = [
+        "{sc}用{s}：{short}",
+        "{short}：{sc}现场{s}排查要点",
+        "{sc}项目里{s}的{short}",
+        "{s}在{sc}的常见问题：{short}",
+    ]
+    title = titles[r.randrange(len(titles))].format(sc=sc["scene"], s=s["name"], short=short)
+    lead = "%s现场使用%s时，%s" % (sc["scene"], s["name"], t[1])
+    return base(None, date, "运维问答", t[0].split("：")[0].split("怎么")[0], title, "maintenance",
+                lead, [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+
+
+def g_param(r, n, d, t, s, sc, date):
+    short = t[0].replace("脉冲电源", "", 1)
+    titles = [
+        "{sc}用{s}：{short}",
+        "{short}：{sc}项目里{s}的参数核算",
+        "{sc}现场{s}参数解读：{short}",
+        "{s}参数问答：{short}（{sc}应用）",
+    ]
+    title = titles[r.randrange(len(titles))].format(sc=sc["scene"], s=s["name"], short=short)
+    lead = "%s现场配置%s时，%s" % (sc["scene"], s["name"], t[1])
+    return base(None, date, "参数解读", t[0].replace("怎么算", "").split("：")[0][:16], title, "tech",
+                lead, [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+
+
+def g_basic(r, n, d, t, s, ind, date):
+    short = t[0].replace("脉冲电源", "", 1)
+    cl = ind["cluster"]
+    titles = [
+        "{cl}用{s}的基础：{short}",
+        "{s}基础问答：{short}（{cl}篇）",
+        "{cl}选{s}先懂：{short}",
+        "{s}入门：{short}及{cl}应用",
+    ]
+    title = titles[r.randrange(len(titles))].format(cl=cl, s=s["name"], short=short)
+    openers = [
+        "%s行业配置%s，先把基础概念对齐：%s",
+        "面向%s行业的%s应用，基础问题是：%s",
+        "在%s项目中选%s，先弄清这条基础概念：%s",
+        "理解%s行业的%s，从这条基础问答开始：%s",
+    ]
+    lead = r.choice(openers) % (cl, s["name"], t[1])
+    return base(None, date, "基础原理", t[0].split("：")[0].split("？")[0][:16], title, "tech",
+                lead, [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+
+
 def make_day(date, count=10, used_titles=None, used_descs=None):
     """为某一天生成 count 篇文章（确定性：同日期同结果；自动避开全站已有 title/description）。"""
     d = datetime.date.fromisoformat(date)
@@ -348,22 +459,27 @@ def make_day(date, count=10, used_titles=None, used_descs=None):
                 sc = pick(r, SCENES)
                 it = g_select(r, i, dnum, s, sc)
             elif m in (2, 3, 9):
+                s = pick(r, SERIES)
                 sc = pick(r, SCENES)
-                it = g_process(r, i, dnum, sc)
+                it = g_process(r, i, dnum, sc, s)
             elif m == 4:
+                s = pick(r, SERIES)
+                sc = pick(r, SCENES)
                 t = MAINT[(dnum * 3 + i + attempt) % len(MAINT)]
-                it = base(None, date, "运维问答", t[0].split("：")[0].split("怎么")[0], t[0], "maintenance",
-                          t[1], [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+                it = g_maint(r, i, dnum, t, s, sc, date)
             elif m == 5:
+                s = pick(r, SERIES)
+                sc = pick(r, SCENES)
                 t = PARAM[(dnum * 2 + i + attempt) % len(PARAM)]
-                it = base(None, date, "参数解读", t[0].replace("怎么算", "").split("：")[0][:16], t[0], "tech",
-                          t[1], [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+                it = g_param(r, i, dnum, t, s, sc, date)
             elif m == 6:
+                s = pick(r, SERIES)
+                ind = pick(r, INDUSTRIES)
                 t = BASIC[(dnum + i + attempt) % len(BASIC)]
-                it = base(None, date, "基础原理", t[0].split("：")[0].split("？")[0][:16], t[0], "tech",
-                          t[1], [[h, ps] for h, ps in t[2]], [list(t[3]), list(t[4])])
+                it = g_basic(r, i, dnum, t, s, ind, date)
             else:
-                it = g_industry(r, i, dnum, pick(r, INDUSTRIES))
+                s = pick(r, SERIES)
+                it = g_industry(r, i, dnum, pick(r, INDUSTRIES), s)
             it["date"] = date
             if is_new(it):
                 mark(it)

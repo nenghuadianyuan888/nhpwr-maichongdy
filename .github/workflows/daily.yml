@@ -10,6 +10,7 @@ on:
   push:
     paths:
       - ".github/workflows/daily.yml"   # 工作流文件改动时自动试跑一次
+      - "_src/daily.py"                 # 日更生成器更新时试跑并重建
 
 permissions:
   contents: write
