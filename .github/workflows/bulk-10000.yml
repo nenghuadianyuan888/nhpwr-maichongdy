@@ -77,7 +77,7 @@ jobs:
         run: |
           set -e
           rm -rf /tmp/ghp && mkdir -p /tmp/ghp
-          for f in * .nojekyll; do
+          for f in * .nojekyll .well-known; do
             case "$f" in
               _src|_site|.github) ;;
               *) cp -a "$f" /tmp/ghp/ ;;
