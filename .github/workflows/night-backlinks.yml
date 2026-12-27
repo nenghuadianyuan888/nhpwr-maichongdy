@@ -1,4 +1,5 @@
 name: night-backlinks-marathon
+# 2026-12-27: 新增 Graph.org（Telegraph 镜像）可编程脉冲电源文章，push 触发服务器侧补发
 # 2026-12-27: 新增 Telegraph 第二篇（双极性电镀脉冲电源）待办，push 触发本次服务器侧补发
 
 # 仅用于“今晚发一晚上外链不能停”的服务器侧夜间外链任务：

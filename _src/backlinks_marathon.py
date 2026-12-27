@@ -58,6 +58,7 @@ HEADERS = {
 QUEUE = [
     {"key": "telegraph", "name": "Telegraph", "kind": "telegraph", "target": "https://telegra.ph/"},
     {"key": "telegraph_bipolar", "name": "Telegraph (Bipolar article)", "kind": "telegraph-bipolar", "target": "https://telegra.ph/"},
+    {"key": "graph", "name": "Graph.org (Programmable article)", "kind": "graph", "target": "https://graph.org/"},
     {"key": "writeas", "name": "Write.as", "kind": "writeas", "target": "https://write.as/"},
     {"key": "go-findyou", "name": "Go-FindYou.de", "kind": "generic", "target": "https://www.go-findyou.de/eintrag-einreichen"},
     {"key": "informationcrawler", "name": "InformationCrawler", "kind": "generic", "target": "https://www.informationcrawler.com/submit.php"},
@@ -157,12 +158,14 @@ def git_sync(msg):
 # 内容平台：Telegraph / Write.as
 # ---------------------------------------------------------------------------
 
-def attempt_telegraph(timeout=30, title=None, content=None):
+def attempt_telegraph(timeout=30, title=None, content=None, domain="telegra.ph"):
+    api_base = "https://api.%s" % domain
+    site_base = "https://%s" % domain
     s = requests.Session()
     s.headers.update(HEADERS)
     try:
         r = s.post(
-            "https://api.telegra.ph/createAccount",
+            api_base + "/createAccount",
             data={"short_name": "NenghuaPulse", "author_name": "Nenghua Pulse Power", "author_url": SITE_URL},
             timeout=timeout,
         )
@@ -195,7 +198,7 @@ def attempt_telegraph(timeout=30, title=None, content=None):
         ]
     try:
         r2 = s.post(
-            "https://api.telegra.ph/createPage",
+            api_base + "/createPage",
             data={"access_token": token, "title": title, "author_name": "Nenghua Pulse Power",
                   "author_url": SITE_URL, "content": json.dumps(content, ensure_ascii=False), "return_content": "false"},
             timeout=timeout,
@@ -210,16 +213,16 @@ def attempt_telegraph(timeout=30, title=None, content=None):
         data = {}
     url = data.get("url") or ""
     if url.startswith("/"):
-        url = "https://telegra.ph" + url
+        url = site_base + url
     if not url:
         return {"status": "failed", "detail": "Telegraph createPage 未返回 URL: %s" % short(r2.text, 160)}
     try:
         rv = s.get(url, timeout=20)
         if rv.status_code == 200 and "maichongdy.nhpwr.com" in rv.text:
-            return {"status": "published", "url": url, "http": rv.status_code, "detail": "Telegraph 文章已上线，正文含官网链接"}
+            return {"status": "published", "url": url, "http": rv.status_code, "detail": "%s 文章已上线，正文含官网链接" % domain}
     except Exception:
         pass
-    return {"status": "submitted", "url": url, "detail": "Telegraph API 返回页面 URL，待核验"}
+    return {"status": "submitted", "url": url, "detail": "%s API 返回页面 URL，待核验" % domain}
 
 
 def attempt_telegraph_bipolar(timeout=30):
@@ -241,6 +244,27 @@ def attempt_telegraph_bipolar(timeout=30):
         ]},
     ]
     return attempt_telegraph(timeout=timeout, title="Bipolar Pulse Power Supplies for Electroplating and Surface Treatment", content=content)
+
+
+def attempt_graph(timeout=30):
+    """Graph.org（Telegraph 镜像，同 API）：可编程脉冲电源在电池化成与水处理中的应用。"""
+    content = [
+        {"tag": "p", "children": [
+            "Programmable pulse power supplies let process engineers adjust voltage, current, pulse width, frequency and duty cycle from a recipe. ",
+            "In battery formation and water treatment, this flexibility helps match the waveform to each process stage and reproduce production recipes consistently."
+        ]},
+        {"tag": "p", "children": [
+            "For battery formation, define the charging current, voltage limit, pulse pattern, cycle time and channel count. ",
+            "For water treatment and electrochemical processes, specify peak voltage, average current, polarity, protection class and cooling method."
+        ]},
+        {"tag": "p", "children": [
+            "Jinan Nenghua Electromechanical Equipment Co., Ltd. manufactures high-voltage, high-power, high-frequency, nanosecond, bipolar and programmable pulse power supplies from 1 kW to 1 MW and 1 kV to 150 kV. ",
+            "Selection guidance and application notes: ",
+            {"tag": "a", "attrs": {"href": SITE_URL, "target": "_blank"}, "children": ["Nenghua Pulse Power Supply"]},
+            "."
+        ]},
+    ]
+    return attempt_telegraph(timeout=timeout, title="Programmable Pulse Power Supplies for Battery Formation and Water Treatment", content=content, domain="graph.org")
 
 
 def attempt_writeas(timeout=30):
@@ -467,6 +491,8 @@ def dispatch(entry):
         return attempt_telegraph()
     if kind == "telegraph-bipolar":
         return attempt_telegraph_bipolar()
+    if kind == "graph":
+        return attempt_graph()
     if kind == "writeas":
         return attempt_writeas()
     return try_generic(entry)
