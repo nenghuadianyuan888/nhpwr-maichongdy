@@ -1,0 +1,30 @@
+name: https-cert-watch
+
+# 每周一北京时间 09:17 检查 HTTPS 证书剩余有效期与站点可用性。
+# 证书到期前 21 天以内或 HTTPS 异常时工作流失败（GitHub 会通知仓库管理员）。
+on:
+  schedule:
+    - cron: "17 1 * * 1"   # UTC 01:17 = 北京时间 09:17
+  workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/https-cert-watch.yml"
+      - "_src/https_check.py"
+
+permissions:
+  contents: read
+
+jobs:
+  https-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check TLS certificate and HTTPS
+        run: python3 _src/https_check.py --host maichongdy.nhpwr.com --url https://maichongdy.nhpwr.com/ --min-days 21
