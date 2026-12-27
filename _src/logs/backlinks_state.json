@@ -492,6 +492,24 @@
       "http": 200,
       "detail": "graph.org 文章已上线，正文含官网链接",
       "at": "2026-12-27T08:59:32+08:00"
+    },
+    "txtsbs3": {
+      "name": "txt.sbs (Water treatment article)",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/VPWKz",
+      "http": 200,
+      "detail": "txt.sbs 第三篇水处理脉冲电源文章已上线，正文含官网链接",
+      "at": "2026-12-27T09:01:54+08:00"
+    },
+    "rentry3": {
+      "name": "Rentry (Nanosecond article)",
+      "target": "https://rentry.org/",
+      "status": "published",
+      "url": "https://rentry.org/odr2foys",
+      "http": 200,
+      "detail": "Rentry 第三篇纳秒脉冲电源文章已上线，正文含官网链接",
+      "at": "2026-12-27T09:01:54+08:00"
     }
   },
   "night_marathon": {
