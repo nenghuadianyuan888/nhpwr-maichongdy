@@ -1,13 +1,16 @@
 {% extends "base.html" %}
+{% block head %}<link rel="preload" as="image" href="{{ base }}/assets/img/hero-hall.webp" fetchpriority="high">{% endblock %}
 {% block content %}
+<main id="main">
 <section class="hero">
   <div class="grid-lines"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">{{ co.name }} · NENGHUA PULSE POWER</div>
-      <h1>脉冲电源，<em>按波形与工况定参数</em></h1>
+      <h1>能华机电 | <em>脉冲电源，按波形与工况定参数</em></h1>
       <p class="hero-sub">高压、大功率、大电流、高频、纳秒、微秒、双极性、可编程、固态、水冷、模块化、脉冲发生器、成套装置、实验室与防爆 {{ stat.series }} 大系列脉冲电源：
         按“负载 → 波形 → 电压电流 → 冷却与接口”四步选型，每个系列与场景页给出参数表、波形窗口与常见问题，参数可写进技术协议。</p>
+      <div class="hero-byline" style="margin-top:14px;font-size:13px;color:#93a7bd">作者：<a href="{{ base }}/about/" rel="author" style="color:#8fe3ee">能华机电技术部</a> · 更新：<time datetime="{{ stat.content_date }}">{{ stat.content_date }}</time></div>
       <div class="hero-acts">
         <a class="btn btn-pri" href="{{ base }}/products/">查看 {{ stat.series }} 大脉冲电源系列</a>
         <a class="btn btn-ghost" href="{{ base }}/selection/">按工况选型</a>
@@ -140,6 +143,27 @@
   </div>
 </section>
 
+<section class="section" id="home-faq"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">FAQ</div><h2>脉冲电源选型常见问题</h2><p>由能华机电技术部整理的 5 个高频问题，覆盖选型、电压/功率区别、定制、纳秒应用与现场条件。</p></div>
+    <a class="more" href="{{ base }}/faq/">全部 FAQ →</a>
+  </div>
+  <div class="faq">
+    {% for q, a in home_faqs %}<details><summary>{{ q }}</summary><div class="ans">{{ a }}</div></details>{% endfor %}
+  </div>
+</div></section>
+
+<section class="section alt"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">REFERENCES</div><h2>标准与延伸阅读</h2><p>以下外部资料用于理解脉冲功率与电力电子基础概念，具体产品参数与验收以本站技术协议为准。</p></div>
+  </div>
+  <ul class="ref-list" style="display:grid;gap:8px;color:#39506a">
+    <li>· <a href="https://en.wikipedia.org/wiki/Pulsed_power" target="_blank" rel="noopener noreferrer">Wikipedia · Pulsed power（脉冲功率基础）</a></li>
+    <li>· <a href="https://en.wikipedia.org/wiki/Electroporation" target="_blank" rel="noopener noreferrer">Wikipedia · Electroporation（电穿孔与脉冲电场应用）</a></li>
+    <li>· <a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE · 电气电子工程师学会</a> · <a href="https://www.iec.ch/" target="_blank" rel="noopener noreferrer">IEC · 国际电工委员会</a></li>
+  </ul>
+</div></section>
+
 <section class="cta-strip"><div class="wrap">
   <div>
     <h2>把负载与工况发给我们，30 分钟内出选型与报价区间</h2>
@@ -150,4 +174,5 @@
     <a class="btn btn-ghost" href="mailto:{{ co.email }}">{{ co.email }}</a>
   </div>
 </div></section>
+</main>
 {% endblock %}

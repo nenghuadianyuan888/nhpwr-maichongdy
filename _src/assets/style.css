@@ -410,3 +410,7 @@ main,.layout>main{min-width:0}
 .grid-table{min-width:520px}
 .spec-table{min-width:0}
 .keybox{overflow-wrap:anywhere}
+
+/* ---------- skip link / a11y ---------- */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:999;background:var(--acc);color:#fff;padding:10px 16px;border-radius:0 0 4px 0;font-weight:600}
+.skip-link:focus{left:0;top:0}

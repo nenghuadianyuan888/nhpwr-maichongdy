@@ -9,6 +9,11 @@ on:
     paths:
       - ".github/workflows/bulk-10000.yml"
       - "_src/data/titles_10000.txt"
+      - "_src/build.py"
+      - "_src/check.py"
+      - "_src/templates/**"
+      - "_src/assets/**"
+      - "_src/plan/**"
 
 permissions:
   contents: write

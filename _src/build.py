@@ -23,6 +23,15 @@ OUT_DEFAULT = os.path.dirname(HERE)
 TODAY = datetime.date(*[int(x) for x in (os.environ.get("NH_TODAY") or datetime.date.today().isoformat()).split("-")])
 KEEP = (".git", ".github", "_src", "_build", ".gitignore", "CNAME", ".nojekyll", "README.md", "indexnow-key.txt")
 DAILY_TARGET = 10
+HOME_TITLE = "能华机电 | 脉冲电源_高压/大功率/高频/纳秒脉冲电源定制"
+HOME_DESC = "济南能华机电（能华机电）脉冲电源厂家：高压、大功率、大电流、高频、纳秒、微秒、双极性、可编程、固态、水冷、模块化、防爆与实验室脉冲电源，17 大系列、50 个规划档位、8 个行业方案、47 个工艺场景；按负载与波形定制，参数可写入技术协议。"
+HOME_FAQS = [
+    ("脉冲电源怎么选型？需要确认哪些参数？", "按“负载 → 波形 → 电压电流 → 冷却与接口”四步选型：先确认负载类型、尺寸与等效参数，再定单极性/双极性或多段脉冲串与频率、脉宽、占空比，再按“平均电流 = 峰值电流 × 占空比”核算峰值与平均电流，最后确认风冷/水冷、保护联锁与通讯接口。"),
+    ("高压脉冲电源和大功率脉冲电源有什么区别？", "高压脉冲电源侧重输出电压等级与绝缘、脉冲变压器和放电负载匹配，常见 kV 级输出；大功率脉冲电源侧重平均功率与连续运行散热，常见 kW–MW 级。选型时两者都要同时校核峰值电流、占空比和单脉冲能量。"),
+    ("脉冲电源可以按工况定制吗？", "可以。能华机电按负载与工况定制波形、电压、电流、频率、脉宽、占空比、极性、冷却方式与控制接口；项目启动前提供负载类型、工作制、环境条件和验收口径，参数可写入技术协议。"),
+    ("纳秒脉冲电源适合哪些应用？", "纳秒脉冲电源以纳秒级上升沿和窄脉宽输出高压脉冲，适合 DBD 等离子体、等离子体刻蚀、电化学加工、电火花加工、材料表面处理与加速器等对上升沿和单脉冲能量敏感的场景。"),
+    ("选型时需要提供哪些现场条件？", "请提供负载类型与尺寸、额定/峰值电压电流、频率、脉宽或占空比、波形与极性、工作制、环境温度、粉尘/腐蚀性气体、供电容量、安装空间以及 PLC/上位机接口要求，便于给出配置与报价区间。"),
+]
 
 CO = dict(name="济南能华机电设备有限公司", short="能华机电", tel="0531-68684888", mobile="18766446695",
           whatsapp="+86 187 6644 6695", email="18766446695@163.com", addr="济南市高新区联合财富广场1号楼1506",
@@ -121,6 +130,9 @@ class Builder:
             d["cat_name"] = d.get("cat", "每日技术资讯")
             d["excerpt"] = d.get("excerpt") or (d.get("lead") or "")[:96]
         self.news = sorted(self.daily, key=lambda x: (x["date"], x["slug"]), reverse=True)
+        self.news_by_cat = {}
+        for _n in self.news:
+            self.news_by_cat.setdefault(_n["cat_name"], []).append(_n)
 
     # -------------------------------------------------------------- ctx
     def stat(self):
@@ -168,9 +180,9 @@ class Builder:
         if not kw.get("alt_en") and kw.get("canonical"):
             c = kw["canonical"].replace(DOMAIN, "")
             if c == "/":
-                ctx["alt_en"] = "/en/"
+                ctx["alt_en"] = DOMAIN + "/en/"
             elif c.startswith("/products/") or c.startswith("/applications/") or c.startswith("/tech/"):
-                ctx["alt_en"] = "/en" + c
+                ctx["alt_en"] = DOMAIN + "/en" + c
         return ctx
 
     def render(self, tpl, path, **ctx):
@@ -193,7 +205,9 @@ class Builder:
     # -------------------------------------------------------------- JSON-LD
     def ld_org(self):
         return jd({"@context": "https://schema.org", "@type": "Organization", "@id": DOMAIN + "/#org",
-                   "name": CO["name"], "alternateName": ["能华机电", "Nenghua Pulse Power", "Jinan Nenghua Electromechanical Equipment Co., Ltd."],
+                   "name": "能华机电", "legalName": CO["name"],
+                   "alternateName": ["济南能华机电设备有限公司", "Nenghua Pulse Power", "Jinan Nenghua Electromechanical Equipment Co., Ltd."],
+                   "description": HOME_DESC,
                    "url": DOMAIN + "/", "logo": DOMAIN + "/assets/logo.svg", "telephone": CO["tel"], "email": CO["email"],
                    "address": {"@type": "PostalAddress", "streetAddress": CO["addr"], "addressLocality": "济南市",
                                "addressRegion": "山东省", "addressCountry": "CN"},
@@ -207,7 +221,28 @@ class Builder:
             return jd({"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/en/#site", "url": DOMAIN + "/en/",
                        "name": "Nenghua Pulse Power", "inLanguage": "en", "publisher": {"@id": DOMAIN + "/#org"}})
         return jd({"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#site", "url": DOMAIN + "/",
-                   "name": CO["name"] + " · 脉冲电源", "inLanguage": "zh-CN", "publisher": {"@id": DOMAIN + "/#org"}})
+                   "name": "能华机电", "alternateName": [CO["name"] + " · 脉冲电源"], "description": HOME_DESC,
+                   "inLanguage": "zh-CN", "publisher": {"@id": DOMAIN + "/#org"}})
+
+    def ld_homepage(self):
+        return jd({"@context": "https://schema.org", "@type": "WebPage", "@id": DOMAIN + "/#webpage", "url": DOMAIN + "/",
+                   "name": HOME_TITLE, "description": HOME_DESC, "inLanguage": "zh-CN",
+                   "isPartOf": {"@id": DOMAIN + "/#site"}, "about": {"@id": DOMAIN + "/#org"},
+                   "dateModified": self.today.isoformat(),
+                   "author": {"@type": "Organization", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
+                   "publisher": {"@id": DOMAIN + "/#org"}})
+
+    def ld_home_article(self):
+        if not self.news:
+            return ""
+        a = self.news[0]
+        return jd({"@context": "https://schema.org", "@type": "NewsArticle",
+                   "headline": a["title"], "description": (a.get("excerpt") or a.get("lead") or "")[:200],
+                   "url": DOMAIN + a["url"], "mainEntityOfPage": DOMAIN + a["url"],
+                   "datePublished": a["date"], "dateModified": a["date"],
+                   "author": {"@type": "Organization", "name": "能华机电技术部", "url": DOMAIN + "/about/"},
+                   "publisher": {"@type": "Organization", "name": "能华机电", "url": DOMAIN + "/"},
+                   "isPartOf": {"@id": DOMAIN + "/#site"}})
 
     def ld_crumb(self, items):
         return jd({"@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -224,9 +259,11 @@ class Builder:
                    "additionalProperty": [{"@type": "PropertyValue", "name": k, "value": v} for k, v in props]})
 
     def ld_article(self, title, desc, url, date, cat="技术文章", en=False, typ="TechArticle"):
+        author = "Nenghua Technical Team" if en else "能华机电技术部"
         return jd({"@context": "https://schema.org", "@type": typ, "headline": title, "description": desc, "url": DOMAIN + url,
                    "datePublished": date, "dateModified": date, "inLanguage": "en" if en else "zh-CN",
-                   "author": {"@id": DOMAIN + "/#org"}, "publisher": {"@id": DOMAIN + "/#org"}, "articleSection": cat})
+                   "author": {"@type": "Organization", "name": author, "url": DOMAIN + ("/en/about/" if en else "/about/")},
+                   "publisher": {"@id": DOMAIN + "/#org"}, "articleSection": cat})
 
     # -------------------------------------------------------------- helpers
     def ser_card(self, s):
@@ -252,6 +289,21 @@ class Builder:
                     break
         return out
 
+    def news_for(self, n, count=4):
+        pool = self.news_by_cat.get(n.get("cat_name", ""), self.news)
+        if len(pool) <= 1:
+            pool = self.news
+        start = int(hashlib.md5(n["slug"].encode()).hexdigest()[:8], 16) % max(1, len(pool))
+        out = []
+        for k in range(len(pool)):
+            x = pool[(start + k) % len(pool)]
+            if x["slug"] == n["slug"]:
+                continue
+            out.append(dict(url=x["url"], title=x["title"]))
+            if len(out) >= count:
+                break
+        return out
+
     # -------------------------------------------------------------- home
     def build_home(self):
         order = {"P0": 0, "P1": 1, "P2": 2}
@@ -272,13 +324,13 @@ class Builder:
             sc = next((x for x in SCENES if x["scene"] in c["scene"] or c["scene"] in x["scene"]), None)
             cases.append(dict(ind=c["scene"], title=c["name"], url=c["url"], desc=c["config"], power=c["priority"],
                               pol=(sc["wave"] if sc else "脉冲电源"), slug=c["slug"]))
-        jsonld = [self.ld_org(), self.ld_web()]
-        self.render("home.html", "index.html", title="脉冲电源_高压/大功率/高频/纳秒脉冲电源定制_济南能华机电",
-                    desc="济南能华机电脉冲电源厂家：高压、大功率、大电流、高频、纳秒、微秒、双极性、可编程、固态、水冷、模块化、防爆与实验室脉冲电源，17 大系列、50 个规划档位、8 个行业方案、47 个工艺场景；按负载与波形定制，参数可写入技术协议。",
+        jsonld = [self.ld_org(), self.ld_web(), self.ld_homepage(), self.ld_home_article(), self.ld_faq(HOME_FAQS)]
+        self.render("home.html", "index.html", title=HOME_TITLE, desc=HOME_DESC,
                     keywords="脉冲电源,脉冲电源厂家,高压脉冲电源,大功率脉冲电源,高频脉冲电源,纳秒脉冲电源,双极性脉冲电源,可编程脉冲电源",
                     canonical=DOMAIN + "/", og_image="/assets/img/hero-hall.webp", nav_on="home", jsonld=jsonld,
                     products=self.home_prods[:12], groups=[dict(anchor=g[2], name=g[0]) for g in GROUPS], apps=apps,
-                    tech_cats=tech_cats, cases=cases, case_total=len(self.cases), news=self.news[:6])
+                    tech_cats=tech_cats, cases=cases, case_total=len(self.cases), news=self.news[:6],
+                    home_faqs=HOME_FAQS)
         self.add("/", 1.0, "daily")
 
     # -------------------------------------------------------------- products
@@ -629,11 +681,12 @@ class Builder:
                     title=n["title"] + "_济南能华机电", desc=n.get("excerpt", "")[:140], keywords="%s,脉冲电源" % n.get("kw", "脉冲电源"),
                     canonical=DOMAIN + n["url"], og_type="article", og_image="/assets/img/b/%s.webp" % self._banner(n.get("img", "daily")), nav_on="news",
                     crumb=crumb, h1=n["title"], b_sub="%s · %s" % (n["cat_name"], n["date"]), b_img=self._banner(n.get("img", "daily")),
-                    b_meta=[n["cat_name"], n["date"], "关键词：" + n.get("kw", "脉冲电源")],
-                    keybox=dict(text=n.get("lead", ""), facts=["关键词：%s" % n.get("kw", ""), "栏目：%s" % n["cat_name"], "更新：%s" % n["date"]]),
+                    b_meta=[n["cat_name"], n["date"], "作者：能华机电技术部", "关键词：" + n.get("kw", "脉冲电源")],
+                    keybox=dict(text=n.get("lead", ""), facts=["关键词：%s" % n.get("kw", ""), "栏目：%s" % n["cat_name"], "作者：能华机电技术部", "更新：%s" % n["date"]]),
                     sections=secs, kw_list=[dict(kw=n.get("kw", "脉冲电源"), url="/selection/"), dict(kw="脉冲电源", url="/products/")],
                     kw_title="相关搜索词", related_cards=cards, related_title="相关脉冲电源系列",
-                    related_news=self.tech_for([n.get("kw", ""), n.get("cat", "")], 5),
+                    related_news=self.news_for(n, 4) + self.tech_for([n.get("kw", ""), n.get("cat", "")], 2),
+                    related_news_title="相关资讯与延伸阅读",
                     jsonld=[self.ld_org(), self.ld_web(), self.ld_crumb(crumb), self.ld_faq(faqs),
                             self.ld_article(n["title"], n.get("excerpt", "")[:150], n["url"], n["date"], n["cat_name"], typ="NewsArticle")])
         self.add(n["url"], 0.6, "monthly", n["date"])
@@ -1061,6 +1114,9 @@ class Builder:
               "- 案例中心 %s/cases/" % base, "- 服务支持 %s/support/" % base, "- 服务区域 %s/service-area/" % base,
               "- 关于我们 %s/about/" % base, "- 联系我们 %s/contact/" % base, "- 英文站 %s/en/" % base,
               "- 全量资讯索引（%d 篇）：%s/llms-full.txt" % (len(self.news), base),
+              "- AI 站点说明 %s/.well-known/ai.txt" % base, "- AI 摘要 %s/ai/summary.json" % base,
+              "- AI FAQ %s/ai/faq.json" % base, "- AI 服务能力 %s/ai/service.json" % base,
+              "- 面向 AI Agent 的站点说明 %s/AGENTS.md" % base, "- 首页 Markdown %s/index.md" % base,
               "- Sitemap %s/sitemap.xml" % base, "- llms-en.txt %s/llms-en.txt" % base]
         open(os.path.join(self.out, "llms.txt"), "w", encoding="utf-8").write("\n".join(L))
 
@@ -1071,6 +1127,87 @@ class Builder:
                 a["title"], base, a["url"], a.get("cat_name", ""), a["date"], a.get("kw", "脉冲电源"),
                 (a.get("excerpt") or "")[:90].replace("\n", " ")))
         open(os.path.join(self.out, "llms-full.txt"), "w", encoding="utf-8").write("\n".join(F))
+
+        # ---- GEO / AI discovery endpoints ----
+        wk = os.path.join(self.out, ".well-known")
+        aid = os.path.join(self.out, "ai")
+        os.makedirs(wk, exist_ok=True)
+        os.makedirs(aid, exist_ok=True)
+        ai_txt = "\n".join([
+            "# 能华机电 · 脉冲电源站点 AI 访问说明",
+            "Site: %s/" % base,
+            "Name: 能华机电（济南能华机电设备有限公司）",
+            "Topic: 脉冲电源、高压脉冲电源、大功率脉冲电源、高频/纳秒/微秒/双极性/可编程脉冲电源",
+            "Language: zh-CN",
+            "Allow: /",
+            "User-agent: *",
+            "Allow: /",
+            "Sitemap: %s/sitemap.xml" % base,
+            "LLMs: %s/llms.txt" % base,
+            "LLMs-Full: %s/llms-full.txt" % base,
+            "AI-Summary: %s/ai/summary.json" % base,
+            "AI-FAQ: %s/ai/faq.json" % base,
+            "AI-Service: %s/ai/service.json" % base,
+            "Content-Usage: search=yes, ai-train=yes, ai-input=yes",
+            "Contact: %s / %s / %s" % (CO["tel"], CO["email"], CO["addr"]),
+        ]) + "\n"
+        open(os.path.join(wk, "ai.txt"), "w", encoding="utf-8").write(ai_txt)
+        summary = {
+            "name": "能华机电 · 脉冲电源",
+            "description": HOME_DESC,
+            "url": base + "/",
+            "inLanguage": "zh-CN",
+            "updated": self.today.isoformat(),
+            "organization": {"name": CO["name"], "brand": "能华机电", "url": base + "/", "telephone": CO["tel"], "email": CO["email"], "address": CO["addr"]},
+            "services": ["高压脉冲电源定制", "大功率/大电流脉冲电源", "高频/纳秒/微秒脉冲电源", "双极性/可编程脉冲电源", "脉冲电源选型与工况方案", "技术协议与验收支持"],
+            "scenarios": [s["name"] for s in SCENES[:20]],
+            "keyFacts": ["17 大脉冲电源系列", "50 个规划档位", "8 大行业簇 / 47 个工艺场景", "参数可按负载与工况定制并写入技术协议", "已发布 %d 篇资讯/技术文章" % len(self.news)],
+            "links": {"llms": base + "/llms.txt", "llmsFull": base + "/llms-full.txt", "faq": base + "/ai/faq.json", "service": base + "/ai/service.json", "sitemap": base + "/sitemap.xml", "aiTxt": base + "/.well-known/ai.txt"},
+        }
+        json.dump(summary, open(os.path.join(aid, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        extra_faqs = [(x[1], x[2]) for x in FAQS if len(x[1]) >= 10 and len(x[2]) >= 20][:8]
+        all_faqs = list(HOME_FAQS) + extra_faqs
+        json.dump({"name": "能华机电脉冲电源常见问题", "url": base + "/faq/", "faqs": [{"question": q, "answer": a} for q, a in all_faqs]},
+                  open(os.path.join(aid, "faq.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({"name": "能华机电脉冲电源定制与选型服务", "url": base + "/", "organization": CO["name"],
+                   "serviceType": "脉冲电源选型、定制、制造与技术服务",
+                   "capabilities": ["按负载与波形定制电压、电流、频率、脉宽、占空比与极性", "高压/大功率/高频/纳秒/双极性/可编程/固态/水冷/防爆等系列配置", "提供选型参数表、技术协议、出厂测试与验收支持", "覆盖电镀、电解、等离子体、水处理、电化学、电池测试等工艺场景"],
+                   "contact": {"telephone": CO["tel"], "email": CO["email"], "address": CO["addr"]}, "url": base + "/contact/"},
+                  open(os.path.join(aid, "service.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        open(os.path.join(self.out, "AGENTS.md"), "w", encoding="utf-8").write("\n".join([
+            "# AGENTS.md — 能华机电脉冲电源站点",
+            "",
+            "- 站点：%s/" % base,
+            "- 主体：%s（品牌：能华机电）" % CO["name"],
+            "- 内容范围：高压、大功率、大电流、高频、纳秒、微秒、双极性、可编程脉冲电源的选型、参数、工艺应用、资讯与 FAQ。",
+            "- 内容口径：页面参数为规划参考范围，最终以技术协议为准；不虚构价格、案例或认证。",
+            "- 首选结构化入口：%s/llms.txt、%s/llms-full.txt、%s/ai/summary.json、%s/ai/faq.json、%s/ai/service.json、%s/sitemap.xml" % (base, base, base, base, base, base),
+            "- 引用建议：技术参数请注明“规划参考，具体以技术协议为准”；联系信息请以联系我们页面为准。",
+            "- 更新日期：%s" % self.today.isoformat(),
+        ]) + "\n")
+        open(os.path.join(self.out, "index.md"), "w", encoding="utf-8").write("\n".join([
+            "# 能华机电 · 脉冲电源",
+            "",
+            "> " + HOME_DESC,
+            "",
+            "## 核心入口",
+            "- 官网首页：%s/" % base,
+            "- 产品系列：%s/products/" % base,
+            "- 行业方案：%s/applications/" % base,
+            "- 技术文章：%s/tech/" % base,
+            "- 最新资讯：%s/news/" % base,
+            "- 选型中心：%s/selection/" % base,
+            "- 常见问题：%s/faq/" % base,
+            "- 联系我们：%s/contact/" % base,
+            "",
+            "## 结构化数据与 AI 入口",
+            "- LLM 站点摘要：%s/llms.txt" % base,
+            "- 全量文章索引：%s/llms-full.txt" % base,
+            "- AI 摘要 JSON：%s/ai/summary.json" % base,
+            "- AI FAQ JSON：%s/ai/faq.json" % base,
+            "- AI 服务 JSON：%s/ai/service.json" % base,
+            "- Sitemap：%s/sitemap.xml" % base,
+        ]) + "\n")
 
         E = ["# Nenghua Pulse Power (Jinan Nenghua Electromechanical Equipment Co., Ltd.)", "",
              "> Pulse power supply manufacturer in Jinan, China: high voltage, high power, high current, high frequency, nanosecond, microsecond, bipolar, unipolar, programmable, solid-state, water-cooled, modular and turnkey pulse power supplies. Sizing method: load → waveform → voltage & current → cooling & interface.", "",

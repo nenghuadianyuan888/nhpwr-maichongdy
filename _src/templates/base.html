@@ -29,6 +29,7 @@
 {% block head %}{% endblock %}
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div class="topbar"><div class="wrap">
   <div class="tb-left"><span>{{ co.name }} · 脉冲电源研发制造与按工况定制</span></div>
   <div class="tb-right">
@@ -43,7 +44,7 @@
     <span class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="#fff"/></svg></span>
     <span><b>{{ co.short }}</b><small>NENGHUA PULSE POWER</small></span>
   </a>
-  <ul class="nav">
+  <nav aria-label="主导航"><ul class="nav">
     <li><a href="{{ base }}/"{% if nav_on=='home' %} class="on"{% endif %}>首页</a></li>
     <li><a href="{{ base }}/products/"{% if nav_on=='products' %} class="on"{% endif %}>产品中心</a>
       <div class="sub">{% for c in nav_product_sub %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% endfor %}</div>
@@ -61,7 +62,7 @@
     <li><a href="{{ base }}/news/"{% if nav_on=='news' %} class="on"{% endif %}>资讯</a></li>
     <li><a href="{{ base }}/about/"{% if nav_on=='about' %} class="on"{% endif %}>关于我们</a></li>
     <li><a href="{{ base }}/contact/"{% if nav_on=='contact' %} class="on"{% endif %}>联系我们</a></li>
-  </ul>
+  </ul></nav>
   <button class="burger" id="burger" aria-label="菜单"><span></span><span></span><span></span></button>
   <div class="hd-cta">
     <a class="lang-sw" href="{{ base }}{{ en_url|default('/en/') }}" hreflang="en" style="margin-right:12px;font-size:13px;font-weight:600;color:#5b6b7c;border:1px solid #d7e0ea;border-radius:16px;padding:4px 10px;white-space:nowrap">EN</a>
@@ -147,7 +148,7 @@
   </div>
   <div class="bottom">
     <span>© {{ year }} {{ co.name }}　{{ co.addr }}</span>
-    <span><a href="{{ base }}/sitemap.xml">Sitemap</a> · <a href="{{ base }}/robots.txt">Robots</a> · <a href="{{ base }}/llms.txt">llms.txt</a> · <a href="{{ base }}/llms-full.txt">llms-full.txt</a> · <a href="{{ base }}/rss.xml">RSS</a></span>
+    <span><a href="{{ base }}/sitemap.xml">Sitemap</a> · <a href="{{ base }}/robots.txt">Robots</a> · <a href="{{ base }}/llms.txt">llms.txt</a> · <a href="{{ base }}/llms-full.txt">llms-full.txt</a> · <a href="{{ base }}/AGENTS.md">AGENTS.md</a> · <a href="{{ base }}/ai/summary.json">AI 摘要</a> · <a href="{{ base }}/rss.xml">RSS</a></span>
   </div>
 </div></footer>
 

@@ -16,7 +16,7 @@
 <div class="wrap"><div class="prose" style="padding-top:26px"><p class="lead">{{ intro }}</p></div></div>
 {% endif %}
 <div class="layout">
-  <main>
+  <main id="main">
     {% if tabs %}
     <div class="kw-tags" style="margin:0 0 18px">
       {% for t in tabs %}<a href="{{ base }}{{ t.url }}"{% if t.on %} class="on"{% endif %}>{{ t.name }}（{{ t.count }}）</a>{% endfor %}

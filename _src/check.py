@@ -125,9 +125,10 @@ def main():
     if sm_not_page:
         errs.append("sitemap 中 URL 无对应页面: %d，例：%s" % (len(sm_not_page), sm_not_page[:5]))
     # 首页/核心页抽检
-    must = ["/", "/products/", "/applications/", "/tech/", "/selection/", "/cases/", "/news/", "/faq/", "/download/", "/about/", "/contact/", "/support/", "/service-area/", "/en/", "/en/products/", "/en/applications/", "/en/tech/", "/en/about/", "/en/contact/", "/robots.txt", "/llms.txt", "/llms-full.txt", "/llms-en.txt", "/rss.xml"]
+    must = ["/", "/products/", "/applications/", "/tech/", "/selection/", "/cases/", "/news/", "/faq/", "/download/", "/about/", "/contact/", "/support/", "/service-area/", "/en/", "/en/products/", "/en/applications/", "/en/tech/", "/en/about/", "/en/contact/", "/robots.txt", "/llms.txt", "/llms-full.txt", "/llms-en.txt", "/rss.xml", "/.well-known/ai.txt", "/ai/summary.json", "/ai/faq.json", "/ai/service.json", "/AGENTS.md", "/index.md"]
     for m in must:
-        if not os.path.exists(os.path.join(root, m.lstrip("/"), "index.html") if not m.endswith((".txt", ".xml")) else os.path.join(root, m.lstrip("/"))):
+        mp = os.path.join(root, m.lstrip("/"), "index.html") if (m == "/" or m.endswith("/")) else os.path.join(root, m.lstrip("/"))
+        if not os.path.exists(mp):
             errs.append("缺少必需文件: " + m)
     rep = dict(pages=len(pages), images=imgs, missing_alt=missing_alt, links=a_total, broken_links=len(a_bad),
                sitemap_urls=len(set(sm_urls)), schema_types=dict(ld_types.most_common()),

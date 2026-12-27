@@ -13,7 +13,7 @@
   </div>
 </section>
 <div class="layout">
-  <main>
+  <main id="main">
     <div class="kw-tags" style="margin:0 0 20px">
       {% for g in groups %}<a href="{{ base }}/faq/#{{ g.anchor }}">{{ g.name }}（{{ g.qas|length }}）</a>{% endfor %}
     </div>
