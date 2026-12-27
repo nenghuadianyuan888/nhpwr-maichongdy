@@ -447,6 +447,33 @@
       "http": 200,
       "detail": "graph.org 文章已上线，正文含官网链接",
       "at": "2026-12-27T08:39:51+08:00"
+    },
+    "textis": {
+      "name": "text.is",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/00PXP",
+      "http": 200,
+      "detail": "text.is 匿名 Markdown 文章已上线，正文含官网链接",
+      "at": "2026-12-27T08:59:13+08:00"
+    },
+    "textis2": {
+      "name": "text.is (Bipolar article)",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/JL1XO",
+      "http": 200,
+      "detail": "text.is 第二篇双极性脉冲电源文章已上线，正文含官网链接",
+      "at": "2026-12-27T08:59:13+08:00"
+    },
+    "txtvv2": {
+      "name": "TeXte Vite Vu (Bipolar article)",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-bipolaire-pour-l-lectroplastie-et-le-traitement-de-surface-02c7ab",
+      "http": 200,
+      "detail": "txtvv.top 第二篇法语双极性脉冲电源文章已上线，正文含官网链接",
+      "at": "2026-12-27T08:59:13+08:00"
     }
   },
   "night_marathon": {

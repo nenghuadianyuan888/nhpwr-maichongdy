@@ -59,6 +59,8 @@ QUEUE = [
     {"key": "telegraph", "name": "Telegraph", "kind": "telegraph", "target": "https://telegra.ph/"},
     {"key": "telegraph_bipolar", "name": "Telegraph (Bipolar article)", "kind": "telegraph-bipolar", "target": "https://telegra.ph/"},
     {"key": "graph", "name": "Graph.org (Programmable article)", "kind": "graph", "target": "https://graph.org/"},
+    {"key": "telegraph_plasma", "name": "Telegraph (Plasma article)", "kind": "telegraph-plasma", "target": "https://telegra.ph/"},
+    {"key": "graph_water", "name": "Graph.org (Water treatment article)", "kind": "graph-water", "target": "https://graph.org/"},
     {"key": "writeas", "name": "Write.as", "kind": "writeas", "target": "https://write.as/"},
     {"key": "go-findyou", "name": "Go-FindYou.de", "kind": "generic", "target": "https://www.go-findyou.de/eintrag-einreichen"},
     {"key": "informationcrawler", "name": "InformationCrawler", "kind": "generic", "target": "https://www.informationcrawler.com/submit.php"},
@@ -265,6 +267,48 @@ def attempt_graph(timeout=30):
         ]},
     ]
     return attempt_telegraph(timeout=timeout, title="Programmable Pulse Power Supplies for Battery Formation and Water Treatment", content=content, domain="graph.org")
+
+
+def attempt_telegraph_plasma(timeout=30):
+    """Telegraph 第三篇：高频等离子与表面处理脉冲电源。"""
+    content = [
+        {"tag": "p", "children": [
+            "High-frequency pulse power supplies are used in plasma surface treatment, sputtering, coating, etching and thin-film processing. ",
+            "At higher frequencies, pulse rise time, parasitic inductance and cable routing become important because they shape the voltage spike and the energy delivered to the plasma load."
+        ]},
+        {"tag": "p", "children": [
+            "Define the working frequency range, pulse width, duty cycle, output voltage and current, average power and load impedance before selecting a supply. ",
+            "For plasma processes, engineers also specify arc handling, polarity, cooling, interface signals and protection against reflected energy."
+        ]},
+        {"tag": "p", "children": [
+            "Jinan Nenghua Electromechanical Equipment Co., Ltd. designs high-voltage, high-power, high-frequency, nanosecond, bipolar and programmable pulse power supplies from 1 kW to 1 MW and 1 kV to 150 kV. ",
+            "Application notes and selection guidance: ",
+            {"tag": "a", "attrs": {"href": SITE_URL, "target": "_blank"}, "children": ["Nenghua Pulse Power Supply"]},
+            "."
+        ]},
+    ]
+    return attempt_telegraph(timeout=timeout, title="High-Frequency Pulse Power Supplies for Plasma and Surface Treatment", content=content, domain="telegra.ph")
+
+
+def attempt_graph_water(timeout=30):
+    """Graph.org 第二篇：水处理脉冲电源选型。"""
+    content = [
+        {"tag": "p", "children": [
+            "Pulse power supplies are used in water treatment for electrochemical oxidation, descaling, disinfection and membrane cleaning. ",
+            "The waveform can influence electrode life, energy consumption and reaction selectivity, so the power supply should be selected for the actual water chemistry and cell design."
+        ]},
+        {"tag": "p", "children": [
+            "Key parameters include peak voltage, average and peak current, pulse frequency, pulse width, duty cycle, polarity, output cables and cooling. ",
+            "Electrode configuration, conductivity and flow rate also affect the load seen by the supply."
+        ]},
+        {"tag": "p", "children": [
+            "Jinan Nenghua Electromechanical Equipment Co., Ltd. manufactures high-voltage, high-power, high-frequency, nanosecond, bipolar and programmable pulse power supplies from 1 kW to 1 MW and 1 kV to 150 kV. ",
+            "Selection notes: ",
+            {"tag": "a", "attrs": {"href": SITE_URL, "target": "_blank"}, "children": ["Nenghua Pulse Power Supply"]},
+            "."
+        ]},
+    ]
+    return attempt_telegraph(timeout=timeout, title="Water Treatment Pulse Power Supply Selection Notes", content=content, domain="graph.org")
 
 
 def attempt_writeas(timeout=30):
@@ -493,6 +537,10 @@ def dispatch(entry):
         return attempt_telegraph_bipolar()
     if kind == "graph":
         return attempt_graph()
+    if kind == "telegraph-plasma":
+        return attempt_telegraph_plasma()
+    if kind == "graph-water":
+        return attempt_graph_water()
     if kind == "writeas":
         return attempt_writeas()
     return try_generic(entry)

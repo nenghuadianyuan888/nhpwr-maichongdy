@@ -1,4 +1,5 @@
 name: night-backlinks-marathon
+# 2026-12-27: 新增 Telegraph 等离子文、Graph.org 水处理文两篇，push 触发服务器侧补发
 # 2026-12-27: 新增 Graph.org（Telegraph 镜像）可编程脉冲电源文章，push 触发服务器侧补发
 # 2026-12-27: 新增 Telegraph 第二篇（双极性电镀脉冲电源）待办，push 触发本次服务器侧补发
 
