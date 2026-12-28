@@ -1,6 +1,6 @@
 # 济南能华机电设备有限公司 · 脉冲电源
 
-> 脉冲电源垂直站（maichongdy.nhpwr.com）：高压、大功率、大电流、高频、纳秒、微秒、毫秒、双极性、单极性、可编程、固态、水冷、模块化、脉冲发生器、成套装置、实验室与防爆油浸 17 大脉冲电源系列的选型、参数、波形、方案与资讯。覆盖 50 个规划档位、8 大行业簇 47 个工艺场景、24 个案例、101 篇技术文章、10020 篇资讯、40 组 FAQ。
+> 脉冲电源垂直站（maichongdy.nhpwr.com）：高压、大功率、大电流、高频、纳秒、微秒、毫秒、双极性、单极性、可编程、固态、水冷、模块化、脉冲发生器、成套装置、实验室与防爆油浸 17 大脉冲电源系列的选型、参数、波形、方案与资讯。覆盖 50 个规划档位、8 大行业簇 47 个工艺场景、24 个案例、101 篇技术文章、10030 篇资讯、40 组 FAQ。
 
 联系方式：0531-68684888 / 18766446695（微信同号） / +86 187 6644 6695 / 18766446695@163.com / 济南市高新区联合财富广场1号楼1506
 
@@ -66,6 +66,16 @@
 - [故障维护与标准](https://maichongdy.nhpwr.com/tech/maintenance/)：现场故障排查、保养、安全与验收口径。（21 篇）
 
 ## 最新资讯（节选）
+- [静电除尘（含电除尘）脉冲电源选毫秒脉冲电源：参数、波形与验收清单](https://maichongdy.nhpwr.com/news/20261228-10/)（选型指南，2026-12-28）
+- [半导体项目选水冷脉冲电源：工艺痛点、参数与验收清单](https://maichongdy.nhpwr.com/news/20261228-09/)（工艺应用，2026-12-28）
+- [臭氧发生工艺的固态脉冲电源怎么配：从参数表到技术协议](https://maichongdy.nhpwr.com/news/20261228-08/)（选型指南，2026-12-28）
+- [电磁成形选型观察：高压脉冲电源在脉冲磁场与材料行业的供电趋势与验收口径](https://maichongdy.nhpwr.com/news/20261228-07/)（行业资讯，2026-12-28）
+- [激光与高能科研选纳秒脉冲电源先懂：主电路怎么选：IGBT、SiC 与晶闸管的区别](https://maichongdy.nhpwr.com/news/20261228-06/)（基础原理，2026-12-28）
+- [电磁成形现场高频脉冲电源参数解读：单脉冲能量怎么算、有什么用](https://maichongdy.nhpwr.com/news/20261228-05/)（参数解读，2026-12-28）
+- [空气净化用防爆油浸脉冲电源：过流报警怎么排查](https://maichongdy.nhpwr.com/news/20261228-04/)（运维问答，2026-12-28）
+- [硬质阳极氧化工艺用单极性脉冲电源：参数窗口与现场配置要点](https://maichongdy.nhpwr.com/news/20261228-03/)（工艺应用，2026-12-28）
+- [脉冲电源在电磁成形中的应用：从工艺痛点到防爆油浸脉冲电源](https://maichongdy.nhpwr.com/news/20261228-02/)（工艺应用，2026-12-28）
+- [成套装置与配套在激光泵浦中的选型要点与常见误区](https://maichongdy.nhpwr.com/news/20261228-01/)（选型指南，2026-12-28）
 - [恒压脉冲电源赋能真空镀膜：应用案例分析与工程实践](https://maichongdy.nhpwr.com/news/bulk-10000/)（参数解读，2026-12-27）
 - [精密电镀实验室脉冲电源选型：品牌对比与性价比与常见问题](https://maichongdy.nhpwr.com/news/bulk-09999/)（运维问答，2026-12-27）
 - [模块化脉冲电源在有机废水降解中的安全操作规范与参数设置](https://maichongdy.nhpwr.com/news/bulk-09998/)（运维问答，2026-12-27）
@@ -86,16 +96,6 @@
 - [固态脉冲电源在电池化成中的自动化产线集成与参数设置](https://maichongdy.nhpwr.com/news/bulk-09983/)（参数解读，2026-12-27）
 - [离子镀毫秒脉冲电源怎么选？负载匹配方法与配置清单](https://maichongdy.nhpwr.com/news/bulk-09982/)（选型指南，2026-12-27）
 - [单极性脉冲电源波形设计｜精密电镀应用指南](https://maichongdy.nhpwr.com/news/bulk-09981/)（参数解读，2026-12-27）
-- [如何选择重金属回收用高压脉冲电源？日常维护周期与配置建议](https://maichongdy.nhpwr.com/news/bulk-09980/)（运维问答，2026-12-27）
-- [电渗析数控脉冲电源工艺优化方法详解](https://maichongdy.nhpwr.com/news/bulk-09979/)（工艺应用，2026-12-27）
-- [方波脉冲电源交期与售后：材料改性工艺配置方案](https://maichongdy.nhpwr.com/news/bulk-09978/)（运维问答，2026-12-27）
-- [恒流脉冲电源在电池化成中的应用：行业标准与认证](https://maichongdy.nhpwr.com/news/bulk-09977/)（参数解读，2026-12-27）
-- [离子镀用风冷脉冲电源：冷却方式选择](https://maichongdy.nhpwr.com/news/bulk-09976/)（参数解读，2026-12-27）
-- [模块化脉冲电源选型手册：PCB电镀恒流与恒压模式](https://maichongdy.nhpwr.com/news/bulk-09975/)（参数解读，2026-12-27）
-- [一文读懂重金属回收用纳秒脉冲电源的控制系统与接口](https://maichongdy.nhpwr.com/news/bulk-09974/)（参数解读，2026-12-27）
-- [电渗析大功率脉冲电源工作原理：厂家选型建议](https://maichongdy.nhpwr.com/news/bulk-09973/)（基础原理，2026-12-27）
-- [脉冲电源技术问答：材料改性系统集成要点](https://maichongdy.nhpwr.com/news/bulk-09972/)（选型指南，2026-12-27）
-- [电池化成用高精度脉冲电源的节能改造方案：从原理到调试](https://maichongdy.nhpwr.com/news/bulk-09971/)（运维问答，2026-12-27）
 
 ## 其他栏目
 - 选型中心 https://maichongdy.nhpwr.com/selection/
@@ -107,7 +107,7 @@
 - 关于我们 https://maichongdy.nhpwr.com/about/
 - 联系我们 https://maichongdy.nhpwr.com/contact/
 - 英文站 https://maichongdy.nhpwr.com/en/
-- 全量资讯索引（10020 篇）：https://maichongdy.nhpwr.com/llms-full.txt
+- 全量资讯索引（10030 篇）：https://maichongdy.nhpwr.com/llms-full.txt
 - AI 站点说明 https://maichongdy.nhpwr.com/.well-known/ai.txt
 - AI 摘要 https://maichongdy.nhpwr.com/ai/summary.json
 - AI FAQ https://maichongdy.nhpwr.com/ai/faq.json
