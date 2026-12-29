@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T10:48:03+08:00",
+  "updated_at": "2026-12-29T12:38:35+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -10257,6 +10257,186 @@
       "http": 200,
       "detail": "批量发布第 350 篇，标题：Alimentation à impulsions pour l’anodisation dure : le rendement et les pertes (30 kV / 5 kHz)",
       "at": "2026-12-28T10:48:03+08:00"
+    },
+    "bulk1000_textis_00271": {
+      "name": "Bulk1000 textis #271",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/000KZ",
+      "http": 200,
+      "detail": "批量发布第 271 篇，标题：Wire EDM Pulse Power Supply: Process Parameter Windows (5 kV / 20 kHz)",
+      "at": "2026-12-29T12:38:32+08:00"
+    },
+    "bulk1000_txtsbs_00442": {
+      "name": "Bulk1000 txtsbs #442",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/D0eCs",
+      "http": 200,
+      "detail": "批量发布第 442 篇，标题：Vacuum Coating Pulse Power Supply: Cooling Method Selection (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:32+08:00"
+    },
+    "bulk1000_txtvv_00351": {
+      "name": "Bulk1000 txtvv #351",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-l-oxydation-micro-arc-l-adaptation-c-ble-charge-30-kv-5-khz-05a63f",
+      "http": 200,
+      "detail": "批量发布第 351 篇，标题：Alimentation à impulsions pour l’oxydation micro-arc : l’adaptation câble-charge (30 kV / 5 kHz)",
+      "at": "2026-12-29T12:38:33+08:00"
+    },
+    "bulk1000_txtsbs_00443": {
+      "name": "Bulk1000 txtsbs #443",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/cSV2r",
+      "http": 200,
+      "detail": "批量发布第 443 篇，标题：Ozone Generation Pulse Power Supply: Arc Protection and Fault Handling (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:33+08:00"
+    },
+    "bulk1000_textis_00272": {
+      "name": "Bulk1000 textis #272",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/JLLP5",
+      "http": 200,
+      "detail": "批量发布第 272 篇，标题：Battery Testing Pulse Power Supply: System Integration (5 kV / 20 kHz)",
+      "at": "2026-12-29T12:38:33+08:00"
+    },
+    "bulk1000_txtvv_00352": {
+      "name": "Bulk1000 txtvv #352",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-le-polissage-lectrolytique-la-mise-en-parall-le-et-en-s-rie-30-kv-5-khz-67401e",
+      "http": 200,
+      "detail": "批量发布第 352 篇，标题：Alimentation à impulsions pour le polissage électrolytique : la mise en parallèle et en série (30 kV / 5 kHz)",
+      "at": "2026-12-29T12:38:33+08:00"
+    },
+    "bulk1000_txtsbs_00444": {
+      "name": "Bulk1000 txtsbs #444",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/MOYQk",
+      "http": 200,
+      "detail": "批量发布第 444 篇，标题：High-Voltage Testing Pulse Power Supply: Remote Control and Interface (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:33+08:00"
+    },
+    "bulk1000_textis_00273": {
+      "name": "Bulk1000 textis #273",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/LNNRO",
+      "http": 200,
+      "detail": "批量发布第 273 篇，标题：Programmable Pulse Processing Pulse Power Supply: Output Polarity and Grounding (5 kV / 20 kHz)",
+      "at": "2026-12-29T12:38:33+08:00"
+    },
+    "bulk1000_txtvv_00353": {
+      "name": "Bulk1000 txtvv #353",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-le-traitement-de-surface-par-plasma-la-fiabilit-et-la-maintenance-30-kv-5-khz-f5f647",
+      "http": 200,
+      "detail": "批量发布第 353 篇，标题：Alimentation à impulsions pour le traitement de surface par plasma : la fiabilité et la maintenance (30 kV / 5 kHz)",
+      "at": "2026-12-29T12:38:34+08:00"
+    },
+    "bulk1000_txtsbs_00445": {
+      "name": "Bulk1000 txtsbs #445",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/30rM3",
+      "http": 200,
+      "detail": "批量发布第 445 篇，标题：Pulse Plating Pulse Power Supply: Modular Cabinet Design (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:34+08:00"
+    },
+    "bulk1000_textis_00274": {
+      "name": "Bulk1000 textis #274",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/MOOV3",
+      "http": 200,
+      "detail": "批量发布第 274 篇，标题：Electropolishing Pulse Power Supply: Pulse Energy Control (5 kV / 20 kHz)",
+      "at": "2026-12-29T12:38:34+08:00"
+    },
+    "bulk1000_txtvv_00354": {
+      "name": "Bulk1000 txtvv #354",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-le-nettoyage-plasma-les-fen-tres-de-param-tres-30-kv-5-khz-783e08",
+      "http": 200,
+      "detail": "批量发布第 354 篇，标题：Alimentation à impulsions pour le nettoyage plasma : les fenêtres de paramètres (30 kV / 5 kHz)",
+      "at": "2026-12-29T12:38:34+08:00"
+    },
+    "bulk1000_txtsbs_00446": {
+      "name": "Bulk1000 txtsbs #446",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/PxDhn",
+      "http": 200,
+      "detail": "批量发布第 446 篇，标题：Magnetron Sputtering Pulse Power Supply: Losses and Efficiency (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:34+08:00"
+    },
+    "bulk1000_textis_00275": {
+      "name": "Bulk1000 textis #275",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/NPPQY",
+      "http": 200,
+      "detail": "批量发布第 275 篇，标题：Electrochemical Machining Pulse Power Supply: Thermal Design (5 kV / 20 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
+    },
+    "bulk1000_txtsbs_00447": {
+      "name": "Bulk1000 txtsbs #447",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/whD80",
+      "http": 200,
+      "detail": "批量发布第 447 篇，标题：Electrocoagulation Pulse Power Supply: Cable and Load Matching (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
+    },
+    "bulk1000_txtvv_00355": {
+      "name": "Bulk1000 txtvv #355",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-la-gravure-plasma-l-int-gration-syst-me-30-kv-5-khz-fc9edd",
+      "http": 200,
+      "detail": "批量发布第 355 篇，标题：Alimentation à impulsions pour la gravure plasma : l’intégration système (30 kV / 5 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
+    },
+    "bulk1000_txtsbs_00448": {
+      "name": "Bulk1000 txtsbs #448",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/OW66D",
+      "http": 200,
+      "detail": "批量发布第 448 篇，标题：Laser Drivers Pulse Power Supply: Parallel and Series Operation (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
+    },
+    "bulk1000_textis_00276": {
+      "name": "Bulk1000 textis #276",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/OJJR1",
+      "http": 200,
+      "detail": "批量发布第 276 篇，标题：Electrostatic Precipitator Pulse Power Supply: Commissioning Checklist (5 kV / 20 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
+    },
+    "bulk1000_txtvv_00356": {
+      "name": "Bulk1000 txtvv #356",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-la-pulv-risation-magn-tron-la-polarit-et-la-mise-la-terre-30-kv-5-khz-eadbff",
+      "http": 200,
+      "detail": "批量发布第 356 篇，标题：Alimentation à impulsions pour la pulvérisation magnétron : la polarité et la mise à la terre (30 kV / 5 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
+    },
+    "bulk1000_txtsbs_00449": {
+      "name": "Bulk1000 txtsbs #449",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/FAqmL",
+      "http": 200,
+      "detail": "批量发布第 449 篇，标题：Solid-State Pulse Systems Pulse Power Supply: Reliability and Maintenance (10 kW / 100 kHz)",
+      "at": "2026-12-29T12:38:35+08:00"
     }
   },
   "night_marathon": {
@@ -10602,17 +10782,17 @@
   },
   "bulk1000": {
     "seq": {
-      "txtsbs": 441,
-      "textis": 270,
+      "txtsbs": 449,
+      "textis": 276,
       "rentry": 25,
-      "txtvv": 350
+      "txtvv": 356
     },
     "started_at": "2026-12-27T09:08:50+08:00",
-    "target": 1100,
-    "updated_at": "2026-12-28T10:48:03+08:00",
-    "published_total": 1100,
+    "target": 1120,
+    "updated_at": "2026-12-29T12:38:35+08:00",
+    "published_total": 1120,
     "last_added": 20,
     "disabled": [],
-    "finished_at": "2026-12-28T10:48:03+08:00"
+    "finished_at": "2026-12-29T12:38:35+08:00"
   }
 }
