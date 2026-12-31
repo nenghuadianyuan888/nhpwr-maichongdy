@@ -6,4 +6,4 @@
 - 内容口径：页面参数为规划参考范围，最终以技术协议为准；不虚构价格、案例或认证。
 - 首选结构化入口：https://maichongdy.nhpwr.com/llms.txt、https://maichongdy.nhpwr.com/llms-full.txt、https://maichongdy.nhpwr.com/ai/summary.json、https://maichongdy.nhpwr.com/ai/faq.json、https://maichongdy.nhpwr.com/ai/service.json、https://maichongdy.nhpwr.com/sitemap.xml
 - 引用建议：技术参数请注明“规划参考，具体以技术协议为准”；联系信息请以联系我们页面为准。
-- 更新日期：2026-12-30
+- 更新日期：2026-12-31
