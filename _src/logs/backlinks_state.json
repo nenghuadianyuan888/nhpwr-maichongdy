@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T11:29:04+08:00",
+  "updated_at": "2026-12-31T11:40:32+08:00",
   "last_run": {
     "at": "2026-12-27T01:04:10+08:00",
     "processed": [
@@ -10617,6 +10617,186 @@
       "http": 200,
       "detail": "批量发布第 281 篇，标题：Research Power Supplies Pulse Power Supply: Arc Protection and Fault Handling (50 kW / 10 kHz)",
       "at": "2026-12-30T11:29:04+08:00"
+    },
+    "bulk1000_txtsbs_00458": {
+      "name": "Bulk1000 txtsbs #458",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/rOolO",
+      "http": 200,
+      "detail": "批量发布第 458 篇，标题：Hard Anodizing Pulse Power Supply: Cooling Method Selection (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:29+08:00"
+    },
+    "bulk1000_txtsbs_00459": {
+      "name": "Bulk1000 txtsbs #459",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/vdBc3",
+      "http": 200,
+      "detail": "批量发布第 459 篇，标题：Ion Plating Pulse Power Supply: Arc Protection and Fault Handling (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:29+08:00"
+    },
+    "bulk1000_txtvv_00364": {
+      "name": "Bulk1000 txtvv #364",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-l-oxydation-lectrochimique-les-formes-d-onde-bipolaires-200-kw-2-khz-155579",
+      "http": 200,
+      "detail": "批量发布第 364 篇，标题：Alimentation à impulsions pour l’oxydation électrochimique : les formes d’onde bipolaires (200 kW / 2 kHz)",
+      "at": "2026-12-31T11:40:29+08:00"
+    },
+    "bulk1000_textis_00282": {
+      "name": "Bulk1000 textis #282",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/46LXQ",
+      "http": 200,
+      "detail": "批量发布第 282 篇，标题：Electroplating and Surface Finishing Pulse Power Supply: Bipolar and Reversal Waveforms (50 kW / 10 kHz)",
+      "at": "2026-12-31T11:40:29+08:00"
+    },
+    "bulk1000_txtsbs_00460": {
+      "name": "Bulk1000 txtsbs #460",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/CWsh9",
+      "http": 200,
+      "detail": "批量发布第 460 篇，标题：Electrochemical Oxidation Pulse Power Supply: Remote Control and Interface (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:29+08:00"
+    },
+    "bulk1000_txtsbs_00461": {
+      "name": "Bulk1000 txtsbs #461",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/xUgyg",
+      "http": 200,
+      "detail": "批量发布第 461 篇，标题：Research Power Supplies Pulse Power Supply: Bipolar and Reversal Waveforms (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:30+08:00"
+    },
+    "bulk1000_txtvv_00365": {
+      "name": "Bulk1000 txtvv #365",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-la-g-n-ration-d-ozone-la-conception-modulaire-200-kw-2-khz-c40b7f",
+      "http": 200,
+      "detail": "批量发布第 365 篇，标题：Alimentation à impulsions pour la génération d’ozone : la conception modulaire (200 kW / 2 kHz)",
+      "at": "2026-12-31T11:40:30+08:00"
+    },
+    "bulk1000_textis_00283": {
+      "name": "Bulk1000 textis #283",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/57MYV",
+      "http": 200,
+      "detail": "批量发布第 283 篇，标题：Plasma Etching Pulse Power Supply: Modular Cabinet Design (50 kW / 10 kHz)",
+      "at": "2026-12-31T11:40:30+08:00"
+    },
+    "bulk1000_txtsbs_00462": {
+      "name": "Bulk1000 txtsbs #462",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/Gku84",
+      "http": 200,
+      "detail": "批量发布第 462 篇，标题：Electroplating and Surface Finishing Pulse Power Supply: Losses and Efficiency (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:30+08:00"
+    },
+    "bulk1000_textis_00284": {
+      "name": "Bulk1000 textis #284",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/64NZ4",
+      "http": 200,
+      "detail": "批量发布第 284 篇，标题：Industrial Wastewater Treatment Pulse Power Supply: Losses and Efficiency (50 kW / 10 kHz)",
+      "at": "2026-12-31T11:40:30+08:00"
+    },
+    "bulk1000_txtsbs_00463": {
+      "name": "Bulk1000 txtsbs #463",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/a0AJM",
+      "http": 200,
+      "detail": "批量发布第 463 篇，标题：Plasma Etching Pulse Power Supply: Cable and Load Matching (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:31+08:00"
+    },
+    "bulk1000_txtvv_00366": {
+      "name": "Bulk1000 txtvv #366",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-le-pr-filtre-lectrostatique-le-rendement-et-les-pertes-200-kw-2-khz-d58ecf",
+      "http": 200,
+      "detail": "批量发布第 366 篇，标题：Alimentation à impulsions pour le préfiltre électrostatique : le rendement et les pertes (200 kW / 2 kHz)",
+      "at": "2026-12-31T11:40:31+08:00"
+    },
+    "bulk1000_txtsbs_00464": {
+      "name": "Bulk1000 txtsbs #464",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/qVyDI",
+      "http": 200,
+      "detail": "批量发布第 464 篇，标题：Industrial Wastewater Treatment Pulse Power Supply: Parallel and Series Operation (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:31+08:00"
+    },
+    "bulk1000_textis_00285": {
+      "name": "Bulk1000 textis #285",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/74O19",
+      "http": 200,
+      "detail": "批量发布第 285 篇，标题：Pulsed Magnetic Fields Pulse Power Supply: Cable and Load Matching (50 kW / 10 kHz)",
+      "at": "2026-12-31T11:40:31+08:00"
+    },
+    "bulk1000_txtvv_00367": {
+      "name": "Bulk1000 txtvv #367",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-la-formation-de-batteries-l-adaptation-c-ble-charge-200-kw-2-khz-af741d",
+      "http": 200,
+      "detail": "批量发布第 367 篇，标题：Alimentation à impulsions pour la formation de batteries : l’adaptation câble-charge (200 kW / 2 kHz)",
+      "at": "2026-12-31T11:40:31+08:00"
+    },
+    "bulk1000_txtsbs_00465": {
+      "name": "Bulk1000 txtsbs #465",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/1DBN5",
+      "http": 200,
+      "detail": "批量发布第 465 篇，标题：Pulsed Magnetic Fields Pulse Power Supply: Reliability and Maintenance (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:31+08:00"
+    },
+    "bulk1000_txtsbs_00466": {
+      "name": "Bulk1000 txtsbs #466",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/W8hCN",
+      "http": 200,
+      "detail": "批量发布第 466 篇，标题：Modular Pulse Systems Pulse Power Supply: Process Parameter Windows (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:32+08:00"
+    },
+    "bulk1000_textis_00286": {
+      "name": "Bulk1000 textis #286",
+      "target": "https://text.is/",
+      "status": "published",
+      "url": "https://text.is/84P2P",
+      "http": 200,
+      "detail": "批量发布第 286 篇，标题：Modular Pulse Systems Pulse Power Supply: Parallel and Series Operation (50 kW / 10 kHz)",
+      "at": "2026-12-31T11:40:32+08:00"
+    },
+    "bulk1000_txtvv_00368": {
+      "name": "Bulk1000 txtvv #368",
+      "target": "https://txtvv.top/",
+      "status": "published",
+      "url": "https://txtvv.top/alimentation-impulsions-pour-le-test-de-batteries-la-mise-en-parall-le-et-en-s-rie-200-kw-2-khz-a99427",
+      "http": 200,
+      "detail": "批量发布第 368 篇，标题：Alimentation à impulsions pour le test de batteries : la mise en parallèle et en série (200 kW / 2 kHz)",
+      "at": "2026-12-31T11:40:32+08:00"
+    },
+    "bulk1000_txtsbs_00467": {
+      "name": "Bulk1000 txtsbs #467",
+      "target": "https://txt.sbs/",
+      "status": "published",
+      "url": "https://txt.sbs/buGQn",
+      "http": 200,
+      "detail": "批量发布第 467 篇，标题：Plasma Surface Treatment Pulse Power Supply: Output Polarity and Grounding (1 MW / 500 Hz)",
+      "at": "2026-12-31T11:40:32+08:00"
     }
   },
   "night_marathon": {
@@ -10962,17 +11142,17 @@
   },
   "bulk1000": {
     "seq": {
-      "txtsbs": 457,
-      "textis": 281,
+      "txtsbs": 467,
+      "textis": 286,
       "rentry": 25,
-      "txtvv": 363
+      "txtvv": 368
     },
     "started_at": "2026-12-27T09:08:50+08:00",
-    "target": 1140,
-    "updated_at": "2026-12-30T11:29:04+08:00",
-    "published_total": 1140,
+    "target": 1160,
+    "updated_at": "2026-12-31T11:40:32+08:00",
+    "published_total": 1160,
     "last_added": 20,
     "disabled": [],
-    "finished_at": "2026-12-30T11:29:04+08:00"
+    "finished_at": "2026-12-31T11:40:32+08:00"
   }
 }
