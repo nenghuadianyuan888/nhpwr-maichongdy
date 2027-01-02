@@ -1,0 +1,42 @@
+# Nenghua Pulse Power (Jinan Nenghua Electromechanical Equipment Co., Ltd.)
+
+> Pulse power supply manufacturer in Jinan, China: high voltage, high power, high current, high frequency, nanosecond, microsecond, bipolar, unipolar, programmable, solid-state, water-cooled, modular and turnkey pulse power supplies. Sizing method: load → waveform → voltage & current → cooling & interface.
+
+Contact: +86 531 6868 4888 / +86 187 6644 6695 (WhatsApp) / 18766446695@163.com
+
+## Products
+- [High Voltage Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/high-voltage/)：1 kV–150 kV high voltage pulse output; pulse transformer isolation, online arcing protection and fast de-field.
+- [High Frequency Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/high-frequency/)：1 kHz–1 MHz high frequency pulse output; IGBT/SiC topology, EMC filtering and waveform fidelity.
+- [High Power Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/high-power/)：1 kW–1 MW high power pulse output; modular parallel current sharing, air or water cooling.
+- [Bipolar Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/bipolar/)：Programmable positive/negative pulse amplitudes and widths; reverse pulse for leveling and cleaning.
+- [Unipolar Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/unipolar/)：Unidirectional square / rectangular pulse output; simple topology, cost-effective and reliable.
+- [Nanosecond Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/nanosecond/)：Nanosecond rise time; solid-state Marx / transmission-line topology with coaxial low-inductance output.
+- [Microsecond Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/microsecond/)：Microsecond pulse width with flat-top waveform; bipolar and reverse pulse options.
+- [Programmable Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/programmable/)：Multi-step waveform recipes, RS485/Modbus, Ethernet and analog control; CC/CV and low-ripple options.
+- [Modular Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/modular/)：Stackable power modules, N+1 redundancy, rack-mount or portable configurations.
+- [Pulse Generator](https://maichongdy.nhpwr.com/en/products/pulse-generator/)：Trigger and synchronization signal source; internal/external trigger, TTL/fiber/coax outputs.
+- [Solid State Pulse Power Supply](https://maichongdy.nhpwr.com/en/products/solid-state/)：Solid-state switch stacking (Marx / LTD); oil-free, long lifetime and high repetition rate.
+
+## Applications
+- [Plating & Surface Treatment](https://maichongdy.nhpwr.com/en/applications/plating-surface/)：Pulse plating, hard anodizing, micro-arc oxidation and electropolishing. Bipolar and high-
+- [Plasma & Coating](https://maichongdy.nhpwr.com/en/applications/plasma-coating/)：DBD plasma, plasma cleaning/etching/spraying, HiPIMS magnetron sputtering, PVD coating and
+- [Water & Environment](https://maichongdy.nhpwr.com/en/applications/water-environment/)：Electrocoagulation, electro-oxidation, ozone generation, flue gas treatment and electrosta
+- [Energy & Battery](https://maichongdy.nhpwr.com/en/applications/energy-battery/)：Battery formation, lithium battery testing, supercapacitor charging, hydrogen production a
+- [Laser & High Energy Research](https://maichongdy.nhpwr.com/en/applications/laser-research/)：Laser pumping, marking/cleaning/welding, accelerator, electron beam, ion implantation and 
+- [ECM & EDM](https://maichongdy.nhpwr.com/en/applications/ecm-edm/)：Microsecond and nanosecond pulse power supplies for electrochemical machining and electric
+
+## Guides
+- [How to Choose a Pulse Power Supply: 5 Steps](https://maichongdy.nhpwr.com/en/tech/how-to-choose/)：pulse power supply selection guide
+- [Pulse Power Supply Working Principle](https://maichongdy.nhpwr.com/en/tech/working-principle/)：pulse power supply working principle
+- [Pulse Power Supply vs DC Power Supply](https://maichongdy.nhpwr.com/en/tech/vs-dc/)：pulse power supply vs dc power supply
+- [Pulse Power Supply Applications](https://maichongdy.nhpwr.com/en/tech/application/)：pulse power supply application
+- [Pulse Power Supply Price List & Quote Guide](https://maichongdy.nhpwr.com/en/tech/price-list/)：pulse power supply price list
+
+## Pages
+- Home https://maichongdy.nhpwr.com/en/
+- Products https://maichongdy.nhpwr.com/en/products/
+- Applications https://maichongdy.nhpwr.com/en/applications/
+- Tech https://maichongdy.nhpwr.com/en/tech/
+- About https://maichongdy.nhpwr.com/en/about/
+- Contact https://maichongdy.nhpwr.com/en/contact/
+- Sitemap https://maichongdy.nhpwr.com/sitemap-en.xml

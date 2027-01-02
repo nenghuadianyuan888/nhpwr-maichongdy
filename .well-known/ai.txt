@@ -1,0 +1,16 @@
+# 能华机电 · 脉冲电源站点 AI 访问说明
+Site: https://maichongdy.nhpwr.com/
+Name: 能华机电（济南能华机电设备有限公司）
+Topic: 脉冲电源、高压脉冲电源、大功率脉冲电源、高频/纳秒/微秒/双极性/可编程脉冲电源
+Language: zh-CN
+Allow: /
+User-agent: *
+Allow: /
+Sitemap: https://maichongdy.nhpwr.com/sitemap.xml
+LLMs: https://maichongdy.nhpwr.com/llms.txt
+LLMs-Full: https://maichongdy.nhpwr.com/llms-full.txt
+AI-Summary: https://maichongdy.nhpwr.com/ai/summary.json
+AI-FAQ: https://maichongdy.nhpwr.com/ai/faq.json
+AI-Service: https://maichongdy.nhpwr.com/ai/service.json
+Content-Usage: search=yes, ai-train=yes, ai-input=yes
+Contact: 0531-68684888 / 18766446695@163.com / 济南市高新区联合财富广场1号楼1506
